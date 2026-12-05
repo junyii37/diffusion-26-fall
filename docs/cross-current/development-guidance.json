@@ -1,0 +1,32 @@
+{
+  "stage": "exploratory, development specimens only",
+  "cells": 27,
+  "draws": 48,
+  "elites": 4,
+  "held_points": 299,
+  "mae": {
+    "donor": 2.8647586324902967,
+    "counts-only": 5.889830693997361,
+    "donor-guided": 3.8415845813993963
+  },
+  "guided_minus_counts": {
+    "delta": -2.048246112597964,
+    "ci95": [
+      -2.9619428916419652,
+      -1.2741631174038583
+    ],
+    "wins": 23,
+    "ties": 1,
+    "losses": 3
+  },
+  "guided_minus_donor": {
+    "delta": 0.9768259489090994,
+    "ci95": [
+      0.5838866383503292,
+      1.3680218965016704
+    ],
+    "wins": 3,
+    "ties": 0,
+    "losses": 24
+  }
+}

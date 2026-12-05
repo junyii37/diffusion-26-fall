@@ -1,0 +1,4778 @@
+[
+  {
+    "cell": "318556138",
+    "cal_current": [
+      110.0,
+      190.0,
+      210.0
+    ],
+    "cal_count": [
+      1.0,
+      113.0,
+      126.0
+    ],
+    "by_seed": [
+      {
+        "nearest-current": {
+          "all": 29.75,
+          "interior": 26.0,
+          "upper": 33.5,
+          "bias": -21.25
+        },
+        "linear": {
+          "all": 5.000000000000002,
+          "interior": 9.000000000000004,
+          "upper": 1.0,
+          "bias": -5.000000000000002
+        },
+        "power-law": {
+          "all": 7.946202272309632,
+          "interior": 10.893881623543276,
+          "upper": 4.998522921075988,
+          "bias": 2.947679351233644
+        },
+        "shape-library": {
+          "all": 13.156485910217253,
+          "interior": 7.366809773526194,
+          "upper": 18.946162046908313,
+          "bias": 5.789676136691059
+        },
+        "prior": {
+          "all": 112.25,
+          "interior": 65.5,
+          "upper": 159.0,
+          "bias": -112.25
+        },
+        "prior+residual": {
+          "all": 21.125,
+          "interior": 8.750000000000004,
+          "upper": 33.5,
+          "bias": -21.125
+        },
+        "DE-prior-16": {
+          "all": 30.375,
+          "interior": 35.75,
+          "upper": 25.0,
+          "bias": 5.375
+        },
+        "DE-prior-16+residual": {
+          "all": 15.875,
+          "interior": 5.25,
+          "upper": 26.5,
+          "bias": -15.875
+        },
+        "DE-prior-48": {
+          "all": 18.0,
+          "interior": 19.25,
+          "upper": 16.75,
+          "bias": 1.25
+        },
+        "DE-prior-48+residual": {
+          "all": 6.375,
+          "interior": 3.0,
+          "upper": 9.75,
+          "bias": -3.375
+        },
+        "DE-prior-96": {
+          "all": 26.125,
+          "interior": 44.25,
+          "upper": 8.0,
+          "bias": -18.125
+        },
+        "DE-prior-96+residual": {
+          "all": 26.75,
+          "interior": 30.5,
+          "upper": 23.0,
+          "bias": -3.75
+        },
+        "ABC": {
+          "all": 17.75,
+          "interior": 22.75,
+          "upper": 12.75,
+          "bias": -5.0
+        },
+        "ABC+residual": {
+          "all": 17.0,
+          "interior": 16.75,
+          "upper": 17.25,
+          "bias": 0.25
+        },
+        "DE-ABC-16": {
+          "all": 18.75,
+          "interior": 20.5,
+          "upper": 17.0,
+          "bias": -1.75
+        },
+        "DE-ABC-16+residual": {
+          "all": 14.75,
+          "interior": 20.5,
+          "upper": 9.0,
+          "bias": -5.75
+        },
+        "DE-ABC-48": {
+          "all": 18.75,
+          "interior": 20.5,
+          "upper": 17.0,
+          "bias": -1.75
+        },
+        "DE-ABC-48+residual": {
+          "all": 14.75,
+          "interior": 20.5,
+          "upper": 9.0,
+          "bias": -5.75
+        },
+        "DE-ABC-96": {
+          "all": 20.625,
+          "interior": 22.5,
+          "upper": 18.75,
+          "bias": -1.875
+        },
+        "DE-ABC-96+residual": {
+          "all": 15.375,
+          "interior": 20.0,
+          "upper": 10.75,
+          "bias": -4.625
+        },
+        "diffusion": {
+          "all": 89.625,
+          "interior": 74.5,
+          "upper": 104.75,
+          "bias": 89.625
+        },
+        "diffusion+residual": {
+          "all": 3.875,
+          "interior": 5.5,
+          "upper": 2.25,
+          "bias": -1.875
+        },
+        "DE-diffusion-16": {
+          "all": 21.625,
+          "interior": 38.0,
+          "upper": 5.25,
+          "bias": -21.625
+        },
+        "DE-diffusion-16+residual": {
+          "all": 21.625,
+          "interior": 18.5,
+          "upper": 24.75,
+          "bias": 3.125
+        },
+        "DE-diffusion-48": {
+          "all": 27.875,
+          "interior": 32.75,
+          "upper": 23.0,
+          "bias": -4.875
+        },
+        "DE-diffusion-48+residual": {
+          "all": 27.875,
+          "interior": 20.25,
+          "upper": 35.5,
+          "bias": 7.625
+        },
+        "DE-diffusion-96": {
+          "all": 30.5,
+          "interior": 36.25,
+          "upper": 24.75,
+          "bias": -5.75
+        },
+        "DE-diffusion-96+residual": {
+          "all": 24.375,
+          "interior": 31.0,
+          "upper": 17.75,
+          "bias": -6.625
+        },
+        "shape-library+residual": {
+          "all": 12.646415285053786,
+          "interior": 7.026762690083888,
+          "upper": 18.266067880023684,
+          "bias": 5.619652594969898
+        },
+        "dev-blend": {
+          "all": 16.0,
+          "interior": 31.0,
+          "upper": 1.0,
+          "bias": -16.0
+        },
+        "empirical-tree": {
+          "all": 135.6171459925964,
+          "interior": 24.258116419814126,
+          "upper": 246.97617556537867,
+          "bias": 135.6171459925964
+        },
+        "mechanism-tree": {
+          "all": 111.03362067498458,
+          "interior": 6.424896687605013,
+          "upper": 215.64234466236414,
+          "bias": 111.03362067498458
+        }
+      },
+      {
+        "nearest-current": {
+          "all": 29.75,
+          "interior": 26.0,
+          "upper": 33.5,
+          "bias": -21.25
+        },
+        "linear": {
+          "all": 5.000000000000002,
+          "interior": 9.000000000000004,
+          "upper": 1.0,
+          "bias": -5.000000000000002
+        },
+        "power-law": {
+          "all": 7.946202272309632,
+          "interior": 10.893881623543276,
+          "upper": 4.998522921075988,
+          "bias": 2.947679351233644
+        },
+        "shape-library": {
+          "all": 13.156485910217253,
+          "interior": 7.366809773526194,
+          "upper": 18.946162046908313,
+          "bias": 5.789676136691059
+        },
+        "prior": {
+          "all": 111.75,
+          "interior": 65.0,
+          "upper": 158.5,
+          "bias": -111.75
+        },
+        "prior+residual": {
+          "all": 21.25,
+          "interior": 9.000000000000004,
+          "upper": 33.5,
+          "bias": -21.25
+        },
+        "DE-prior-16": {
+          "all": 79.625,
+          "interior": 41.25,
+          "upper": 118.0,
+          "bias": -79.625
+        },
+        "DE-prior-16+residual": {
+          "all": 17.25,
+          "interior": 8.500000000000004,
+          "upper": 26.0,
+          "bias": -17.25
+        },
+        "DE-prior-48": {
+          "all": 14.875,
+          "interior": 14.5,
+          "upper": 15.25,
+          "bias": 11.875
+        },
+        "DE-prior-48+residual": {
+          "all": 17.5,
+          "interior": 8.750000000000002,
+          "upper": 26.25,
+          "bias": 8.75
+        },
+        "DE-prior-96": {
+          "all": 27.5,
+          "interior": 33.25,
+          "upper": 21.75,
+          "bias": -5.75
+        },
+        "DE-prior-96+residual": {
+          "all": 31.125,
+          "interior": 17.5,
+          "upper": 44.75,
+          "bias": 13.625
+        },
+        "ABC": {
+          "all": 12.125,
+          "interior": 12.25,
+          "upper": 12.0,
+          "bias": -0.125
+        },
+        "ABC+residual": {
+          "all": 13.375,
+          "interior": 13.25,
+          "upper": 13.5,
+          "bias": 0.125
+        },
+        "DE-ABC-16": {
+          "all": 9.625,
+          "interior": 18.25,
+          "upper": 1.0,
+          "bias": -9.625
+        },
+        "DE-ABC-16+residual": {
+          "all": 7.875,
+          "interior": 12.75,
+          "upper": 3.0,
+          "bias": -4.875
+        },
+        "DE-ABC-48": {
+          "all": 7.75,
+          "interior": 12.0,
+          "upper": 3.5,
+          "bias": -4.25
+        },
+        "DE-ABC-48+residual": {
+          "all": 5.5,
+          "interior": 10.5,
+          "upper": 0.5,
+          "bias": -5.25
+        },
+        "DE-ABC-96": {
+          "all": 8.375,
+          "interior": 8.5,
+          "upper": 8.25,
+          "bias": -0.125
+        },
+        "DE-ABC-96+residual": {
+          "all": 6.0,
+          "interior": 7.25,
+          "upper": 4.75,
+          "bias": -1.25
+        },
+        "diffusion": {
+          "all": 44.625,
+          "interior": 16.5,
+          "upper": 72.75,
+          "bias": 29.875
+        },
+        "diffusion+residual": {
+          "all": 27.625,
+          "interior": 16.0,
+          "upper": 39.25,
+          "bias": 11.625
+        },
+        "DE-diffusion-16": {
+          "all": 48.625,
+          "interior": 24.0,
+          "upper": 73.25,
+          "bias": 24.625
+        },
+        "DE-diffusion-16+residual": {
+          "all": 33.375,
+          "interior": 27.0,
+          "upper": 39.75,
+          "bias": 6.375
+        },
+        "DE-diffusion-48": {
+          "all": 46.125,
+          "interior": 24.25,
+          "upper": 68.0,
+          "bias": 21.875
+        },
+        "DE-diffusion-48+residual": {
+          "all": 30.875,
+          "interior": 27.25,
+          "upper": 34.5,
+          "bias": 3.625
+        },
+        "DE-diffusion-96": {
+          "all": 46.25,
+          "interior": 26.5,
+          "upper": 66.0,
+          "bias": 19.75
+        },
+        "DE-diffusion-96+residual": {
+          "all": 33.0,
+          "interior": 23.0,
+          "upper": 43.0,
+          "bias": 10.0
+        },
+        "shape-library+residual": {
+          "all": 12.646415285053786,
+          "interior": 7.026762690083888,
+          "upper": 18.266067880023684,
+          "bias": 5.619652594969898
+        },
+        "dev-blend": {
+          "all": 12.0,
+          "interior": 23.0,
+          "upper": 1.0,
+          "bias": -12.0
+        },
+        "empirical-tree": {
+          "all": 135.6171459925964,
+          "interior": 24.258116419814126,
+          "upper": 246.97617556537867,
+          "bias": 135.6171459925964
+        },
+        "mechanism-tree": {
+          "all": 121.45534150917058,
+          "interior": 37.17247970973262,
+          "upper": 205.73820330860855,
+          "bias": 121.45534150917058
+        }
+      },
+      {
+        "nearest-current": {
+          "all": 29.75,
+          "interior": 26.0,
+          "upper": 33.5,
+          "bias": -21.25
+        },
+        "linear": {
+          "all": 5.000000000000002,
+          "interior": 9.000000000000004,
+          "upper": 1.0,
+          "bias": -5.000000000000002
+        },
+        "power-law": {
+          "all": 7.946202272309632,
+          "interior": 10.893881623543276,
+          "upper": 4.998522921075988,
+          "bias": 2.947679351233644
+        },
+        "shape-library": {
+          "all": 13.156485910217253,
+          "interior": 7.366809773526194,
+          "upper": 18.946162046908313,
+          "bias": 5.789676136691059
+        },
+        "prior": {
+          "all": 99.0,
+          "interior": 44.75,
+          "upper": 153.25,
+          "bias": -99.0
+        },
+        "prior+residual": {
+          "all": 36.75,
+          "interior": 8.750000000000004,
+          "upper": 64.75,
+          "bias": -36.75
+        },
+        "DE-prior-16": {
+          "all": 72.75,
+          "interior": 44.75,
+          "upper": 100.75,
+          "bias": -72.75
+        },
+        "DE-prior-16+residual": {
+          "all": 10.500000000000002,
+          "interior": 8.750000000000004,
+          "upper": 12.25,
+          "bias": -10.500000000000002
+        },
+        "DE-prior-48": {
+          "all": 34.75,
+          "interior": 23.75,
+          "upper": 45.75,
+          "bias": -34.75
+        },
+        "DE-prior-48+residual": {
+          "all": 5.750000000000001,
+          "interior": 10.250000000000002,
+          "upper": 1.25,
+          "bias": -5.500000000000001
+        },
+        "DE-prior-96": {
+          "all": 25.25,
+          "interior": 28.5,
+          "upper": 22.0,
+          "bias": -25.25
+        },
+        "DE-prior-96+residual": {
+          "all": 10.5,
+          "interior": 18.0,
+          "upper": 3.0,
+          "bias": -7.5
+        },
+        "ABC": {
+          "all": 12.5,
+          "interior": 9.75,
+          "upper": 15.25,
+          "bias": 2.75
+        },
+        "ABC+residual": {
+          "all": 13.375,
+          "interior": 12.5,
+          "upper": 14.25,
+          "bias": 0.875
+        },
+        "DE-ABC-16": {
+          "all": 10.0,
+          "interior": 10.5,
+          "upper": 9.5,
+          "bias": -0.5
+        },
+        "DE-ABC-16+residual": {
+          "all": 9.0,
+          "interior": 9.5,
+          "upper": 8.5,
+          "bias": -0.5
+        },
+        "DE-ABC-48": {
+          "all": 20.375,
+          "interior": 11.25,
+          "upper": 29.5,
+          "bias": 9.125
+        },
+        "DE-ABC-48+residual": {
+          "all": 19.5,
+          "interior": 12.5,
+          "upper": 26.5,
+          "bias": 7.0
+        },
+        "DE-ABC-96": {
+          "all": 28.875,
+          "interior": 24.5,
+          "upper": 33.25,
+          "bias": 4.375
+        },
+        "DE-ABC-96+residual": {
+          "all": 24.375,
+          "interior": 18.5,
+          "upper": 30.25,
+          "bias": 5.875
+        },
+        "diffusion": {
+          "all": 36.25,
+          "interior": 31.0,
+          "upper": 41.5,
+          "bias": 5.25
+        },
+        "diffusion+residual": {
+          "all": 27.625,
+          "interior": 30.25,
+          "upper": 25.0,
+          "bias": -2.625
+        },
+        "DE-diffusion-16": {
+          "all": 42.25,
+          "interior": 34.0,
+          "upper": 50.5,
+          "bias": 8.25
+        },
+        "DE-diffusion-16+residual": {
+          "all": 33.25,
+          "interior": 32.5,
+          "upper": 34.0,
+          "bias": 0.75
+        },
+        "DE-diffusion-48": {
+          "all": 33.875,
+          "interior": 31.0,
+          "upper": 36.75,
+          "bias": 2.875
+        },
+        "DE-diffusion-48+residual": {
+          "all": 28.625,
+          "interior": 24.5,
+          "upper": 32.75,
+          "bias": 4.125
+        },
+        "DE-diffusion-96": {
+          "all": 30.5,
+          "interior": 27.5,
+          "upper": 33.5,
+          "bias": 3.0
+        },
+        "DE-diffusion-96+residual": {
+          "all": 23.25,
+          "interior": 25.5,
+          "upper": 21.0,
+          "bias": -2.25
+        },
+        "shape-library+residual": {
+          "all": 12.646415285053786,
+          "interior": 7.026762690083888,
+          "upper": 18.266067880023684,
+          "bias": 5.619652594969898
+        },
+        "dev-blend": {
+          "all": 13.25,
+          "interior": 25.5,
+          "upper": 1.0,
+          "bias": -13.25
+        },
+        "empirical-tree": {
+          "all": 135.6171459925964,
+          "interior": 24.258116419814126,
+          "upper": 246.97617556537867,
+          "bias": 135.6171459925964
+        },
+        "mechanism-tree": {
+          "all": 132.13028709231685,
+          "interior": 37.69777636179782,
+          "upper": 226.56279782283585,
+          "bias": 132.13028709231685
+        }
+      }
+    ]
+  },
+  {
+    "cell": "324032509",
+    "cal_current": [
+      90.0,
+      130.0,
+      170.0
+    ],
+    "cal_count": [
+      6.0,
+      14.0,
+      19.0
+    ],
+    "by_seed": [
+      {
+        "nearest-current": {
+          "all": 4.8,
+          "interior": 6.0,
+          "upper": 3.0,
+          "bias": 1.2
+        },
+        "linear": {
+          "all": 2.999999999999999,
+          "interior": 4.499999999999999,
+          "upper": 0.75,
+          "bias": 2.0
+        },
+        "power-law": {
+          "all": 2.6659324015258727,
+          "interior": 4.348324776952565,
+          "upper": 0.14234383838583398,
+          "bias": 1.9544520655220012
+        },
+        "shape-library": {
+          "all": 3.0622348553105168,
+          "interior": 4.440355090542083,
+          "upper": 0.9950545024631676,
+          "bias": 2.2341528622828664
+        },
+        "prior": {
+          "all": 14.8,
+          "interior": 10.0,
+          "upper": 22.0,
+          "bias": -14.8
+        },
+        "prior+residual": {
+          "all": 3.8999999999999995,
+          "interior": 4.499999999999999,
+          "upper": 3.0,
+          "bias": 0.5
+        },
+        "DE-prior-16": {
+          "all": 14.8,
+          "interior": 10.0,
+          "upper": 22.0,
+          "bias": -14.8
+        },
+        "DE-prior-16+residual": {
+          "all": 3.8999999999999995,
+          "interior": 4.499999999999999,
+          "upper": 3.0,
+          "bias": 0.5
+        },
+        "DE-prior-48": {
+          "all": 12.7,
+          "interior": 8.666666666666666,
+          "upper": 18.75,
+          "bias": -12.5
+        },
+        "DE-prior-48+residual": {
+          "all": 3.325,
+          "interior": 4.374999999999999,
+          "upper": 1.75,
+          "bias": 1.1250000000000004
+        },
+        "DE-prior-96": {
+          "all": 6.2,
+          "interior": 6.0,
+          "upper": 6.5,
+          "bias": -4.8
+        },
+        "DE-prior-96+residual": {
+          "all": 3.875,
+          "interior": 4.458333333333333,
+          "upper": 3.0,
+          "bias": 1.375
+        },
+        "ABC": {
+          "all": 4.1,
+          "interior": 4.166666666666667,
+          "upper": 4.0,
+          "bias": 3.5
+        },
+        "ABC+residual": {
+          "all": 3.85,
+          "interior": 4.416666666666667,
+          "upper": 3.0,
+          "bias": 2.85
+        },
+        "DE-ABC-16": {
+          "all": 5.0,
+          "interior": 4.166666666666667,
+          "upper": 6.25,
+          "bias": 4.4
+        },
+        "DE-ABC-16+residual": {
+          "all": 4.425,
+          "interior": 4.541666666666667,
+          "upper": 4.25,
+          "bias": 3.325
+        },
+        "DE-ABC-48": {
+          "all": 4.3,
+          "interior": 4.166666666666667,
+          "upper": 4.5,
+          "bias": 3.7
+        },
+        "DE-ABC-48+residual": {
+          "all": 3.75,
+          "interior": 4.583333333333333,
+          "upper": 2.5,
+          "bias": 2.55
+        },
+        "DE-ABC-96": {
+          "all": 4.3,
+          "interior": 4.333333333333333,
+          "upper": 4.25,
+          "bias": 3.5
+        },
+        "DE-ABC-96+residual": {
+          "all": 3.85,
+          "interior": 4.583333333333333,
+          "upper": 2.75,
+          "bias": 2.85
+        },
+        "diffusion": {
+          "all": 8.6,
+          "interior": 9.5,
+          "upper": 7.25,
+          "bias": 8.6
+        },
+        "diffusion+residual": {
+          "all": 2.95,
+          "interior": 4.416666666666667,
+          "upper": 0.75,
+          "bias": 2.15
+        },
+        "DE-diffusion-16": {
+          "all": 3.7,
+          "interior": 4.666666666666667,
+          "upper": 2.25,
+          "bias": 3.7
+        },
+        "DE-diffusion-16+residual": {
+          "all": 3.725,
+          "interior": 4.375,
+          "upper": 2.75,
+          "bias": 2.925
+        },
+        "DE-diffusion-48": {
+          "all": 3.5,
+          "interior": 5.0,
+          "upper": 1.25,
+          "bias": 0.3
+        },
+        "DE-diffusion-48+residual": {
+          "all": 3.4,
+          "interior": 4.499999999999999,
+          "upper": 1.75,
+          "bias": 2.3
+        },
+        "DE-diffusion-96": {
+          "all": 3.2,
+          "interior": 4.666666666666667,
+          "upper": 1.0,
+          "bias": 0.6
+        },
+        "DE-diffusion-96+residual": {
+          "all": 2.925,
+          "interior": 4.208333333333333,
+          "upper": 1.0,
+          "bias": 2.225
+        },
+        "shape-library+residual": {
+          "all": 3.073767806599916,
+          "interior": 4.4376091497588925,
+          "upper": 1.0280057918614514,
+          "bias": 2.2350840943745585
+        },
+        "dev-blend": {
+          "all": 2.825,
+          "interior": 4.208333333333333,
+          "upper": 0.75,
+          "bias": 2.125
+        },
+        "empirical-tree": {
+          "all": 12.74129665279784,
+          "interior": 9.379265847290096,
+          "upper": 17.78434286105946,
+          "bias": 12.74129665279784
+        },
+        "mechanism-tree": {
+          "all": 8.93426071315262,
+          "interior": 6.198069862962516,
+          "upper": 13.038546988437776,
+          "bias": 8.93426071315262
+        }
+      },
+      {
+        "nearest-current": {
+          "all": 4.8,
+          "interior": 6.0,
+          "upper": 3.0,
+          "bias": 1.2
+        },
+        "linear": {
+          "all": 2.999999999999999,
+          "interior": 4.499999999999999,
+          "upper": 0.75,
+          "bias": 2.0
+        },
+        "power-law": {
+          "all": 2.6659324015258727,
+          "interior": 4.348324776952565,
+          "upper": 0.14234383838583398,
+          "bias": 1.9544520655220012
+        },
+        "shape-library": {
+          "all": 3.0622348553105168,
+          "interior": 4.440355090542083,
+          "upper": 0.9950545024631676,
+          "bias": 2.2341528622828664
+        },
+        "prior": {
+          "all": 6.6,
+          "interior": 7.333333333333333,
+          "upper": 5.5,
+          "bias": -3.8
+        },
+        "prior+residual": {
+          "all": 4.65,
+          "interior": 6.083333333333333,
+          "upper": 2.5,
+          "bias": -0.15
+        },
+        "DE-prior-16": {
+          "all": 11.8,
+          "interior": 9.166666666666666,
+          "upper": 15.75,
+          "bias": 11.8
+        },
+        "DE-prior-16+residual": {
+          "all": 4.55,
+          "interior": 4.416666666666667,
+          "upper": 4.75,
+          "bias": 3.65
+        },
+        "DE-prior-48": {
+          "all": 7.8,
+          "interior": 4.166666666666667,
+          "upper": 13.25,
+          "bias": 6.6
+        },
+        "DE-prior-48+residual": {
+          "all": 5.375,
+          "interior": 5.125,
+          "upper": 5.75,
+          "bias": 3.675
+        },
+        "DE-prior-96": {
+          "all": 4.8,
+          "interior": 5.5,
+          "upper": 3.75,
+          "bias": -1.4
+        },
+        "DE-prior-96+residual": {
+          "all": 2.875,
+          "interior": 4.291666666666667,
+          "upper": 0.75,
+          "bias": 2.375
+        },
+        "ABC": {
+          "all": 2.9,
+          "interior": 4.333333333333333,
+          "upper": 0.75,
+          "bias": 1.9
+        },
+        "ABC+residual": {
+          "all": 3.075,
+          "interior": 4.291666666666667,
+          "upper": 1.25,
+          "bias": 2.175
+        },
+        "DE-ABC-16": {
+          "all": 4.5,
+          "interior": 4.5,
+          "upper": 4.5,
+          "bias": 2.9
+        },
+        "DE-ABC-16+residual": {
+          "all": 4.1,
+          "interior": 4.5,
+          "upper": 3.5,
+          "bias": 3.0
+        },
+        "DE-ABC-48": {
+          "all": 4.5,
+          "interior": 4.5,
+          "upper": 4.5,
+          "bias": 2.9
+        },
+        "DE-ABC-48+residual": {
+          "all": 4.1,
+          "interior": 4.5,
+          "upper": 3.5,
+          "bias": 3.0
+        },
+        "DE-ABC-96": {
+          "all": 3.7,
+          "interior": 4.5,
+          "upper": 2.5,
+          "bias": 2.3
+        },
+        "DE-ABC-96+residual": {
+          "all": 3.7,
+          "interior": 4.5,
+          "upper": 2.5,
+          "bias": 2.6
+        },
+        "diffusion": {
+          "all": 31.3,
+          "interior": 9.666666666666666,
+          "upper": 63.75,
+          "bias": 28.7
+        },
+        "diffusion+residual": {
+          "all": 14.9,
+          "interior": 4.0,
+          "upper": 31.25,
+          "bias": 12.5
+        },
+        "DE-diffusion-16": {
+          "all": 11.3,
+          "interior": 8.166666666666666,
+          "upper": 16.0,
+          "bias": -10.3
+        },
+        "DE-diffusion-16+residual": {
+          "all": 3.6,
+          "interior": 4.666666666666666,
+          "upper": 2.0,
+          "bias": 0.9000000000000004
+        },
+        "DE-diffusion-48": {
+          "all": 3.8,
+          "interior": 5.666666666666667,
+          "upper": 1.0,
+          "bias": -1.0
+        },
+        "DE-diffusion-48+residual": {
+          "all": 3.925,
+          "interior": 4.541666666666667,
+          "upper": 3.0,
+          "bias": 2.625
+        },
+        "DE-diffusion-96": {
+          "all": 3.9,
+          "interior": 5.5,
+          "upper": 1.5,
+          "bias": 0.3
+        },
+        "DE-diffusion-96+residual": {
+          "all": 4.4,
+          "interior": 4.666666666666667,
+          "upper": 4.0,
+          "bias": 3.1
+        },
+        "shape-library+residual": {
+          "all": 3.073767806599916,
+          "interior": 4.4376091497588925,
+          "upper": 1.0280057918614514,
+          "bias": 2.2350840943745585
+        },
+        "dev-blend": {
+          "all": 3.1,
+          "interior": 4.666666666666667,
+          "upper": 0.75,
+          "bias": 1.8
+        },
+        "empirical-tree": {
+          "all": 12.74129665279784,
+          "interior": 9.379265847290096,
+          "upper": 17.78434286105946,
+          "bias": 12.74129665279784
+        },
+        "mechanism-tree": {
+          "all": 10.766739311789083,
+          "interior": 8.920968471797563,
+          "upper": 13.535395571776363,
+          "bias": 10.766739311789083
+        }
+      },
+      {
+        "nearest-current": {
+          "all": 4.8,
+          "interior": 6.0,
+          "upper": 3.0,
+          "bias": 1.2
+        },
+        "linear": {
+          "all": 2.999999999999999,
+          "interior": 4.499999999999999,
+          "upper": 0.75,
+          "bias": 2.0
+        },
+        "power-law": {
+          "all": 2.6659324015258727,
+          "interior": 4.348324776952565,
+          "upper": 0.14234383838583398,
+          "bias": 1.9544520655220012
+        },
+        "shape-library": {
+          "all": 3.0622348553105168,
+          "interior": 4.440355090542083,
+          "upper": 0.9950545024631676,
+          "bias": 2.2341528622828664
+        },
+        "prior": {
+          "all": 14.0,
+          "interior": 9.333333333333334,
+          "upper": 21.0,
+          "bias": -14.0
+        },
+        "prior+residual": {
+          "all": 3.849999999999999,
+          "interior": 4.416666666666665,
+          "upper": 3.0,
+          "bias": 0.55
+        },
+        "DE-prior-16": {
+          "all": 13.8,
+          "interior": 9.0,
+          "upper": 21.0,
+          "bias": -13.8
+        },
+        "DE-prior-16+residual": {
+          "all": 3.8999999999999995,
+          "interior": 4.499999999999999,
+          "upper": 3.0,
+          "bias": 0.5
+        },
+        "DE-prior-48": {
+          "all": 10.2,
+          "interior": 7.833333333333333,
+          "upper": 13.75,
+          "bias": -9.4
+        },
+        "DE-prior-48+residual": {
+          "all": 3.175,
+          "interior": 4.458333333333333,
+          "upper": 1.25,
+          "bias": 1.275
+        },
+        "DE-prior-96": {
+          "all": 7.8,
+          "interior": 7.333333333333333,
+          "upper": 8.5,
+          "bias": -6.6
+        },
+        "DE-prior-96+residual": {
+          "all": 3.5,
+          "interior": 4.499999999999999,
+          "upper": 2.0,
+          "bias": 2.3999999999999995
+        },
+        "ABC": {
+          "all": 4.4,
+          "interior": 4.666666666666667,
+          "upper": 4.0,
+          "bias": 2.6
+        },
+        "ABC+residual": {
+          "all": 4.225,
+          "interior": 4.375,
+          "upper": 4.0,
+          "bias": 3.525
+        },
+        "DE-ABC-16": {
+          "all": 4.2,
+          "interior": 4.666666666666667,
+          "upper": 3.5,
+          "bias": 2.6
+        },
+        "DE-ABC-16+residual": {
+          "all": 3.75,
+          "interior": 4.583333333333333,
+          "upper": 2.5,
+          "bias": 2.85
+        },
+        "DE-ABC-48": {
+          "all": 4.2,
+          "interior": 4.666666666666667,
+          "upper": 3.5,
+          "bias": 2.6
+        },
+        "DE-ABC-48+residual": {
+          "all": 3.75,
+          "interior": 4.583333333333333,
+          "upper": 2.5,
+          "bias": 2.85
+        },
+        "DE-ABC-96": {
+          "all": 4.2,
+          "interior": 4.666666666666667,
+          "upper": 3.5,
+          "bias": 2.6
+        },
+        "DE-ABC-96+residual": {
+          "all": 3.75,
+          "interior": 4.583333333333333,
+          "upper": 2.5,
+          "bias": 2.85
+        },
+        "diffusion": {
+          "all": 14.6,
+          "interior": 10.0,
+          "upper": 21.5,
+          "bias": -14.6
+        },
+        "diffusion+residual": {
+          "all": 3.6999999999999993,
+          "interior": 4.499999999999999,
+          "upper": 2.5,
+          "bias": 0.7
+        },
+        "DE-diffusion-16": {
+          "all": 13.8,
+          "interior": 9.0,
+          "upper": 21.0,
+          "bias": -13.8
+        },
+        "DE-diffusion-16+residual": {
+          "all": 3.8999999999999995,
+          "interior": 4.499999999999999,
+          "upper": 3.0,
+          "bias": 0.5
+        },
+        "DE-diffusion-48": {
+          "all": 8.6,
+          "interior": 6.166666666666667,
+          "upper": 12.25,
+          "bias": 3.0
+        },
+        "DE-diffusion-48+residual": {
+          "all": 8.475,
+          "interior": 5.291666666666667,
+          "upper": 13.25,
+          "bias": 6.175
+        },
+        "DE-diffusion-96": {
+          "all": 5.4,
+          "interior": 6.0,
+          "upper": 4.5,
+          "bias": -3.4
+        },
+        "DE-diffusion-96+residual": {
+          "all": 4.25,
+          "interior": 4.749999999999999,
+          "upper": 3.5,
+          "bias": 0.8499999999999996
+        },
+        "shape-library+residual": {
+          "all": 3.073767806599916,
+          "interior": 4.4376091497588925,
+          "upper": 1.0280057918614514,
+          "bias": 2.2350840943745585
+        },
+        "dev-blend": {
+          "all": 3.1499999999999995,
+          "interior": 4.749999999999999,
+          "upper": 0.75,
+          "bias": 1.5499999999999996
+        },
+        "empirical-tree": {
+          "all": 12.74129665279784,
+          "interior": 9.379265847290096,
+          "upper": 17.78434286105946,
+          "bias": 12.74129665279784
+        },
+        "mechanism-tree": {
+          "all": 12.314312919049579,
+          "interior": 9.686288352747429,
+          "upper": 16.2563497685028,
+          "bias": 12.314312919049579
+        }
+      }
+    ]
+  },
+  {
+    "cell": "328031983",
+    "cal_current": [
+      90.0,
+      130.0,
+      170.0
+    ],
+    "cal_count": [
+      3.0,
+      26.0,
+      44.0
+    ],
+    "by_seed": [
+      {
+        "nearest-current": {
+          "all": 11.8,
+          "interior": 6.666666666666667,
+          "upper": 19.5,
+          "bias": -3.8
+        },
+        "linear": {
+          "all": 2.2499999999999956,
+          "interior": 2.749999999999995,
+          "upper": 1.4999999999999964,
+          "bias": 0.45000000000000356
+        },
+        "power-law": {
+          "all": 3.9876791939533427,
+          "interior": 3.445780725500189,
+          "upper": 4.800526896633073,
+          "bias": -0.07041897343779695
+        },
+        "shape-library": {
+          "all": 3.2012673456575227,
+          "interior": 2.778688524590164,
+          "upper": 3.835135577258562,
+          "bias": -0.49634931287064
+        },
+        "prior": {
+          "all": 35.9,
+          "interior": 17.666666666666668,
+          "upper": 63.25,
+          "bias": -35.9
+        },
+        "prior+residual": {
+          "all": 9.349999999999998,
+          "interior": 2.749999999999995,
+          "upper": 19.25,
+          "bias": -6.649999999999997
+        },
+        "DE-prior-16": {
+          "all": 32.8,
+          "interior": 15.5,
+          "upper": 58.75,
+          "bias": -32.6
+        },
+        "DE-prior-16+residual": {
+          "all": 8.799999999999997,
+          "interior": 2.8333333333333286,
+          "upper": 17.75,
+          "bias": -6.099999999999998
+        },
+        "DE-prior-48": {
+          "all": 18.4,
+          "interior": 8.5,
+          "upper": 33.25,
+          "bias": -12.2
+        },
+        "DE-prior-48+residual": {
+          "all": 8.3,
+          "interior": 2.6666666666666656,
+          "upper": 16.75,
+          "bias": -5.699999999999999
+        },
+        "DE-prior-96": {
+          "all": 17.5,
+          "interior": 8.5,
+          "upper": 31.0,
+          "bias": -10.5
+        },
+        "DE-prior-96+residual": {
+          "all": 8.174999999999997,
+          "interior": 2.6249999999999964,
+          "upper": 16.5,
+          "bias": -5.624999999999998
+        },
+        "ABC": {
+          "all": 5.0,
+          "interior": 4.5,
+          "upper": 5.75,
+          "bias": 3.8
+        },
+        "ABC+residual": {
+          "all": 3.95,
+          "interior": 3.416666666666666,
+          "upper": 4.75,
+          "bias": 2.5500000000000003
+        },
+        "DE-ABC-16": {
+          "all": 6.3,
+          "interior": 4.333333333333333,
+          "upper": 9.25,
+          "bias": 5.3
+        },
+        "DE-ABC-16+residual": {
+          "all": 5.25,
+          "interior": 3.2499999999999996,
+          "upper": 8.25,
+          "bias": 4.05
+        },
+        "DE-ABC-48": {
+          "all": 6.3,
+          "interior": 4.333333333333333,
+          "upper": 9.25,
+          "bias": 5.3
+        },
+        "DE-ABC-48+residual": {
+          "all": 5.25,
+          "interior": 3.2499999999999996,
+          "upper": 8.25,
+          "bias": 4.05
+        },
+        "DE-ABC-96": {
+          "all": 4.2,
+          "interior": 3.3333333333333335,
+          "upper": 5.5,
+          "bias": 4.0
+        },
+        "DE-ABC-96+residual": {
+          "all": 2.925,
+          "interior": 2.875,
+          "upper": 3.0,
+          "bias": 2.125
+        },
+        "diffusion": {
+          "all": 8.7,
+          "interior": 11.5,
+          "upper": 4.5,
+          "bias": 8.7
+        },
+        "diffusion+residual": {
+          "all": 2.9749999999999996,
+          "interior": 2.6249999999999996,
+          "upper": 3.5,
+          "bias": 0.07500000000000036
+        },
+        "DE-diffusion-16": {
+          "all": 6.5,
+          "interior": 7.166666666666667,
+          "upper": 5.5,
+          "bias": 1.5
+        },
+        "DE-diffusion-16+residual": {
+          "all": 3.1999999999999997,
+          "interior": 2.9999999999999996,
+          "upper": 3.5,
+          "bias": -0.49999999999999967
+        },
+        "DE-diffusion-48": {
+          "all": 5.3,
+          "interior": 6.833333333333333,
+          "upper": 3.0,
+          "bias": 1.9
+        },
+        "DE-diffusion-48+residual": {
+          "all": 2.1999999999999997,
+          "interior": 2.9999999999999996,
+          "upper": 1.0,
+          "bias": 0.40000000000000036
+        },
+        "DE-diffusion-96": {
+          "all": 3.3,
+          "interior": 5.166666666666667,
+          "upper": 0.5,
+          "bias": 2.1
+        },
+        "DE-diffusion-96+residual": {
+          "all": 2.0249999999999995,
+          "interior": 3.0416666666666656,
+          "upper": 0.5,
+          "bias": 0.7250000000000002
+        },
+        "shape-library+residual": {
+          "all": 3.216841116149323,
+          "interior": 2.7499999999999987,
+          "upper": 3.9171027903733098,
+          "bias": -0.5168411161493246
+        },
+        "dev-blend": {
+          "all": 2.424999999999998,
+          "interior": 3.0416666666666656,
+          "upper": 1.4999999999999964,
+          "bias": -0.0749999999999984
+        },
+        "empirical-tree": {
+          "all": 3.2186751631550137,
+          "interior": 2.325477537675013,
+          "upper": 4.558471601375015,
+          "bias": 1.931086399774621
+        },
+        "mechanism-tree": {
+          "all": 3.6695331074170965,
+          "interior": 3.0316195893331535,
+          "upper": 4.626403384543011,
+          "bias": 1.276527526961893
+        }
+      },
+      {
+        "nearest-current": {
+          "all": 11.8,
+          "interior": 6.666666666666667,
+          "upper": 19.5,
+          "bias": -3.8
+        },
+        "linear": {
+          "all": 2.2499999999999956,
+          "interior": 2.749999999999995,
+          "upper": 1.4999999999999964,
+          "bias": 0.45000000000000356
+        },
+        "power-law": {
+          "all": 3.9876791939533427,
+          "interior": 3.445780725500189,
+          "upper": 4.800526896633073,
+          "bias": -0.07041897343779695
+        },
+        "shape-library": {
+          "all": 3.2012673456575227,
+          "interior": 2.778688524590164,
+          "upper": 3.835135577258562,
+          "bias": -0.49634931287064
+        },
+        "prior": {
+          "all": 14.4,
+          "interior": 5.0,
+          "upper": 28.5,
+          "bias": -10.2
+        },
+        "prior+residual": {
+          "all": 12.95,
+          "interior": 2.5833333333333317,
+          "upper": 28.5,
+          "bias": -10.45
+        },
+        "DE-prior-16": {
+          "all": 18.7,
+          "interior": 12.666666666666666,
+          "upper": 27.75,
+          "bias": -18.7
+        },
+        "DE-prior-16+residual": {
+          "all": 2.9749999999999988,
+          "interior": 2.4583333333333317,
+          "upper": 3.75,
+          "bias": -0.32499999999999896
+        },
+        "DE-prior-48": {
+          "all": 13.9,
+          "interior": 10.166666666666666,
+          "upper": 19.5,
+          "bias": -3.9
+        },
+        "DE-prior-48+residual": {
+          "all": 5.6000000000000005,
+          "interior": 2.666666666666668,
+          "upper": 10.0,
+          "bias": -2.8999999999999995
+        },
+        "DE-prior-96": {
+          "all": 14.7,
+          "interior": 10.833333333333334,
+          "upper": 20.5,
+          "bias": -3.1
+        },
+        "DE-prior-96+residual": {
+          "all": 6.675,
+          "interior": 2.791666666666668,
+          "upper": 12.5,
+          "bias": -3.724999999999999
+        },
+        "ABC": {
+          "all": 3.8,
+          "interior": 4.833333333333333,
+          "upper": 2.25,
+          "bias": 2.4
+        },
+        "ABC+residual": {
+          "all": 2.6999999999999997,
+          "interior": 2.9999999999999996,
+          "upper": 2.25,
+          "bias": 1.4000000000000004
+        },
+        "DE-ABC-16": {
+          "all": 2.9,
+          "interior": 3.6666666666666665,
+          "upper": 1.75,
+          "bias": 1.5
+        },
+        "DE-ABC-16+residual": {
+          "all": 2.575,
+          "interior": 2.7916666666666665,
+          "upper": 2.25,
+          "bias": 1.875
+        },
+        "DE-ABC-48": {
+          "all": 2.9,
+          "interior": 3.6666666666666665,
+          "upper": 1.75,
+          "bias": 1.5
+        },
+        "DE-ABC-48+residual": {
+          "all": 2.575,
+          "interior": 2.7916666666666665,
+          "upper": 2.25,
+          "bias": 1.875
+        },
+        "DE-ABC-96": {
+          "all": 2.9,
+          "interior": 3.6666666666666665,
+          "upper": 1.75,
+          "bias": 1.5
+        },
+        "DE-ABC-96+residual": {
+          "all": 2.575,
+          "interior": 2.7916666666666665,
+          "upper": 2.25,
+          "bias": 1.875
+        },
+        "diffusion": {
+          "all": 30.0,
+          "interior": 8.166666666666666,
+          "upper": 62.75,
+          "bias": 30.0
+        },
+        "diffusion+residual": {
+          "all": 14.325,
+          "interior": 2.7083333333333357,
+          "upper": 31.75,
+          "bias": 12.624999999999998
+        },
+        "DE-diffusion-16": {
+          "all": 11.7,
+          "interior": 7.333333333333333,
+          "upper": 18.25,
+          "bias": 3.5
+        },
+        "DE-diffusion-16+residual": {
+          "all": 9.025,
+          "interior": 3.2083333333333344,
+          "upper": 17.75,
+          "bias": 7.624999999999998
+        },
+        "DE-diffusion-48": {
+          "all": 4.9,
+          "interior": 6.166666666666667,
+          "upper": 3.0,
+          "bias": 4.9
+        },
+        "DE-diffusion-48+residual": {
+          "all": 3.125,
+          "interior": 3.2083333333333335,
+          "upper": 3.0,
+          "bias": 0.525
+        },
+        "DE-diffusion-96": {
+          "all": 4.9,
+          "interior": 6.166666666666667,
+          "upper": 3.0,
+          "bias": 4.9
+        },
+        "DE-diffusion-96+residual": {
+          "all": 3.125,
+          "interior": 3.2083333333333335,
+          "upper": 3.0,
+          "bias": 0.525
+        },
+        "shape-library+residual": {
+          "all": 3.216841116149323,
+          "interior": 2.7499999999999987,
+          "upper": 3.9171027903733098,
+          "bias": -0.5168411161493246
+        },
+        "dev-blend": {
+          "all": 2.5249999999999986,
+          "interior": 3.2083333333333335,
+          "upper": 1.4999999999999964,
+          "bias": 1.1250000000000013
+        },
+        "empirical-tree": {
+          "all": 3.2186751631550137,
+          "interior": 2.325477537675013,
+          "upper": 4.558471601375015,
+          "bias": 1.931086399774621
+        },
+        "mechanism-tree": {
+          "all": 3.6443595191115263,
+          "interior": 3.039680867729072,
+          "upper": 4.551377496185207,
+          "bias": 1.3935063122892086
+        }
+      },
+      {
+        "nearest-current": {
+          "all": 11.8,
+          "interior": 6.666666666666667,
+          "upper": 19.5,
+          "bias": -3.8
+        },
+        "linear": {
+          "all": 2.2499999999999956,
+          "interior": 2.749999999999995,
+          "upper": 1.4999999999999964,
+          "bias": 0.45000000000000356
+        },
+        "power-law": {
+          "all": 3.9876791939533427,
+          "interior": 3.445780725500189,
+          "upper": 4.800526896633073,
+          "bias": -0.07041897343779695
+        },
+        "shape-library": {
+          "all": 3.2012673456575227,
+          "interior": 2.778688524590164,
+          "upper": 3.835135577258562,
+          "bias": -0.49634931287064
+        },
+        "prior": {
+          "all": 30.7,
+          "interior": 14.666666666666666,
+          "upper": 54.75,
+          "bias": -29.3
+        },
+        "prior+residual": {
+          "all": 8.249999999999996,
+          "interior": 2.916666666666662,
+          "upper": 16.25,
+          "bias": -5.549999999999998
+        },
+        "DE-prior-16": {
+          "all": 22.3,
+          "interior": 10.333333333333334,
+          "upper": 40.25,
+          "bias": -16.9
+        },
+        "DE-prior-16+residual": {
+          "all": 8.124999999999998,
+          "interior": 2.7083333333333317,
+          "upper": 16.25,
+          "bias": -5.775
+        },
+        "DE-prior-48": {
+          "all": 21.0,
+          "interior": 10.0,
+          "upper": 37.5,
+          "bias": -15.4
+        },
+        "DE-prior-48+residual": {
+          "all": 7.85,
+          "interior": 2.7499999999999987,
+          "upper": 15.5,
+          "bias": -5.1499999999999995
+        },
+        "DE-prior-96": {
+          "all": 4.8,
+          "interior": 6.333333333333333,
+          "upper": 2.5,
+          "bias": 0.4
+        },
+        "DE-prior-96+residual": {
+          "all": 3.5249999999999986,
+          "interior": 2.5416666666666647,
+          "upper": 5.0,
+          "bias": 3.0250000000000004
+        },
+        "ABC": {
+          "all": 2.7,
+          "interior": 3.6666666666666665,
+          "upper": 1.25,
+          "bias": 1.3
+        },
+        "ABC+residual": {
+          "all": 2.3,
+          "interior": 3.0,
+          "upper": 1.25,
+          "bias": 0.8
+        },
+        "DE-ABC-16": {
+          "all": 2.8,
+          "interior": 3.6666666666666665,
+          "upper": 1.5,
+          "bias": 1.8
+        },
+        "DE-ABC-16+residual": {
+          "all": 2.1999999999999997,
+          "interior": 2.9999999999999996,
+          "upper": 1.0,
+          "bias": 0.8000000000000004
+        },
+        "DE-ABC-48": {
+          "all": 2.8,
+          "interior": 3.6666666666666665,
+          "upper": 1.5,
+          "bias": 1.8
+        },
+        "DE-ABC-48+residual": {
+          "all": 2.1999999999999997,
+          "interior": 2.9999999999999996,
+          "upper": 1.0,
+          "bias": 0.8000000000000004
+        },
+        "DE-ABC-96": {
+          "all": 2.8,
+          "interior": 3.6666666666666665,
+          "upper": 1.5,
+          "bias": 1.8
+        },
+        "DE-ABC-96+residual": {
+          "all": 2.1999999999999997,
+          "interior": 2.9999999999999996,
+          "upper": 1.0,
+          "bias": 0.8000000000000004
+        },
+        "diffusion": {
+          "all": 3.6,
+          "interior": 3.0,
+          "upper": 4.5,
+          "bias": 0.2
+        },
+        "diffusion+residual": {
+          "all": 3.0249999999999995,
+          "interior": 2.041666666666666,
+          "upper": 4.5,
+          "bias": -0.17499999999999966
+        },
+        "DE-diffusion-16": {
+          "all": 5.2,
+          "interior": 3.1666666666666665,
+          "upper": 8.25,
+          "bias": 2.6
+        },
+        "DE-diffusion-16+residual": {
+          "all": 3.05,
+          "interior": 2.2499999999999996,
+          "upper": 4.25,
+          "bias": 2.3500000000000005
+        },
+        "DE-diffusion-48": {
+          "all": 5.0,
+          "interior": 2.8333333333333335,
+          "upper": 8.25,
+          "bias": 2.8
+        },
+        "DE-diffusion-48+residual": {
+          "all": 2.8500000000000005,
+          "interior": 1.9166666666666672,
+          "upper": 4.25,
+          "bias": 2.5500000000000003
+        },
+        "DE-diffusion-96": {
+          "all": 5.0,
+          "interior": 2.8333333333333335,
+          "upper": 8.25,
+          "bias": 2.8
+        },
+        "DE-diffusion-96+residual": {
+          "all": 2.8500000000000005,
+          "interior": 1.9166666666666672,
+          "upper": 4.25,
+          "bias": 2.5500000000000003
+        },
+        "shape-library+residual": {
+          "all": 3.216841116149323,
+          "interior": 2.7499999999999987,
+          "upper": 3.9171027903733098,
+          "bias": -0.5168411161493246
+        },
+        "dev-blend": {
+          "all": 1.749999999999999,
+          "interior": 1.9166666666666672,
+          "upper": 1.4999999999999964,
+          "bias": 0.2500000000000018
+        },
+        "empirical-tree": {
+          "all": 3.2186751631550137,
+          "interior": 2.325477537675013,
+          "upper": 4.558471601375015,
+          "bias": 1.931086399774621
+        },
+        "mechanism-tree": {
+          "all": 3.1711992295055667,
+          "interior": 2.3250616505627018,
+          "upper": 4.440405597919863,
+          "bias": 2.7253057232683076
+        }
+      }
+    ]
+  },
+  {
+    "cell": "470098860",
+    "cal_current": [
+      100.0,
+      150.0,
+      190.0
+    ],
+    "cal_count": [
+      1.5,
+      16.0,
+      24.0
+    ],
+    "by_seed": [
+      {
+        "nearest-current": {
+          "all": 3.5,
+          "interior": 2.8333333333333335,
+          "upper": 4.5,
+          "bias": -1.9
+        },
+        "linear": {
+          "all": 1.440000000000001,
+          "interior": 1.400000000000003,
+          "upper": 1.4999999999999982,
+          "bias": 0.719999999999998
+        },
+        "power-law": {
+          "all": 1.4249989546102275,
+          "interior": 1.4624316664065693,
+          "upper": 1.368849886915715,
+          "bias": 0.9940820449029856
+        },
+        "shape-library": {
+          "all": 1.2831911504998907,
+          "interior": 1.4150352320368924,
+          "upper": 1.085425028194388,
+          "bias": 0.40679654900376294
+        },
+        "prior": {
+          "all": 17.7,
+          "interior": 10.833333333333334,
+          "upper": 28.0,
+          "bias": -17.7
+        },
+        "prior+residual": {
+          "all": 2.640000000000002,
+          "interior": 1.400000000000003,
+          "upper": 4.5,
+          "bias": -1.680000000000001
+        },
+        "DE-prior-16": {
+          "all": 17.7,
+          "interior": 10.833333333333334,
+          "upper": 28.0,
+          "bias": -17.7
+        },
+        "DE-prior-16+residual": {
+          "all": 2.640000000000002,
+          "interior": 1.400000000000003,
+          "upper": 4.5,
+          "bias": -1.680000000000001
+        },
+        "DE-prior-48": {
+          "all": 14.1,
+          "interior": 10.166666666666666,
+          "upper": 20.0,
+          "bias": -14.1
+        },
+        "DE-prior-48+residual": {
+          "all": 1.1300000000000008,
+          "interior": 1.5500000000000014,
+          "upper": 0.5,
+          "bias": 0.2899999999999995
+        },
+        "DE-prior-96": {
+          "all": 4.2,
+          "interior": 5.5,
+          "upper": 2.25,
+          "bias": 2.0
+        },
+        "DE-prior-96+residual": {
+          "all": 1.2400000000000002,
+          "interior": 1.566666666666667,
+          "upper": 0.75,
+          "bias": -0.2800000000000001
+        },
+        "ABC": {
+          "all": 5.9,
+          "interior": 1.8333333333333333,
+          "upper": 12.0,
+          "bias": 3.9
+        },
+        "ABC+residual": {
+          "all": 4.83,
+          "interior": 1.7166666666666668,
+          "upper": 9.5,
+          "bias": 3.2900000000000005
+        },
+        "DE-ABC-16": {
+          "all": 4.9,
+          "interior": 2.6666666666666665,
+          "upper": 8.25,
+          "bias": 3.1
+        },
+        "DE-ABC-16+residual": {
+          "all": 3.95,
+          "interior": 1.7500000000000007,
+          "upper": 7.25,
+          "bias": 2.6499999999999995
+        },
+        "DE-ABC-48": {
+          "all": 4.9,
+          "interior": 2.6666666666666665,
+          "upper": 8.25,
+          "bias": 3.1
+        },
+        "DE-ABC-48+residual": {
+          "all": 3.95,
+          "interior": 1.7500000000000007,
+          "upper": 7.25,
+          "bias": 2.6499999999999995
+        },
+        "DE-ABC-96": {
+          "all": 4.9,
+          "interior": 2.6666666666666665,
+          "upper": 8.25,
+          "bias": 3.1
+        },
+        "DE-ABC-96+residual": {
+          "all": 3.95,
+          "interior": 1.7500000000000007,
+          "upper": 7.25,
+          "bias": 2.6499999999999995
+        },
+        "diffusion": {
+          "all": 19.4,
+          "interior": 17.666666666666668,
+          "upper": 22.0,
+          "bias": 19.4
+        },
+        "diffusion+residual": {
+          "all": 2.3699999999999997,
+          "interior": 1.2833333333333325,
+          "upper": 4.0,
+          "bias": 1.9100000000000001
+        },
+        "DE-diffusion-16": {
+          "all": 3.7,
+          "interior": 5.0,
+          "upper": 1.75,
+          "bias": 3.7
+        },
+        "DE-diffusion-16+residual": {
+          "all": 1.1800000000000004,
+          "interior": 1.8000000000000007,
+          "upper": 0.25,
+          "bias": -0.2600000000000001
+        },
+        "DE-diffusion-48": {
+          "all": 2.4,
+          "interior": 1.8333333333333333,
+          "upper": 3.25,
+          "bias": 2.4
+        },
+        "DE-diffusion-48+residual": {
+          "all": 2.0000000000000004,
+          "interior": 1.1666666666666674,
+          "upper": 3.25,
+          "bias": 1.1999999999999997
+        },
+        "DE-diffusion-96": {
+          "all": 4.3,
+          "interior": 3.5,
+          "upper": 5.5,
+          "bias": -1.5
+        },
+        "DE-diffusion-96+residual": {
+          "all": 1.8900000000000001,
+          "interior": 2.1500000000000004,
+          "upper": 1.5,
+          "bias": -0.43000000000000005
+        },
+        "shape-library+residual": {
+          "all": 1.2389231276272896,
+          "interior": 1.3888631109234348,
+          "upper": 1.0140131526830718,
+          "bias": 0.3904723614320028
+        },
+        "dev-blend": {
+          "all": 1.8899999999999995,
+          "interior": 2.1500000000000004,
+          "upper": 1.4999999999999982,
+          "bias": 0.7699999999999992
+        },
+        "empirical-tree": {
+          "all": 19.7590194367266,
+          "interior": 10.497753640509949,
+          "upper": 33.650918131051576,
+          "bias": 19.7590194367266
+        },
+        "mechanism-tree": {
+          "all": 13.846340582209042,
+          "interior": 5.8144822165568995,
+          "upper": 25.894128130687257,
+          "bias": 13.846340582209042
+        }
+      },
+      {
+        "nearest-current": {
+          "all": 3.5,
+          "interior": 2.8333333333333335,
+          "upper": 4.5,
+          "bias": -1.9
+        },
+        "linear": {
+          "all": 1.440000000000001,
+          "interior": 1.400000000000003,
+          "upper": 1.4999999999999982,
+          "bias": 0.719999999999998
+        },
+        "power-law": {
+          "all": 1.4249989546102275,
+          "interior": 1.4624316664065693,
+          "upper": 1.368849886915715,
+          "bias": 0.9940820449029856
+        },
+        "shape-library": {
+          "all": 1.2831911504998907,
+          "interior": 1.4150352320368924,
+          "upper": 1.085425028194388,
+          "bias": 0.40679654900376294
+        },
+        "prior": {
+          "all": 18.2,
+          "interior": 11.333333333333334,
+          "upper": 28.5,
+          "bias": -18.2
+        },
+        "prior+residual": {
+          "all": 2.640000000000002,
+          "interior": 1.400000000000003,
+          "upper": 4.5,
+          "bias": -1.680000000000001
+        },
+        "DE-prior-16": {
+          "all": 17.0,
+          "interior": 10.333333333333334,
+          "upper": 27.0,
+          "bias": -17.0
+        },
+        "DE-prior-16+residual": {
+          "all": 2.690000000000002,
+          "interior": 1.4833333333333363,
+          "upper": 4.5,
+          "bias": -1.730000000000001
+        },
+        "DE-prior-48": {
+          "all": 14.8,
+          "interior": 9.166666666666666,
+          "upper": 23.25,
+          "bias": -14.8
+        },
+        "DE-prior-48+residual": {
+          "all": 2.460000000000001,
+          "interior": 1.6000000000000014,
+          "upper": 3.75,
+          "bias": -1.4200000000000004
+        },
+        "DE-prior-96": {
+          "all": 3.7,
+          "interior": 1.8333333333333333,
+          "upper": 6.5,
+          "bias": 2.7
+        },
+        "DE-prior-96+residual": {
+          "all": 3.85,
+          "interior": 1.0833333333333333,
+          "upper": 8.0,
+          "bias": 3.35
+        },
+        "ABC": {
+          "all": 3.4,
+          "interior": 2.3333333333333335,
+          "upper": 5.0,
+          "bias": 1.6
+        },
+        "ABC+residual": {
+          "all": 2.5100000000000002,
+          "interior": 1.8500000000000005,
+          "upper": 3.5,
+          "bias": 1.13
+        },
+        "DE-ABC-16": {
+          "all": 3.2,
+          "interior": 1.8333333333333333,
+          "upper": 5.25,
+          "bias": 1.4
+        },
+        "DE-ABC-16+residual": {
+          "all": 2.55,
+          "interior": 1.4166666666666667,
+          "upper": 4.25,
+          "bias": 1.55
+        },
+        "DE-ABC-48": {
+          "all": 3.2,
+          "interior": 1.8333333333333333,
+          "upper": 5.25,
+          "bias": 1.4
+        },
+        "DE-ABC-48+residual": {
+          "all": 2.55,
+          "interior": 1.4166666666666667,
+          "upper": 4.25,
+          "bias": 1.55
+        },
+        "DE-ABC-96": {
+          "all": 3.2,
+          "interior": 1.8333333333333333,
+          "upper": 5.25,
+          "bias": 1.4
+        },
+        "DE-ABC-96+residual": {
+          "all": 2.55,
+          "interior": 1.4166666666666667,
+          "upper": 4.25,
+          "bias": 1.55
+        },
+        "diffusion": {
+          "all": 71.6,
+          "interior": 59.666666666666664,
+          "upper": 89.5,
+          "bias": 71.6
+        },
+        "diffusion+residual": {
+          "all": 10.870000000000001,
+          "interior": 4.116666666666667,
+          "upper": 21.0,
+          "bias": -3.889999999999996
+        },
+        "DE-diffusion-16": {
+          "all": 6.1,
+          "interior": 4.5,
+          "upper": 8.5,
+          "bias": 0.7
+        },
+        "DE-diffusion-16+residual": {
+          "all": 5.83,
+          "interior": 1.7166666666666675,
+          "upper": 12.0,
+          "bias": 4.39
+        },
+        "DE-diffusion-48": {
+          "all": 4.8,
+          "interior": 2.1666666666666665,
+          "upper": 8.75,
+          "bias": 2.2
+        },
+        "DE-diffusion-48+residual": {
+          "all": 3.45,
+          "interior": 1.2499999999999996,
+          "upper": 6.75,
+          "bias": 1.7500000000000004
+        },
+        "DE-diffusion-96": {
+          "all": 4.8,
+          "interior": 2.1666666666666665,
+          "upper": 8.75,
+          "bias": 2.2
+        },
+        "DE-diffusion-96+residual": {
+          "all": 3.45,
+          "interior": 1.2499999999999996,
+          "upper": 6.75,
+          "bias": 1.7500000000000004
+        },
+        "shape-library+residual": {
+          "all": 1.2389231276272896,
+          "interior": 1.3888631109234348,
+          "upper": 1.0140131526830718,
+          "bias": 0.3904723614320028
+        },
+        "dev-blend": {
+          "all": 1.349999999999999,
+          "interior": 1.2499999999999996,
+          "upper": 1.4999999999999982,
+          "bias": 0.24999999999999972
+        },
+        "empirical-tree": {
+          "all": 19.7590194367266,
+          "interior": 10.497753640509949,
+          "upper": 33.650918131051576,
+          "bias": 19.7590194367266
+        },
+        "mechanism-tree": {
+          "all": 17.417656969602007,
+          "interior": 10.65539591941797,
+          "upper": 27.561048544878062,
+          "bias": 17.417656969602007
+        }
+      },
+      {
+        "nearest-current": {
+          "all": 3.5,
+          "interior": 2.8333333333333335,
+          "upper": 4.5,
+          "bias": -1.9
+        },
+        "linear": {
+          "all": 1.440000000000001,
+          "interior": 1.400000000000003,
+          "upper": 1.4999999999999982,
+          "bias": 0.719999999999998
+        },
+        "power-law": {
+          "all": 1.4249989546102275,
+          "interior": 1.4624316664065693,
+          "upper": 1.368849886915715,
+          "bias": 0.9940820449029856
+        },
+        "shape-library": {
+          "all": 1.2831911504998907,
+          "interior": 1.4150352320368924,
+          "upper": 1.085425028194388,
+          "bias": 0.40679654900376294
+        },
+        "prior": {
+          "all": 15.9,
+          "interior": 10.166666666666666,
+          "upper": 24.5,
+          "bias": -15.9
+        },
+        "prior+residual": {
+          "all": 2.0000000000000013,
+          "interior": 1.666666666666669,
+          "upper": 2.5,
+          "bias": -1.0000000000000007
+        },
+        "DE-prior-16": {
+          "all": 5.5,
+          "interior": 4.333333333333333,
+          "upper": 7.25,
+          "bias": -4.7
+        },
+        "DE-prior-16+residual": {
+          "all": 0.8800000000000004,
+          "interior": 1.3000000000000007,
+          "upper": 0.25,
+          "bias": 0.23999999999999985
+        },
+        "DE-prior-48": {
+          "all": 5.5,
+          "interior": 4.333333333333333,
+          "upper": 7.25,
+          "bias": -4.7
+        },
+        "DE-prior-48+residual": {
+          "all": 0.8800000000000004,
+          "interior": 1.3000000000000007,
+          "upper": 0.25,
+          "bias": 0.23999999999999985
+        },
+        "DE-prior-96": {
+          "all": 3.0,
+          "interior": 4.0,
+          "upper": 1.5,
+          "bias": -2.2
+        },
+        "DE-prior-96+residual": {
+          "all": 1.1800000000000004,
+          "interior": 1.9666666666666675,
+          "upper": 0.0,
+          "bias": -0.2600000000000001
+        },
+        "ABC": {
+          "all": 4.6,
+          "interior": 2.5,
+          "upper": 7.75,
+          "bias": 1.8
+        },
+        "ABC+residual": {
+          "all": 4.040000000000001,
+          "interior": 1.9000000000000004,
+          "upper": 7.25,
+          "bias": 2.32
+        },
+        "DE-ABC-16": {
+          "all": 4.5,
+          "interior": 2.6666666666666665,
+          "upper": 7.25,
+          "bias": 1.9
+        },
+        "DE-ABC-16+residual": {
+          "all": 3.6400000000000006,
+          "interior": 1.566666666666667,
+          "upper": 6.75,
+          "bias": 2.32
+        },
+        "DE-ABC-48": {
+          "all": 4.5,
+          "interior": 2.6666666666666665,
+          "upper": 7.25,
+          "bias": 1.9
+        },
+        "DE-ABC-48+residual": {
+          "all": 3.6400000000000006,
+          "interior": 1.566666666666667,
+          "upper": 6.75,
+          "bias": 2.32
+        },
+        "DE-ABC-96": {
+          "all": 4.5,
+          "interior": 2.6666666666666665,
+          "upper": 7.25,
+          "bias": 1.9
+        },
+        "DE-ABC-96+residual": {
+          "all": 3.6400000000000006,
+          "interior": 1.566666666666667,
+          "upper": 6.75,
+          "bias": 2.32
+        },
+        "diffusion": {
+          "all": 17.7,
+          "interior": 11.333333333333334,
+          "upper": 27.25,
+          "bias": -17.7
+        },
+        "diffusion+residual": {
+          "all": 2.140000000000002,
+          "interior": 1.400000000000003,
+          "upper": 3.25,
+          "bias": -1.1800000000000013
+        },
+        "DE-diffusion-16": {
+          "all": 16.1,
+          "interior": 10.833333333333334,
+          "upper": 24.0,
+          "bias": -16.1
+        },
+        "DE-diffusion-16+residual": {
+          "all": 1.8800000000000008,
+          "interior": 1.466666666666668,
+          "upper": 2.5,
+          "bias": -0.9600000000000005
+        },
+        "DE-diffusion-48": {
+          "all": 12.4,
+          "interior": 8.666666666666666,
+          "upper": 18.0,
+          "bias": -12.4
+        },
+        "DE-diffusion-48+residual": {
+          "all": 1.7900000000000005,
+          "interior": 2.6500000000000012,
+          "upper": 0.5,
+          "bias": 0.46999999999999975
+        },
+        "DE-diffusion-96": {
+          "all": 5.7,
+          "interior": 3.3333333333333335,
+          "upper": 9.25,
+          "bias": 1.7
+        },
+        "DE-diffusion-96+residual": {
+          "all": 3.4799999999999995,
+          "interior": 1.2999999999999994,
+          "upper": 6.75,
+          "bias": 2.2400000000000007
+        },
+        "shape-library+residual": {
+          "all": 1.2389231276272896,
+          "interior": 1.3888631109234348,
+          "upper": 1.0140131526830718,
+          "bias": 0.3904723614320028
+        },
+        "dev-blend": {
+          "all": 1.379999999999999,
+          "interior": 1.2999999999999994,
+          "upper": 1.4999999999999982,
+          "bias": 0.13999999999999976
+        },
+        "empirical-tree": {
+          "all": 19.7590194367266,
+          "interior": 10.497753640509949,
+          "upper": 33.650918131051576,
+          "bias": 19.7590194367266
+        },
+        "mechanism-tree": {
+          "all": 19.26597348464459,
+          "interior": 11.363561550555408,
+          "upper": 31.119591385778364,
+          "bias": 19.26597348464459
+        }
+      }
+    ]
+  },
+  {
+    "cell": "471819401",
+    "cal_current": [
+      190.0,
+      250.0,
+      290.0
+    ],
+    "cal_count": [
+      1.0,
+      10.0,
+      20.0
+    ],
+    "by_seed": [
+      {
+        "nearest-current": {
+          "all": 2.8,
+          "interior": 2.3333333333333335,
+          "upper": 3.5,
+          "bias": 0.0
+        },
+        "linear": {
+          "all": 3.2,
+          "interior": 2.6666666666666656,
+          "upper": 4.000000000000002,
+          "bias": 2.0000000000000013
+        },
+        "power-law": {
+          "all": 4.057964653846762,
+          "interior": 2.244852073989964,
+          "upper": 6.777633523631959,
+          "bias": 2.6540369962203387
+        },
+        "shape-library": {
+          "all": 1.9083099329515245,
+          "interior": 2.8140374874534704,
+          "upper": 0.5497186011986059,
+          "bias": 0.8122369123614159
+        },
+        "prior": {
+          "all": 11.9,
+          "interior": 6.333333333333333,
+          "upper": 20.25,
+          "bias": -11.7
+        },
+        "prior+residual": {
+          "all": 2.849999999999999,
+          "interior": 2.583333333333332,
+          "upper": 3.25,
+          "bias": -1.0499999999999994
+        },
+        "DE-prior-16": {
+          "all": 11.9,
+          "interior": 6.333333333333333,
+          "upper": 20.25,
+          "bias": -11.7
+        },
+        "DE-prior-16+residual": {
+          "all": 2.849999999999999,
+          "interior": 2.583333333333332,
+          "upper": 3.25,
+          "bias": -1.0499999999999994
+        },
+        "DE-prior-48": {
+          "all": 6.8,
+          "interior": 4.833333333333333,
+          "upper": 9.75,
+          "bias": -3.8
+        },
+        "DE-prior-48+residual": {
+          "all": 2.249999999999999,
+          "interior": 2.583333333333332,
+          "upper": 1.75,
+          "bias": -0.24999999999999928
+        },
+        "DE-prior-96": {
+          "all": 5.3,
+          "interior": 4.833333333333333,
+          "upper": 6.0,
+          "bias": -2.3
+        },
+        "DE-prior-96+residual": {
+          "all": 1.6499999999999992,
+          "interior": 2.7499999999999987,
+          "upper": 0.0,
+          "bias": 0.15000000000000072
+        },
+        "ABC": {
+          "all": 3.0,
+          "interior": 3.0,
+          "upper": 3.0,
+          "bias": 1.8
+        },
+        "ABC+residual": {
+          "all": 3.0,
+          "interior": 2.3333333333333335,
+          "upper": 4.0,
+          "bias": 1.8
+        },
+        "DE-ABC-16": {
+          "all": 2.9,
+          "interior": 1.8333333333333333,
+          "upper": 4.5,
+          "bias": 1.9
+        },
+        "DE-ABC-16+residual": {
+          "all": 2.5333333333333337,
+          "interior": 1.555555555555556,
+          "upper": 4.0,
+          "bias": 1.0
+        },
+        "DE-ABC-48": {
+          "all": 3.0,
+          "interior": 3.1666666666666665,
+          "upper": 2.75,
+          "bias": 2.2
+        },
+        "DE-ABC-48+residual": {
+          "all": 2.55,
+          "interior": 2.416666666666666,
+          "upper": 2.75,
+          "bias": 1.2500000000000004
+        },
+        "DE-ABC-96": {
+          "all": 3.0,
+          "interior": 3.1666666666666665,
+          "upper": 2.75,
+          "bias": 2.2
+        },
+        "DE-ABC-96+residual": {
+          "all": 2.55,
+          "interior": 2.416666666666666,
+          "upper": 2.75,
+          "bias": 1.2500000000000004
+        },
+        "diffusion": {
+          "all": 66.6,
+          "interior": 60.333333333333336,
+          "upper": 76.0,
+          "bias": 66.6
+        },
+        "diffusion+residual": {
+          "all": 5.95,
+          "interior": 3.9166666666666665,
+          "upper": 9.0,
+          "bias": 4.65
+        },
+        "DE-diffusion-16": {
+          "all": 11.0,
+          "interior": 5.833333333333333,
+          "upper": 18.75,
+          "bias": -10.4
+        },
+        "DE-diffusion-16+residual": {
+          "all": 2.6499999999999995,
+          "interior": 2.583333333333332,
+          "upper": 2.75,
+          "bias": -0.6499999999999992
+        },
+        "DE-diffusion-48": {
+          "all": 7.4,
+          "interior": 4.333333333333333,
+          "upper": 12.0,
+          "bias": -6.4
+        },
+        "DE-diffusion-48+residual": {
+          "all": 1.6499999999999992,
+          "interior": 2.4166666666666656,
+          "upper": 0.5,
+          "bias": 0.15000000000000072
+        },
+        "DE-diffusion-96": {
+          "all": 4.8,
+          "interior": 5.166666666666667,
+          "upper": 4.25,
+          "bias": -0.8
+        },
+        "DE-diffusion-96+residual": {
+          "all": 1.9999999999999993,
+          "interior": 2.4999999999999987,
+          "upper": 1.25,
+          "bias": 0.8000000000000007
+        },
+        "shape-library+residual": {
+          "all": 2.0081951223889503,
+          "interior": 2.751146812622496,
+          "upper": 0.8937675870386315,
+          "bias": 0.849971317259995
+        },
+        "dev-blend": {
+          "all": 3.1,
+          "interior": 2.4999999999999987,
+          "upper": 4.000000000000002,
+          "bias": 1.9000000000000015
+        },
+        "empirical-tree": {
+          "all": 30.83541825485704,
+          "interior": 18.31310955447604,
+          "upper": 49.61888130542854,
+          "bias": 30.83541825485704
+        },
+        "mechanism-tree": {
+          "all": 30.687184976450293,
+          "interior": 13.876486319016953,
+          "upper": 55.9032329626003,
+          "bias": 30.687184976450293
+        }
+      },
+      {
+        "nearest-current": {
+          "all": 2.8,
+          "interior": 2.3333333333333335,
+          "upper": 3.5,
+          "bias": 0.0
+        },
+        "linear": {
+          "all": 3.2,
+          "interior": 2.6666666666666656,
+          "upper": 4.000000000000002,
+          "bias": 2.0000000000000013
+        },
+        "power-law": {
+          "all": 4.057964653846762,
+          "interior": 2.244852073989964,
+          "upper": 6.777633523631959,
+          "bias": 2.6540369962203387
+        },
+        "shape-library": {
+          "all": 1.9083099329515245,
+          "interior": 2.8140374874534704,
+          "upper": 0.5497186011986059,
+          "bias": 0.8122369123614159
+        },
+        "prior": {
+          "all": 13.7,
+          "interior": 7.5,
+          "upper": 23.0,
+          "bias": -13.7
+        },
+        "prior+residual": {
+          "all": 2.999999999999999,
+          "interior": 2.6666666666666656,
+          "upper": 3.5,
+          "bias": -0.9999999999999993
+        },
+        "DE-prior-16": {
+          "all": 13.7,
+          "interior": 7.5,
+          "upper": 23.0,
+          "bias": -13.7
+        },
+        "DE-prior-16+residual": {
+          "all": 2.999999999999999,
+          "interior": 2.6666666666666656,
+          "upper": 3.5,
+          "bias": -0.9999999999999993
+        },
+        "DE-prior-48": {
+          "all": 10.4,
+          "interior": 5.5,
+          "upper": 17.75,
+          "bias": -9.4
+        },
+        "DE-prior-48+residual": {
+          "all": 3.0499999999999994,
+          "interior": 3.2499999999999987,
+          "upper": 2.75,
+          "bias": -0.24999999999999928
+        },
+        "DE-prior-96": {
+          "all": 5.7,
+          "interior": 6.166666666666667,
+          "upper": 5.0,
+          "bias": 0.9
+        },
+        "DE-prior-96+residual": {
+          "all": 2.599999999999999,
+          "interior": 2.9999999999999987,
+          "upper": 2.0,
+          "bias": -0.1999999999999993
+        },
+        "ABC": {
+          "all": 2.0,
+          "interior": 2.5,
+          "upper": 1.25,
+          "bias": -0.2
+        },
+        "ABC+residual": {
+          "all": 2.8,
+          "interior": 2.1666666666666665,
+          "upper": 3.75,
+          "bias": 1.2
+        },
+        "DE-ABC-16": {
+          "all": 2.5,
+          "interior": 1.6666666666666667,
+          "upper": 3.75,
+          "bias": 1.3
+        },
+        "DE-ABC-16+residual": {
+          "all": 2.583333333333333,
+          "interior": 1.8055555555555554,
+          "upper": 3.75,
+          "bias": 1.15
+        },
+        "DE-ABC-48": {
+          "all": 5.3,
+          "interior": 2.3333333333333335,
+          "upper": 9.75,
+          "bias": 2.9
+        },
+        "DE-ABC-48+residual": {
+          "all": 5.2,
+          "interior": 2.1666666666666665,
+          "upper": 9.75,
+          "bias": 3.2
+        },
+        "DE-ABC-96": {
+          "all": 3.5,
+          "interior": 2.3333333333333335,
+          "upper": 5.25,
+          "bias": 1.5
+        },
+        "DE-ABC-96+residual": {
+          "all": 3.583333333333333,
+          "interior": 2.138888888888889,
+          "upper": 5.75,
+          "bias": 1.55
+        },
+        "diffusion": {
+          "all": 8.8,
+          "interior": 3.1666666666666665,
+          "upper": 17.25,
+          "bias": 6.8
+        },
+        "diffusion+residual": {
+          "all": 13.566666666666666,
+          "interior": 6.944444444444444,
+          "upper": 23.5,
+          "bias": -13.5
+        },
+        "DE-diffusion-16": {
+          "all": 13.5,
+          "interior": 7.5,
+          "upper": 22.5,
+          "bias": -13.5
+        },
+        "DE-diffusion-16+residual": {
+          "all": 2.9499999999999993,
+          "interior": 2.583333333333332,
+          "upper": 3.5,
+          "bias": -0.9499999999999993
+        },
+        "DE-diffusion-48": {
+          "all": 12.2,
+          "interior": 5.833333333333333,
+          "upper": 21.75,
+          "bias": -12.2
+        },
+        "DE-diffusion-48+residual": {
+          "all": 2.4500000000000006,
+          "interior": 1.9166666666666679,
+          "upper": 3.25,
+          "bias": -0.1499999999999993
+        },
+        "DE-diffusion-96": {
+          "all": 4.7,
+          "interior": 1.5,
+          "upper": 9.5,
+          "bias": 2.9
+        },
+        "DE-diffusion-96+residual": {
+          "all": 13.75,
+          "interior": 5.250000000000001,
+          "upper": 26.5,
+          "bias": 13.75
+        },
+        "shape-library+residual": {
+          "all": 2.0081951223889503,
+          "interior": 2.751146812622496,
+          "upper": 0.8937675870386315,
+          "bias": 0.849971317259995
+        },
+        "dev-blend": {
+          "all": 4.750000000000002,
+          "interior": 5.250000000000001,
+          "upper": 4.000000000000002,
+          "bias": 4.750000000000002
+        },
+        "empirical-tree": {
+          "all": 30.83541825485704,
+          "interior": 18.31310955447604,
+          "upper": 49.61888130542854,
+          "bias": 30.83541825485704
+        },
+        "mechanism-tree": {
+          "all": 32.19212187301405,
+          "interior": 17.44970335690923,
+          "upper": 54.3057496471713,
+          "bias": 32.19212187301405
+        }
+      },
+      {
+        "nearest-current": {
+          "all": 2.8,
+          "interior": 2.3333333333333335,
+          "upper": 3.5,
+          "bias": 0.0
+        },
+        "linear": {
+          "all": 3.2,
+          "interior": 2.6666666666666656,
+          "upper": 4.000000000000002,
+          "bias": 2.0000000000000013
+        },
+        "power-law": {
+          "all": 4.057964653846762,
+          "interior": 2.244852073989964,
+          "upper": 6.777633523631959,
+          "bias": 2.6540369962203387
+        },
+        "shape-library": {
+          "all": 1.9083099329515245,
+          "interior": 2.8140374874534704,
+          "upper": 0.5497186011986059,
+          "bias": 0.8122369123614159
+        },
+        "prior": {
+          "all": 14.2,
+          "interior": 8.0,
+          "upper": 23.5,
+          "bias": -14.2
+        },
+        "prior+residual": {
+          "all": 2.999999999999999,
+          "interior": 2.6666666666666656,
+          "upper": 3.5,
+          "bias": -0.9999999999999993
+        },
+        "DE-prior-16": {
+          "all": 14.0,
+          "interior": 8.0,
+          "upper": 23.0,
+          "bias": -14.0
+        },
+        "DE-prior-16+residual": {
+          "all": 2.7999999999999994,
+          "interior": 2.6666666666666656,
+          "upper": 3.0,
+          "bias": -0.7999999999999993
+        },
+        "DE-prior-48": {
+          "all": 13.0,
+          "interior": 6.833333333333333,
+          "upper": 22.25,
+          "bias": -12.8
+        },
+        "DE-prior-48+residual": {
+          "all": 2.749999999999999,
+          "interior": 2.4166666666666647,
+          "upper": 3.25,
+          "bias": -0.949999999999999
+        },
+        "DE-prior-96": {
+          "all": 5.8,
+          "interior": 3.5,
+          "upper": 9.25,
+          "bias": -5.0
+        },
+        "DE-prior-96+residual": {
+          "all": 1.4499999999999993,
+          "interior": 1.5833333333333321,
+          "upper": 1.25,
+          "bias": -0.6499999999999992
+        },
+        "ABC": {
+          "all": 4.0,
+          "interior": 3.1666666666666665,
+          "upper": 5.25,
+          "bias": 1.4
+        },
+        "ABC+residual": {
+          "all": 5.0,
+          "interior": 2.8333333333333335,
+          "upper": 8.25,
+          "bias": 3.2
+        },
+        "DE-ABC-16": {
+          "all": 3.6,
+          "interior": 2.8333333333333335,
+          "upper": 4.75,
+          "bias": 1.8
+        },
+        "DE-ABC-16+residual": {
+          "all": 3.9,
+          "interior": 1.9999999999999998,
+          "upper": 6.75,
+          "bias": 2.7
+        },
+        "DE-ABC-48": {
+          "all": 3.6,
+          "interior": 2.8333333333333335,
+          "upper": 4.75,
+          "bias": 1.8
+        },
+        "DE-ABC-48+residual": {
+          "all": 3.9,
+          "interior": 1.9999999999999998,
+          "upper": 6.75,
+          "bias": 2.7
+        },
+        "DE-ABC-96": {
+          "all": 4.0,
+          "interior": 3.1666666666666665,
+          "upper": 5.25,
+          "bias": 2.8
+        },
+        "DE-ABC-96+residual": {
+          "all": 3.65,
+          "interior": 2.25,
+          "upper": 5.75,
+          "bias": 2.55
+        },
+        "diffusion": {
+          "all": 14.2,
+          "interior": 8.0,
+          "upper": 23.5,
+          "bias": -14.2
+        },
+        "diffusion+residual": {
+          "all": 2.999999999999999,
+          "interior": 2.6666666666666656,
+          "upper": 3.5,
+          "bias": -0.9999999999999993
+        },
+        "DE-diffusion-16": {
+          "all": 14.2,
+          "interior": 8.0,
+          "upper": 23.5,
+          "bias": -14.2
+        },
+        "DE-diffusion-16+residual": {
+          "all": 2.999999999999999,
+          "interior": 2.6666666666666656,
+          "upper": 3.5,
+          "bias": -0.9999999999999993
+        },
+        "DE-diffusion-48": {
+          "all": 12.6,
+          "interior": 6.833333333333333,
+          "upper": 21.25,
+          "bias": -12.6
+        },
+        "DE-diffusion-48+residual": {
+          "all": 2.6499999999999995,
+          "interior": 2.583333333333332,
+          "upper": 2.75,
+          "bias": -0.6499999999999992
+        },
+        "DE-diffusion-96": {
+          "all": 7.6,
+          "interior": 4.833333333333333,
+          "upper": 11.75,
+          "bias": 1.8
+        },
+        "DE-diffusion-96+residual": {
+          "all": 8.75,
+          "interior": 3.4166666666666665,
+          "upper": 16.75,
+          "bias": 6.45
+        },
+        "shape-library+residual": {
+          "all": 2.0081951223889503,
+          "interior": 2.751146812622496,
+          "upper": 0.8937675870386315,
+          "bias": 0.849971317259995
+        },
+        "dev-blend": {
+          "all": 3.650000000000001,
+          "interior": 3.4166666666666665,
+          "upper": 4.000000000000002,
+          "bias": 1.3500000000000008
+        },
+        "empirical-tree": {
+          "all": 30.83541825485704,
+          "interior": 18.31310955447604,
+          "upper": 49.61888130542854,
+          "bias": 30.83541825485704
+        },
+        "mechanism-tree": {
+          "all": 35.05934792614836,
+          "interior": 19.3176871365671,
+          "upper": 58.67183911052026,
+          "bias": 35.05934792614836
+        }
+      }
+    ]
+  },
+  {
+    "cell": "485574832",
+    "cal_current": [
+      190.0,
+      230.0,
+      270.0
+    ],
+    "cal_count": [
+      1.0,
+      8.0,
+      16.0
+    ],
+    "by_seed": [
+      {
+        "nearest-current": {
+          "all": 6.0,
+          "interior": 3.3333333333333335,
+          "upper": 10.0,
+          "bias": -6.0
+        },
+        "linear": {
+          "all": 0.8500000000000018,
+          "interior": 1.4166666666666685,
+          "upper": 1.7763568394002505e-15,
+          "bias": -0.1500000000000025
+        },
+        "power-law": {
+          "all": 1.733848255969992,
+          "interior": 1.5326674022698012,
+          "upper": 2.0356195365202776,
+          "bias": 0.4787747801429708
+        },
+        "shape-library": {
+          "all": 1.6558880752648757,
+          "interior": 1.3809104000229453,
+          "upper": 2.0683545881277716,
+          "bias": -0.9121835099842694
+        },
+        "prior": {
+          "all": 14.0,
+          "interior": 6.666666666666667,
+          "upper": 25.0,
+          "bias": -14.0
+        },
+        "prior+residual": {
+          "all": 4.450000000000001,
+          "interior": 1.4166666666666685,
+          "upper": 9.0,
+          "bias": -3.7500000000000013
+        },
+        "DE-prior-16": {
+          "all": 10.9,
+          "interior": 4.333333333333333,
+          "upper": 20.75,
+          "bias": -10.9
+        },
+        "DE-prior-16+residual": {
+          "all": 4.15,
+          "interior": 1.0833333333333348,
+          "upper": 8.75,
+          "bias": -3.6500000000000012
+        },
+        "DE-prior-48": {
+          "all": 8.6,
+          "interior": 3.5,
+          "upper": 16.25,
+          "bias": -7.4
+        },
+        "DE-prior-48+residual": {
+          "all": 4.250000000000001,
+          "interior": 1.5833333333333348,
+          "upper": 8.25,
+          "bias": -3.6500000000000012
+        },
+        "DE-prior-96": {
+          "all": 8.9,
+          "interior": 4.0,
+          "upper": 16.25,
+          "bias": -8.9
+        },
+        "DE-prior-96+residual": {
+          "all": 4.175,
+          "interior": 1.458333333333333,
+          "upper": 8.25,
+          "bias": -3.525000000000001
+        },
+        "ABC": {
+          "all": 1.4,
+          "interior": 2.0,
+          "upper": 0.5,
+          "bias": -0.4
+        },
+        "ABC+residual": {
+          "all": 1.5,
+          "interior": 1.5,
+          "upper": 1.5,
+          "bias": 0.09999999999999973
+        },
+        "DE-ABC-16": {
+          "all": 2.4,
+          "interior": 2.1666666666666665,
+          "upper": 2.75,
+          "bias": -1.6
+        },
+        "DE-ABC-16+residual": {
+          "all": 1.6,
+          "interior": 1.8333333333333333,
+          "upper": 1.25,
+          "bias": -1.1
+        },
+        "DE-ABC-48": {
+          "all": 2.4,
+          "interior": 2.1666666666666665,
+          "upper": 2.75,
+          "bias": -1.6
+        },
+        "DE-ABC-48+residual": {
+          "all": 1.6,
+          "interior": 1.8333333333333333,
+          "upper": 1.25,
+          "bias": -1.1
+        },
+        "DE-ABC-96": {
+          "all": 2.4,
+          "interior": 2.1666666666666665,
+          "upper": 2.75,
+          "bias": -1.6
+        },
+        "DE-ABC-96+residual": {
+          "all": 1.6,
+          "interior": 1.8333333333333333,
+          "upper": 1.25,
+          "bias": -1.1
+        },
+        "diffusion": {
+          "all": 49.0,
+          "interior": 43.666666666666664,
+          "upper": 57.0,
+          "bias": 49.0
+        },
+        "diffusion+residual": {
+          "all": 3.3749999999999987,
+          "interior": 1.6249999999999976,
+          "upper": 6.0,
+          "bias": 2.8750000000000013
+        },
+        "DE-diffusion-16": {
+          "all": 1.5,
+          "interior": 2.0,
+          "upper": 0.75,
+          "bias": 0.5
+        },
+        "DE-diffusion-16+residual": {
+          "all": 1.8500000000000003,
+          "interior": 1.9166666666666672,
+          "upper": 1.75,
+          "bias": -0.2500000000000007
+        },
+        "DE-diffusion-48": {
+          "all": 2.9,
+          "interior": 3.8333333333333335,
+          "upper": 1.5,
+          "bias": -1.9
+        },
+        "DE-diffusion-48+residual": {
+          "all": 3.7,
+          "interior": 1.8333333333333337,
+          "upper": 6.5,
+          "bias": 2.099999999999999
+        },
+        "DE-diffusion-96": {
+          "all": 6.2,
+          "interior": 4.666666666666667,
+          "upper": 8.5,
+          "bias": 0.6
+        },
+        "DE-diffusion-96+residual": {
+          "all": 6.025,
+          "interior": 2.375,
+          "upper": 11.5,
+          "bias": 3.725
+        },
+        "shape-library+residual": {
+          "all": 1.661229868142486,
+          "interior": 1.3578854307229047,
+          "upper": 2.116246524271858,
+          "bias": -0.9241564940202913
+        },
+        "dev-blend": {
+          "all": 1.4250000000000007,
+          "interior": 2.375,
+          "upper": 1.7763568394002505e-15,
+          "bias": -0.8750000000000011
+        },
+        "empirical-tree": {
+          "all": 20.690426567809833,
+          "interior": 9.787204481148663,
+          "upper": 37.04525969780159,
+          "bias": 20.690426567809833
+        },
+        "mechanism-tree": {
+          "all": 23.098284694365866,
+          "interior": 8.323506371605491,
+          "upper": 45.260452178506426,
+          "bias": 23.098284694365866
+        }
+      },
+      {
+        "nearest-current": {
+          "all": 6.0,
+          "interior": 3.3333333333333335,
+          "upper": 10.0,
+          "bias": -6.0
+        },
+        "linear": {
+          "all": 0.8500000000000018,
+          "interior": 1.4166666666666685,
+          "upper": 1.7763568394002505e-15,
+          "bias": -0.1500000000000025
+        },
+        "power-law": {
+          "all": 1.733848255969992,
+          "interior": 1.5326674022698012,
+          "upper": 2.0356195365202776,
+          "bias": 0.4787747801429708
+        },
+        "shape-library": {
+          "all": 1.6558880752648757,
+          "interior": 1.3809104000229453,
+          "upper": 2.0683545881277716,
+          "bias": -0.9121835099842694
+        },
+        "prior": {
+          "all": 13.4,
+          "interior": 5.666666666666667,
+          "upper": 25.0,
+          "bias": -13.4
+        },
+        "prior+residual": {
+          "all": 4.850000000000001,
+          "interior": 1.4166666666666685,
+          "upper": 10.0,
+          "bias": -4.150000000000001
+        },
+        "DE-prior-16": {
+          "all": 13.1,
+          "interior": 5.5,
+          "upper": 24.5,
+          "bias": -12.9
+        },
+        "DE-prior-16+residual": {
+          "all": 4.850000000000001,
+          "interior": 1.4166666666666685,
+          "upper": 10.0,
+          "bias": -4.150000000000001
+        },
+        "DE-prior-48": {
+          "all": 11.0,
+          "interior": 4.5,
+          "upper": 20.75,
+          "bias": -10.2
+        },
+        "DE-prior-48+residual": {
+          "all": 4.475000000000001,
+          "interior": 1.2916666666666683,
+          "upper": 9.25,
+          "bias": -3.8250000000000015
+        },
+        "DE-prior-96": {
+          "all": 7.4,
+          "interior": 4.333333333333333,
+          "upper": 12.0,
+          "bias": -4.2
+        },
+        "DE-prior-96+residual": {
+          "all": 2.9750000000000005,
+          "interior": 1.6250000000000016,
+          "upper": 5.0,
+          "bias": -2.3250000000000015
+        },
+        "ABC": {
+          "all": 1.7,
+          "interior": 2.1666666666666665,
+          "upper": 1.0,
+          "bias": -0.3
+        },
+        "ABC+residual": {
+          "all": 1.75,
+          "interior": 1.5833333333333333,
+          "upper": 2.0,
+          "bias": 0.44999999999999973
+        },
+        "DE-ABC-16": {
+          "all": 2.9,
+          "interior": 2.1666666666666665,
+          "upper": 4.0,
+          "bias": 0.5
+        },
+        "DE-ABC-16+residual": {
+          "all": 2.875,
+          "interior": 1.7916666666666667,
+          "upper": 4.5,
+          "bias": 0.8749999999999997
+        },
+        "DE-ABC-48": {
+          "all": 2.9,
+          "interior": 2.1666666666666665,
+          "upper": 4.0,
+          "bias": 0.5
+        },
+        "DE-ABC-48+residual": {
+          "all": 2.575,
+          "interior": 1.9583333333333333,
+          "upper": 3.5,
+          "bias": 0.37499999999999967
+        },
+        "DE-ABC-96": {
+          "all": 2.9,
+          "interior": 2.1666666666666665,
+          "upper": 4.0,
+          "bias": 0.5
+        },
+        "DE-ABC-96+residual": {
+          "all": 2.575,
+          "interior": 1.9583333333333333,
+          "upper": 3.5,
+          "bias": 0.37499999999999967
+        },
+        "diffusion": {
+          "all": 14.9,
+          "interior": 3.0,
+          "upper": 32.75,
+          "bias": 11.3
+        },
+        "diffusion+residual": {
+          "all": 17.725,
+          "interior": 2.3749999999999996,
+          "upper": 40.75,
+          "bias": 16.425
+        },
+        "DE-diffusion-16": {
+          "all": 21.5,
+          "interior": 2.5,
+          "upper": 50.0,
+          "bias": 18.5
+        },
+        "DE-diffusion-16+residual": {
+          "all": 24.675,
+          "interior": 2.1249999999999987,
+          "upper": 58.5,
+          "bias": 23.375
+        },
+        "DE-diffusion-48": {
+          "all": 6.0,
+          "interior": 2.1666666666666665,
+          "upper": 11.75,
+          "bias": -6.0
+        },
+        "DE-diffusion-48+residual": {
+          "all": 2.5249999999999995,
+          "interior": 2.0416666666666656,
+          "upper": 3.25,
+          "bias": -1.3750000000000007
+        },
+        "DE-diffusion-96": {
+          "all": 2.0,
+          "interior": 2.6666666666666665,
+          "upper": 1.0,
+          "bias": -1.0
+        },
+        "DE-diffusion-96+residual": {
+          "all": 2.625,
+          "interior": 1.375,
+          "upper": 4.5,
+          "bias": 1.6249999999999996
+        },
+        "shape-library+residual": {
+          "all": 1.661229868142486,
+          "interior": 1.3578854307229047,
+          "upper": 2.116246524271858,
+          "bias": -0.9241564940202913
+        },
+        "dev-blend": {
+          "all": 0.8250000000000007,
+          "interior": 1.375,
+          "upper": 1.7763568394002505e-15,
+          "bias": -0.175000000000001
+        },
+        "empirical-tree": {
+          "all": 20.690426567809833,
+          "interior": 9.787204481148663,
+          "upper": 37.04525969780159,
+          "bias": 20.690426567809833
+        },
+        "mechanism-tree": {
+          "all": 23.452761400984933,
+          "interior": 11.017402276967156,
+          "upper": 42.1058000870116,
+          "bias": 23.452761400984933
+        }
+      },
+      {
+        "nearest-current": {
+          "all": 6.0,
+          "interior": 3.3333333333333335,
+          "upper": 10.0,
+          "bias": -6.0
+        },
+        "linear": {
+          "all": 0.8500000000000018,
+          "interior": 1.4166666666666685,
+          "upper": 1.7763568394002505e-15,
+          "bias": -0.1500000000000025
+        },
+        "power-law": {
+          "all": 1.733848255969992,
+          "interior": 1.5326674022698012,
+          "upper": 2.0356195365202776,
+          "bias": 0.4787747801429708
+        },
+        "shape-library": {
+          "all": 1.6558880752648757,
+          "interior": 1.3809104000229453,
+          "upper": 2.0683545881277716,
+          "bias": -0.9121835099842694
+        },
+        "prior": {
+          "all": 53.9,
+          "interior": 49.166666666666664,
+          "upper": 61.0,
+          "bias": 53.9
+        },
+        "prior+residual": {
+          "all": 3.85,
+          "interior": 2.75,
+          "upper": 5.5,
+          "bias": 0.55
+        },
+        "DE-prior-16": {
+          "all": 12.0,
+          "interior": 5.166666666666667,
+          "upper": 22.25,
+          "bias": -11.6
+        },
+        "DE-prior-16+residual": {
+          "all": 4.700000000000001,
+          "interior": 1.6666666666666685,
+          "upper": 9.25,
+          "bias": -4.100000000000001
+        },
+        "DE-prior-48": {
+          "all": 12.0,
+          "interior": 5.166666666666667,
+          "upper": 22.25,
+          "bias": -11.6
+        },
+        "DE-prior-48+residual": {
+          "all": 4.700000000000001,
+          "interior": 1.6666666666666685,
+          "upper": 9.25,
+          "bias": -4.100000000000001
+        },
+        "DE-prior-96": {
+          "all": 12.0,
+          "interior": 5.333333333333333,
+          "upper": 22.0,
+          "bias": -11.4
+        },
+        "DE-prior-96+residual": {
+          "all": 4.900000000000001,
+          "interior": 1.833333333333335,
+          "upper": 9.5,
+          "bias": -4.400000000000001
+        },
+        "ABC": {
+          "all": 3.0,
+          "interior": 2.3333333333333335,
+          "upper": 4.0,
+          "bias": 0.6
+        },
+        "ABC+residual": {
+          "all": 2.65,
+          "interior": 1.7500000000000002,
+          "upper": 4.0,
+          "bias": 0.8499999999999996
+        },
+        "DE-ABC-16": {
+          "all": 2.3,
+          "interior": 1.8333333333333333,
+          "upper": 3.0,
+          "bias": 0.3
+        },
+        "DE-ABC-16+residual": {
+          "all": 2.125,
+          "interior": 1.5416666666666667,
+          "upper": 3.0,
+          "bias": 0.4249999999999997
+        },
+        "DE-ABC-48": {
+          "all": 2.3,
+          "interior": 1.8333333333333333,
+          "upper": 3.0,
+          "bias": 0.3
+        },
+        "DE-ABC-48+residual": {
+          "all": 2.125,
+          "interior": 1.5416666666666667,
+          "upper": 3.0,
+          "bias": 0.4249999999999997
+        },
+        "DE-ABC-96": {
+          "all": 2.3,
+          "interior": 1.8333333333333333,
+          "upper": 3.0,
+          "bias": 0.3
+        },
+        "DE-ABC-96+residual": {
+          "all": 2.125,
+          "interior": 1.5416666666666667,
+          "upper": 3.0,
+          "bias": 0.4249999999999997
+        },
+        "diffusion": {
+          "all": 14.4,
+          "interior": 6.666666666666667,
+          "upper": 26.0,
+          "bias": -14.4
+        },
+        "diffusion+residual": {
+          "all": 4.850000000000001,
+          "interior": 1.4166666666666685,
+          "upper": 10.0,
+          "bias": -4.150000000000001
+        },
+        "DE-diffusion-16": {
+          "all": 10.3,
+          "interior": 4.5,
+          "upper": 19.0,
+          "bias": -9.1
+        },
+        "DE-diffusion-16+residual": {
+          "all": 4.400000000000001,
+          "interior": 1.6666666666666685,
+          "upper": 8.5,
+          "bias": -3.6000000000000014
+        },
+        "DE-diffusion-48": {
+          "all": 6.0,
+          "interior": 3.6666666666666665,
+          "upper": 9.5,
+          "bias": -4.0
+        },
+        "DE-diffusion-48+residual": {
+          "all": 2.8500000000000005,
+          "interior": 2.0833333333333344,
+          "upper": 4.0,
+          "bias": -2.250000000000001
+        },
+        "DE-diffusion-96": {
+          "all": 6.4,
+          "interior": 4.333333333333333,
+          "upper": 9.5,
+          "bias": -3.0
+        },
+        "DE-diffusion-96+residual": {
+          "all": 2.525000000000001,
+          "interior": 1.541666666666668,
+          "upper": 4.0,
+          "bias": -1.8750000000000013
+        },
+        "shape-library+residual": {
+          "all": 1.661229868142486,
+          "interior": 1.3578854307229047,
+          "upper": 2.116246524271858,
+          "bias": -0.9241564940202913
+        },
+        "dev-blend": {
+          "all": 0.9250000000000016,
+          "interior": 1.541666666666668,
+          "upper": 1.7763568394002505e-15,
+          "bias": -0.27500000000000197
+        },
+        "empirical-tree": {
+          "all": 20.690426567809833,
+          "interior": 9.787204481148663,
+          "upper": 37.04525969780159,
+          "bias": 20.690426567809833
+        },
+        "mechanism-tree": {
+          "all": 26.408572390364736,
+          "interior": 13.023476778105158,
+          "upper": 46.486215808754096,
+          "bias": 26.408572390364736
+        }
+      }
+    ]
+  },
+  {
+    "cell": "486175203",
+    "cal_current": [
+      70.0,
+      130.0,
+      170.0
+    ],
+    "cal_count": [
+      1.0,
+      14.0,
+      34.0
+    ],
+    "by_seed": [
+      {
+        "nearest-current": {
+          "all": 9.666666666666666,
+          "interior": 13.0,
+          "upper": 3.0,
+          "bias": -5.333333333333333
+        },
+        "linear": {
+          "all": 10.638888888888888,
+          "interior": 9.958333333333332,
+          "upper": 12.0,
+          "bias": 0.9722222222222214
+        },
+        "power-law": {
+          "all": 13.197544256350708,
+          "interior": 11.035127523477765,
+          "upper": 17.522377722096593,
+          "bias": 1.6818482755810837
+        },
+        "shape-library": {
+          "all": 9.772346931336534,
+          "interior": 10.872007047498979,
+          "upper": 7.573026699011642,
+          "bias": -3.076631349343341
+        },
+        "prior": {
+          "all": 22.833333333333332,
+          "interior": 16.25,
+          "upper": 36.0,
+          "bias": -22.833333333333332
+        },
+        "prior+residual": {
+          "all": 7.638888888888888,
+          "interior": 9.958333333333332,
+          "upper": 3.0,
+          "bias": -4.027777777777779
+        },
+        "DE-prior-16": {
+          "all": 21.0,
+          "interior": 15.0,
+          "upper": 33.0,
+          "bias": -20.166666666666668
+        },
+        "DE-prior-16+residual": {
+          "all": 7.6805555555555545,
+          "interior": 10.020833333333332,
+          "upper": 3.0,
+          "bias": -4.0694444444444455
+        },
+        "DE-prior-48": {
+          "all": 13.333333333333334,
+          "interior": 11.75,
+          "upper": 16.5,
+          "bias": -10.333333333333334
+        },
+        "DE-prior-48+residual": {
+          "all": 6.777777777777778,
+          "interior": 9.666666666666666,
+          "upper": 1.0,
+          "bias": -2.555555555555556
+        },
+        "DE-prior-96": {
+          "all": 11.666666666666666,
+          "interior": 10.375,
+          "upper": 14.25,
+          "bias": -7.666666666666667
+        },
+        "DE-prior-96+residual": {
+          "all": 6.666666666666667,
+          "interior": 9.625,
+          "upper": 0.75,
+          "bias": -2.5833333333333335
+        },
+        "ABC": {
+          "all": 11.416666666666666,
+          "interior": 12.375,
+          "upper": 9.5,
+          "bias": -2.5833333333333335
+        },
+        "ABC+residual": {
+          "all": 11.861111111111109,
+          "interior": 11.541666666666666,
+          "upper": 12.5,
+          "bias": -0.5555555555555559
+        },
+        "DE-ABC-16": {
+          "all": 12.833333333333334,
+          "interior": 12.0,
+          "upper": 14.5,
+          "bias": -0.8333333333333334
+        },
+        "DE-ABC-16+residual": {
+          "all": 12.763888888888891,
+          "interior": 11.645833333333334,
+          "upper": 15.0,
+          "bias": -0.23611111111111072
+        },
+        "DE-ABC-48": {
+          "all": 12.833333333333334,
+          "interior": 12.0,
+          "upper": 14.5,
+          "bias": -0.8333333333333334
+        },
+        "DE-ABC-48+residual": {
+          "all": 12.763888888888891,
+          "interior": 11.645833333333334,
+          "upper": 15.0,
+          "bias": -0.23611111111111072
+        },
+        "DE-ABC-96": {
+          "all": 13.0,
+          "interior": 11.125,
+          "upper": 16.75,
+          "bias": 1.1666666666666667
+        },
+        "DE-ABC-96+residual": {
+          "all": 12.847222222222223,
+          "interior": 11.145833333333334,
+          "upper": 16.25,
+          "bias": 0.7638888888888893
+        },
+        "diffusion": {
+          "all": 10.583333333333334,
+          "interior": 8.75,
+          "upper": 14.25,
+          "bias": 8.75
+        },
+        "diffusion+residual": {
+          "all": 8.402777777777779,
+          "interior": 9.979166666666668,
+          "upper": 5.25,
+          "bias": -2.097222222222222
+        },
+        "DE-diffusion-16": {
+          "all": 7.583333333333333,
+          "interior": 9.25,
+          "upper": 4.25,
+          "bias": -2.0833333333333335
+        },
+        "DE-diffusion-16+residual": {
+          "all": 7.472222222222222,
+          "interior": 10.083333333333334,
+          "upper": 2.25,
+          "bias": -2.194444444444444
+        },
+        "DE-diffusion-48": {
+          "all": 7.583333333333333,
+          "interior": 9.25,
+          "upper": 4.25,
+          "bias": -2.0833333333333335
+        },
+        "DE-diffusion-48+residual": {
+          "all": 7.472222222222222,
+          "interior": 10.083333333333334,
+          "upper": 2.25,
+          "bias": -2.194444444444444
+        },
+        "DE-diffusion-96": {
+          "all": 8.75,
+          "interior": 10.5,
+          "upper": 5.25,
+          "bias": -4.416666666666667
+        },
+        "DE-diffusion-96+residual": {
+          "all": 7.652777777777779,
+          "interior": 10.104166666666668,
+          "upper": 2.75,
+          "bias": -2.347222222222222
+        },
+        "shape-library+residual": {
+          "all": 9.656171774946898,
+          "interior": 10.886528942047683,
+          "upper": 7.195457440745329,
+          "bias": -2.9459342984050045
+        },
+        "dev-blend": {
+          "all": 10.736111111111112,
+          "interior": 10.104166666666668,
+          "upper": 12.0,
+          "bias": 0.7361111111111113
+        },
+        "empirical-tree": {
+          "all": 27.396659914849625,
+          "interior": 12.984461682398699,
+          "upper": 56.22105637975149,
+          "bias": 25.077757188338172
+        },
+        "mechanism-tree": {
+          "all": 21.688173911095777,
+          "interior": 10.371912102635878,
+          "upper": 44.32069752801558,
+          "bias": 16.801377990431845
+        }
+      },
+      {
+        "nearest-current": {
+          "all": 9.666666666666666,
+          "interior": 13.0,
+          "upper": 3.0,
+          "bias": -5.333333333333333
+        },
+        "linear": {
+          "all": 10.638888888888888,
+          "interior": 9.958333333333332,
+          "upper": 12.0,
+          "bias": 0.9722222222222214
+        },
+        "power-law": {
+          "all": 13.197544256350708,
+          "interior": 11.035127523477765,
+          "upper": 17.522377722096593,
+          "bias": 1.6818482755810837
+        },
+        "shape-library": {
+          "all": 9.772346931336534,
+          "interior": 10.872007047498979,
+          "upper": 7.573026699011642,
+          "bias": -3.076631349343341
+        },
+        "prior": {
+          "all": 22.833333333333332,
+          "interior": 16.25,
+          "upper": 36.0,
+          "bias": -22.833333333333332
+        },
+        "prior+residual": {
+          "all": 7.638888888888888,
+          "interior": 9.958333333333332,
+          "upper": 3.0,
+          "bias": -4.027777777777779
+        },
+        "DE-prior-16": {
+          "all": 10.583333333333334,
+          "interior": 13.125,
+          "upper": 5.5,
+          "bias": -8.25
+        },
+        "DE-prior-16+residual": {
+          "all": 10.027777777777777,
+          "interior": 10.791666666666666,
+          "upper": 8.5,
+          "bias": -1.055555555555556
+        },
+        "DE-prior-48": {
+          "all": 15.666666666666666,
+          "interior": 11.5,
+          "upper": 24.0,
+          "bias": 3.8333333333333335
+        },
+        "DE-prior-48+residual": {
+          "all": 15.208333333333334,
+          "interior": 11.8125,
+          "upper": 22.0,
+          "bias": 2.7083333333333335
+        },
+        "DE-prior-96": {
+          "all": 16.583333333333332,
+          "interior": 12.625,
+          "upper": 24.5,
+          "bias": 1.75
+        },
+        "DE-prior-96+residual": {
+          "all": 15.944444444444443,
+          "interior": 11.666666666666666,
+          "upper": 24.5,
+          "bias": 3.694444444444444
+        },
+        "ABC": {
+          "all": 13.416666666666666,
+          "interior": 11.375,
+          "upper": 17.5,
+          "bias": 0.4166666666666667
+        },
+        "ABC+residual": {
+          "all": 13.819444444444443,
+          "interior": 10.729166666666666,
+          "upper": 20.0,
+          "bias": 2.2361111111111107
+        },
+        "DE-ABC-16": {
+          "all": 14.833333333333334,
+          "interior": 10.75,
+          "upper": 23.0,
+          "bias": 4.166666666666667
+        },
+        "DE-ABC-16+residual": {
+          "all": 14.361111111111112,
+          "interior": 11.041666666666668,
+          "upper": 21.0,
+          "bias": 2.9444444444444446
+        },
+        "DE-ABC-48": {
+          "all": 14.583333333333334,
+          "interior": 10.125,
+          "upper": 23.5,
+          "bias": 4.75
+        },
+        "DE-ABC-48+residual": {
+          "all": 14.694444444444445,
+          "interior": 10.791666666666668,
+          "upper": 22.5,
+          "bias": 3.361111111111111
+        },
+        "DE-ABC-96": {
+          "all": 17.416666666666668,
+          "interior": 11.125,
+          "upper": 30.0,
+          "bias": 5.916666666666667
+        },
+        "DE-ABC-96+residual": {
+          "all": 17.75,
+          "interior": 11.625,
+          "upper": 30.0,
+          "bias": 5.333333333333333
+        },
+        "diffusion": {
+          "all": 53.333333333333336,
+          "interior": 19.75,
+          "upper": 120.5,
+          "bias": 48.166666666666664
+        },
+        "diffusion+residual": {
+          "all": 23.38888888888889,
+          "interior": 11.583333333333336,
+          "upper": 47.0,
+          "bias": 9.75
+        },
+        "DE-diffusion-16": {
+          "all": 19.75,
+          "interior": 12.25,
+          "upper": 34.75,
+          "bias": 5.416666666666667
+        },
+        "DE-diffusion-16+residual": {
+          "all": 19.48611111111111,
+          "interior": 11.104166666666666,
+          "upper": 36.25,
+          "bias": 7.986111111111111
+        },
+        "DE-diffusion-48": {
+          "all": 20.333333333333332,
+          "interior": 12.25,
+          "upper": 36.5,
+          "bias": 5.833333333333333
+        },
+        "DE-diffusion-48+residual": {
+          "all": 20.01388888888889,
+          "interior": 11.020833333333332,
+          "upper": 38.0,
+          "bias": 8.597222222222221
+        },
+        "DE-diffusion-96": {
+          "all": 17.5,
+          "interior": 11.625,
+          "upper": 29.25,
+          "bias": 5.5
+        },
+        "DE-diffusion-96+residual": {
+          "all": 18.0,
+          "interior": 11.375,
+          "upper": 31.25,
+          "bias": 6.333333333333333
+        },
+        "shape-library+residual": {
+          "all": 9.656171774946898,
+          "interior": 10.886528942047683,
+          "upper": 7.195457440745329,
+          "bias": -2.9459342984050045
+        },
+        "dev-blend": {
+          "all": 11.583333333333334,
+          "interior": 11.375,
+          "upper": 12.0,
+          "bias": -0.08333333333333333
+        },
+        "empirical-tree": {
+          "all": 27.396659914849625,
+          "interior": 12.984461682398699,
+          "upper": 56.22105637975149,
+          "bias": 25.077757188338172
+        },
+        "mechanism-tree": {
+          "all": 22.742644278140983,
+          "interior": 11.498117833704708,
+          "upper": 45.23169716701352,
+          "bias": 21.385820923005
+        }
+      },
+      {
+        "nearest-current": {
+          "all": 9.666666666666666,
+          "interior": 13.0,
+          "upper": 3.0,
+          "bias": -5.333333333333333
+        },
+        "linear": {
+          "all": 10.638888888888888,
+          "interior": 9.958333333333332,
+          "upper": 12.0,
+          "bias": 0.9722222222222214
+        },
+        "power-law": {
+          "all": 13.197544256350708,
+          "interior": 11.035127523477765,
+          "upper": 17.522377722096593,
+          "bias": 1.6818482755810837
+        },
+        "shape-library": {
+          "all": 9.772346931336534,
+          "interior": 10.872007047498979,
+          "upper": 7.573026699011642,
+          "bias": -3.076631349343341
+        },
+        "prior": {
+          "all": 23.166666666666668,
+          "interior": 16.75,
+          "upper": 36.0,
+          "bias": -23.166666666666668
+        },
+        "prior+residual": {
+          "all": 7.6805555555555545,
+          "interior": 10.020833333333332,
+          "upper": 3.0,
+          "bias": -4.0694444444444455
+        },
+        "DE-prior-16": {
+          "all": 23.166666666666668,
+          "interior": 16.75,
+          "upper": 36.0,
+          "bias": -23.166666666666668
+        },
+        "DE-prior-16+residual": {
+          "all": 7.6805555555555545,
+          "interior": 10.020833333333332,
+          "upper": 3.0,
+          "bias": -4.0694444444444455
+        },
+        "DE-prior-48": {
+          "all": 15.666666666666666,
+          "interior": 14.625,
+          "upper": 17.75,
+          "bias": -15.666666666666666
+        },
+        "DE-prior-48+residual": {
+          "all": 6.888888888888888,
+          "interior": 10.208333333333332,
+          "upper": 0.25,
+          "bias": -3.111111111111112
+        },
+        "DE-prior-96": {
+          "all": 14.166666666666666,
+          "interior": 9.25,
+          "upper": 24.0,
+          "bias": 6.0
+        },
+        "DE-prior-96+residual": {
+          "all": 13.291666666666666,
+          "interior": 11.4375,
+          "upper": 17.0,
+          "bias": 1.0416666666666667
+        },
+        "ABC": {
+          "all": 14.0,
+          "interior": 11.0,
+          "upper": 20.0,
+          "bias": 2.1666666666666665
+        },
+        "ABC+residual": {
+          "all": 13.75,
+          "interior": 11.125,
+          "upper": 19.0,
+          "bias": 1.75
+        },
+        "DE-ABC-16": {
+          "all": 16.25,
+          "interior": 11.25,
+          "upper": 26.25,
+          "bias": 4.083333333333333
+        },
+        "DE-ABC-16+residual": {
+          "all": 16.0,
+          "interior": 11.375,
+          "upper": 25.25,
+          "bias": 3.6666666666666665
+        },
+        "DE-ABC-48": {
+          "all": 15.083333333333334,
+          "interior": 12.375,
+          "upper": 20.5,
+          "bias": 1.4166666666666667
+        },
+        "DE-ABC-48+residual": {
+          "all": 14.888888888888891,
+          "interior": 12.333333333333334,
+          "upper": 20.0,
+          "bias": 1.305555555555556
+        },
+        "DE-ABC-96": {
+          "all": 17.166666666666668,
+          "interior": 12.375,
+          "upper": 26.75,
+          "bias": 3.5
+        },
+        "DE-ABC-96+residual": {
+          "all": 16.847222222222225,
+          "interior": 12.395833333333334,
+          "upper": 25.75,
+          "bias": 3.180555555555556
+        },
+        "diffusion": {
+          "all": 18.916666666666668,
+          "interior": 15.875,
+          "upper": 25.0,
+          "bias": -18.75
+        },
+        "diffusion+residual": {
+          "all": 7.472222222222221,
+          "interior": 10.208333333333332,
+          "upper": 2.0,
+          "bias": -2.444444444444445
+        },
+        "DE-diffusion-16": {
+          "all": 11.5,
+          "interior": 14.0,
+          "upper": 6.5,
+          "bias": -7.666666666666667
+        },
+        "DE-diffusion-16+residual": {
+          "all": 12.902777777777777,
+          "interior": 10.604166666666666,
+          "upper": 17.5,
+          "bias": 1.6527777777777775
+        },
+        "DE-diffusion-48": {
+          "all": 11.416666666666666,
+          "interior": 12.875,
+          "upper": 8.5,
+          "bias": -5.083333333333333
+        },
+        "DE-diffusion-48+residual": {
+          "all": 11.986111111111109,
+          "interior": 10.979166666666666,
+          "upper": 14.0,
+          "bias": -0.2638888888888893
+        },
+        "DE-diffusion-96": {
+          "all": 11.75,
+          "interior": 11.625,
+          "upper": 12.0,
+          "bias": -2.0833333333333335
+        },
+        "DE-diffusion-96+residual": {
+          "all": 11.319444444444443,
+          "interior": 10.729166666666666,
+          "upper": 12.5,
+          "bias": 0.06944444444444405
+        },
+        "shape-library+residual": {
+          "all": 9.656171774946898,
+          "interior": 10.886528942047683,
+          "upper": 7.195457440745329,
+          "bias": -2.9459342984050045
+        },
+        "dev-blend": {
+          "all": 11.152777777777777,
+          "interior": 10.729166666666666,
+          "upper": 12.0,
+          "bias": -0.09722222222222261
+        },
+        "empirical-tree": {
+          "all": 27.396659914849625,
+          "interior": 12.984461682398699,
+          "upper": 56.22105637975149,
+          "bias": 25.077757188338172
+        },
+        "mechanism-tree": {
+          "all": 26.024867573045864,
+          "interior": 12.724777259680303,
+          "upper": 52.625048199776984,
+          "bias": 24.914644550741798
+        }
+      }
+    ]
+  },
+  {
+    "cell": "488501071",
+    "cal_current": [
+      390.0,
+      450.0,
+      490.0
+    ],
+    "cal_count": [
+      8.0,
+      67.0,
+      101.0
+    ],
+    "by_seed": [
+      {
+        "nearest-current": {
+          "all": 15.2,
+          "interior": 12.333333333333334,
+          "upper": 19.5,
+          "bias": -5.6
+        },
+        "linear": {
+          "all": 8.000000000000012,
+          "interior": 9.333333333333355,
+          "upper": 6.0,
+          "bias": 8.000000000000012
+        },
+        "power-law": {
+          "all": 9.178094161520482,
+          "interior": 9.042325311466755,
+          "upper": 9.381747436601074,
+          "bias": 9.178094161520482
+        },
+        "shape-library": {
+          "all": 8.830428814342486,
+          "interior": 10.301261209335053,
+          "upper": 6.624180221853635,
+          "bias": 8.830428814342486
+        },
+        "prior": {
+          "all": 73.4,
+          "interior": 42.666666666666664,
+          "upper": 119.5,
+          "bias": -73.4
+        },
+        "prior+residual": {
+          "all": 13.50000000000001,
+          "interior": 9.50000000000002,
+          "upper": 19.5,
+          "bias": -2.099999999999988
+        },
+        "DE-prior-16": {
+          "all": 70.8,
+          "interior": 41.166666666666664,
+          "upper": 115.25,
+          "bias": -70.8
+        },
+        "DE-prior-16+residual": {
+          "all": 12.700000000000012,
+          "interior": 9.333333333333353,
+          "upper": 17.75,
+          "bias": -1.499999999999988
+        },
+        "DE-prior-48": {
+          "all": 33.5,
+          "interior": 27.666666666666668,
+          "upper": 42.25,
+          "bias": -3.7
+        },
+        "DE-prior-48+residual": {
+          "all": 14.200000000000006,
+          "interior": 13.500000000000009,
+          "upper": 15.25,
+          "bias": 2.0000000000000058
+        },
+        "DE-prior-96": {
+          "all": 27.5,
+          "interior": 23.833333333333332,
+          "upper": 33.0,
+          "bias": -5.3
+        },
+        "DE-prior-96+residual": {
+          "all": 7.250000000000009,
+          "interior": 8.41666666666668,
+          "upper": 5.5,
+          "bias": 2.8500000000000076
+        },
+        "ABC": {
+          "all": 16.2,
+          "interior": 15.333333333333334,
+          "upper": 17.5,
+          "bias": 0.8
+        },
+        "ABC+residual": {
+          "all": 5.833333333333335,
+          "interior": 8.722222222222225,
+          "upper": 1.5,
+          "bias": 3.9000000000000035
+        },
+        "DE-ABC-16": {
+          "all": 16.1,
+          "interior": 20.0,
+          "upper": 10.25,
+          "bias": 16.1
+        },
+        "DE-ABC-16+residual": {
+          "all": 6.200000000000001,
+          "interior": 8.833333333333336,
+          "upper": 2.25,
+          "bias": 5.200000000000001
+        },
+        "DE-ABC-48": {
+          "all": 15.4,
+          "interior": 15.0,
+          "upper": 16.0,
+          "bias": 15.4
+        },
+        "DE-ABC-48+residual": {
+          "all": 8.1,
+          "interior": 8.166666666666666,
+          "upper": 8.0,
+          "bias": 6.9
+        },
+        "DE-ABC-96": {
+          "all": 6.8,
+          "interior": 10.833333333333334,
+          "upper": 0.75,
+          "bias": 5.8
+        },
+        "DE-ABC-96+residual": {
+          "all": 9.4,
+          "interior": 11.5,
+          "upper": 6.25,
+          "bias": 9.4
+        },
+        "diffusion": {
+          "all": 169.5,
+          "interior": 185.0,
+          "upper": 146.25,
+          "bias": 169.5
+        },
+        "diffusion+residual": {
+          "all": 8.400000000000006,
+          "interior": 9.500000000000009,
+          "upper": 6.75,
+          "bias": 3.0000000000000058
+        },
+        "DE-diffusion-16": {
+          "all": 73.1,
+          "interior": 42.166666666666664,
+          "upper": 119.5,
+          "bias": -73.1
+        },
+        "DE-diffusion-16+residual": {
+          "all": 13.600000000000012,
+          "interior": 9.333333333333355,
+          "upper": 20.0,
+          "bias": -2.399999999999987
+        },
+        "DE-diffusion-48": {
+          "all": 37.1,
+          "interior": 26.166666666666668,
+          "upper": 53.5,
+          "bias": -29.1
+        },
+        "DE-diffusion-48+residual": {
+          "all": 7.3500000000000085,
+          "interior": 9.250000000000014,
+          "upper": 4.5,
+          "bias": 6.150000000000008
+        },
+        "DE-diffusion-96": {
+          "all": 11.4,
+          "interior": 14.666666666666666,
+          "upper": 6.5,
+          "bias": 8.0
+        },
+        "DE-diffusion-96+residual": {
+          "all": 8.616666666666669,
+          "interior": 8.361111111111114,
+          "upper": 9.0,
+          "bias": 8.350000000000005
+        },
+        "shape-library+residual": {
+          "all": 8.778230819850776,
+          "interior": 10.463020619348379,
+          "upper": 6.2510461206043715,
+          "bias": 8.778230819850776
+        },
+        "dev-blend": {
+          "all": 7.416666666666669,
+          "interior": 8.361111111111114,
+          "upper": 6.0,
+          "bias": 7.150000000000006
+        },
+        "empirical-tree": {
+          "all": 439.6517189837088,
+          "interior": 430.4274717170402,
+          "upper": 453.48808988371167,
+          "bias": 439.6517189837088
+        },
+        "mechanism-tree": {
+          "all": 418.236160384974,
+          "interior": 402.4993881077086,
+          "upper": 441.84131880087233,
+          "bias": 418.236160384974
+        }
+      },
+      {
+        "nearest-current": {
+          "all": 15.2,
+          "interior": 12.333333333333334,
+          "upper": 19.5,
+          "bias": -5.6
+        },
+        "linear": {
+          "all": 8.000000000000012,
+          "interior": 9.333333333333355,
+          "upper": 6.0,
+          "bias": 8.000000000000012
+        },
+        "power-law": {
+          "all": 9.178094161520482,
+          "interior": 9.042325311466755,
+          "upper": 9.381747436601074,
+          "bias": 9.178094161520482
+        },
+        "shape-library": {
+          "all": 8.830428814342486,
+          "interior": 10.301261209335053,
+          "upper": 6.624180221853635,
+          "bias": 8.830428814342486
+        },
+        "prior": {
+          "all": 73.4,
+          "interior": 42.666666666666664,
+          "upper": 119.5,
+          "bias": -73.4
+        },
+        "prior+residual": {
+          "all": 13.400000000000011,
+          "interior": 9.333333333333355,
+          "upper": 19.5,
+          "bias": -2.1999999999999873
+        },
+        "DE-prior-16": {
+          "all": 73.4,
+          "interior": 42.666666666666664,
+          "upper": 119.5,
+          "bias": -73.4
+        },
+        "DE-prior-16+residual": {
+          "all": 13.400000000000011,
+          "interior": 9.333333333333355,
+          "upper": 19.5,
+          "bias": -2.1999999999999873
+        },
+        "DE-prior-48": {
+          "all": 25.3,
+          "interior": 23.5,
+          "upper": 28.0,
+          "bias": 0.3
+        },
+        "DE-prior-48+residual": {
+          "all": 8.800000000000008,
+          "interior": 9.000000000000012,
+          "upper": 8.5,
+          "bias": 2.000000000000007
+        },
+        "DE-prior-96": {
+          "all": 22.6,
+          "interior": 21.666666666666668,
+          "upper": 24.0,
+          "bias": 0.8
+        },
+        "DE-prior-96+residual": {
+          "all": 7.250000000000007,
+          "interior": 9.083333333333345,
+          "upper": 4.5,
+          "bias": 3.650000000000007
+        },
+        "ABC": {
+          "all": 21.0,
+          "interior": 21.166666666666668,
+          "upper": 20.75,
+          "bias": 3.8
+        },
+        "ABC+residual": {
+          "all": 8.200000000000006,
+          "interior": 9.500000000000012,
+          "upper": 6.25,
+          "bias": 3.2000000000000073
+        },
+        "DE-ABC-16": {
+          "all": 19.5,
+          "interior": 18.666666666666668,
+          "upper": 20.75,
+          "bias": 1.7
+        },
+        "DE-ABC-16+residual": {
+          "all": 8.250000000000004,
+          "interior": 9.916666666666673,
+          "upper": 5.75,
+          "bias": 3.6500000000000044
+        },
+        "DE-ABC-48": {
+          "all": 19.5,
+          "interior": 18.666666666666668,
+          "upper": 20.75,
+          "bias": 1.7
+        },
+        "DE-ABC-48+residual": {
+          "all": 8.250000000000004,
+          "interior": 9.916666666666673,
+          "upper": 5.75,
+          "bias": 3.6500000000000044
+        },
+        "DE-ABC-96": {
+          "all": 17.5,
+          "interior": 15.166666666666666,
+          "upper": 21.0,
+          "bias": -0.7
+        },
+        "DE-ABC-96+residual": {
+          "all": 8.100000000000005,
+          "interior": 9.500000000000007,
+          "upper": 6.0,
+          "bias": 3.3000000000000043
+        },
+        "diffusion": {
+          "all": 73.4,
+          "interior": 42.666666666666664,
+          "upper": 119.5,
+          "bias": -73.4
+        },
+        "diffusion+residual": {
+          "all": 13.400000000000011,
+          "interior": 9.333333333333355,
+          "upper": 19.5,
+          "bias": -2.1999999999999873
+        },
+        "DE-diffusion-16": {
+          "all": 19.3,
+          "interior": 26.5,
+          "upper": 8.5,
+          "bias": -17.5
+        },
+        "DE-diffusion-16+residual": {
+          "all": 17.150000000000002,
+          "interior": 10.916666666666671,
+          "upper": 26.5,
+          "bias": 16.550000000000008
+        },
+        "DE-diffusion-48": {
+          "all": 8.7,
+          "interior": 13.5,
+          "upper": 1.5,
+          "bias": -1.7
+        },
+        "DE-diffusion-48+residual": {
+          "all": 8.433333333333334,
+          "interior": 11.722222222222223,
+          "upper": 3.5,
+          "bias": 8.300000000000008
+        },
+        "DE-diffusion-96": {
+          "all": 19.7,
+          "interior": 14.5,
+          "upper": 27.5,
+          "bias": -7.7
+        },
+        "DE-diffusion-96+residual": {
+          "all": 8.550000000000008,
+          "interior": 11.91666666666668,
+          "upper": 3.5,
+          "bias": 5.750000000000009
+        },
+        "shape-library+residual": {
+          "all": 8.778230819850776,
+          "interior": 10.463020619348379,
+          "upper": 6.2510461206043715,
+          "bias": 8.778230819850776
+        },
+        "dev-blend": {
+          "all": 9.550000000000008,
+          "interior": 11.91666666666668,
+          "upper": 6.0,
+          "bias": 9.550000000000008
+        },
+        "empirical-tree": {
+          "all": 439.6517189837088,
+          "interior": 430.4274717170402,
+          "upper": 453.48808988371167,
+          "bias": 439.6517189837088
+        },
+        "mechanism-tree": {
+          "all": 438.55937304495075,
+          "interior": 418.7855141362498,
+          "upper": 468.2201614080021,
+          "bias": 438.55937304495075
+        }
+      },
+      {
+        "nearest-current": {
+          "all": 15.2,
+          "interior": 12.333333333333334,
+          "upper": 19.5,
+          "bias": -5.6
+        },
+        "linear": {
+          "all": 8.000000000000012,
+          "interior": 9.333333333333355,
+          "upper": 6.0,
+          "bias": 8.000000000000012
+        },
+        "power-law": {
+          "all": 9.178094161520482,
+          "interior": 9.042325311466755,
+          "upper": 9.381747436601074,
+          "bias": 9.178094161520482
+        },
+        "shape-library": {
+          "all": 8.830428814342486,
+          "interior": 10.301261209335053,
+          "upper": 6.624180221853635,
+          "bias": 8.830428814342486
+        },
+        "prior": {
+          "all": 68.1,
+          "interior": 87.33333333333333,
+          "upper": 39.25,
+          "bias": 68.1
+        },
+        "prior+residual": {
+          "all": 11.15000000000001,
+          "interior": 10.083333333333348,
+          "upper": 12.75,
+          "bias": 0.9500000000000085
+        },
+        "DE-prior-16": {
+          "all": 57.2,
+          "interior": 32.0,
+          "upper": 95.0,
+          "bias": -49.4
+        },
+        "DE-prior-16+residual": {
+          "all": 13.100000000000012,
+          "interior": 9.166666666666687,
+          "upper": 19.0,
+          "bias": -2.099999999999988
+        },
+        "DE-prior-48": {
+          "all": 33.4,
+          "interior": 27.666666666666668,
+          "upper": 42.0,
+          "bias": -4.0
+        },
+        "DE-prior-48+residual": {
+          "all": 11.300000000000011,
+          "interior": 9.166666666666686,
+          "upper": 14.5,
+          "bias": -0.2999999999999886
+        },
+        "DE-prior-96": {
+          "all": 19.1,
+          "interior": 25.833333333333332,
+          "upper": 9.0,
+          "bias": 11.9
+        },
+        "DE-prior-96+residual": {
+          "all": 8.333333333333336,
+          "interior": 9.555555555555559,
+          "upper": 6.5,
+          "bias": 2.200000000000004
+        },
+        "ABC": {
+          "all": 17.8,
+          "interior": 16.333333333333332,
+          "upper": 20.0,
+          "bias": -0.2
+        },
+        "ABC+residual": {
+          "all": 6.683333333333335,
+          "interior": 8.138888888888893,
+          "upper": 4.5,
+          "bias": 2.7500000000000044
+        },
+        "DE-ABC-16": {
+          "all": 12.0,
+          "interior": 8.333333333333334,
+          "upper": 17.5,
+          "bias": -3.4
+        },
+        "DE-ABC-16+residual": {
+          "all": 8.100000000000001,
+          "interior": 10.500000000000002,
+          "upper": 4.5,
+          "bias": 4.500000000000002
+        },
+        "DE-ABC-48": {
+          "all": 12.0,
+          "interior": 8.333333333333334,
+          "upper": 17.5,
+          "bias": -3.4
+        },
+        "DE-ABC-48+residual": {
+          "all": 8.100000000000001,
+          "interior": 10.500000000000002,
+          "upper": 4.5,
+          "bias": 4.500000000000002
+        },
+        "DE-ABC-96": {
+          "all": 12.0,
+          "interior": 8.333333333333334,
+          "upper": 17.5,
+          "bias": -3.4
+        },
+        "DE-ABC-96+residual": {
+          "all": 8.100000000000001,
+          "interior": 10.500000000000002,
+          "upper": 4.5,
+          "bias": 4.500000000000002
+        },
+        "diffusion": {
+          "all": 74.0,
+          "interior": 43.5,
+          "upper": 119.75,
+          "bias": -74.0
+        },
+        "diffusion+residual": {
+          "all": 13.350000000000012,
+          "interior": 9.416666666666687,
+          "upper": 19.25,
+          "bias": -2.0499999999999874
+        },
+        "DE-diffusion-16": {
+          "all": 36.7,
+          "interior": 27.166666666666668,
+          "upper": 51.0,
+          "bias": -33.7
+        },
+        "DE-diffusion-16+residual": {
+          "all": 6.650000000000003,
+          "interior": 8.416666666666671,
+          "upper": 4.0,
+          "bias": 5.650000000000008
+        },
+        "DE-diffusion-48": {
+          "all": 7.2,
+          "interior": 11.333333333333334,
+          "upper": 1.0,
+          "bias": -6.6
+        },
+        "DE-diffusion-48+residual": {
+          "all": 8.600000000000001,
+          "interior": 13.333333333333336,
+          "upper": 1.5,
+          "bias": 3.0000000000000044
+        },
+        "DE-diffusion-96": {
+          "all": 15.4,
+          "interior": 20.166666666666668,
+          "upper": 8.25,
+          "bias": 8.8
+        },
+        "DE-diffusion-96+residual": {
+          "all": 6.800000000000006,
+          "interior": 9.500000000000009,
+          "upper": 2.75,
+          "bias": 4.600000000000005
+        },
+        "shape-library+residual": {
+          "all": 8.778230819850776,
+          "interior": 10.463020619348379,
+          "upper": 6.2510461206043715,
+          "bias": 8.778230819850776
+        },
+        "dev-blend": {
+          "all": 8.100000000000005,
+          "interior": 9.500000000000009,
+          "upper": 6.0,
+          "bias": 8.100000000000005
+        },
+        "empirical-tree": {
+          "all": 439.6517189837088,
+          "interior": 430.4274717170402,
+          "upper": 453.48808988371167,
+          "bias": 439.6517189837088
+        },
+        "mechanism-tree": {
+          "all": 444.15725193647813,
+          "interior": 423.0665278313789,
+          "upper": 475.79333809412697,
+          "bias": 444.15725193647813
+        }
+      }
+    ]
+  }
+]

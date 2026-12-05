@@ -1,0 +1,262 @@
+{
+  "cases": [
+    {
+      "cell": "480353286",
+      "seed": 71,
+      "raw_pA": 269.9999694824219,
+      "calibration_pA": [
+        10.0,
+        130.0,
+        190.0
+      ],
+      "calibration_count": [
+        0.0,
+        2.0,
+        11.0
+      ],
+      "target": {
+        "count": 19,
+        "depolarization_mV": 32.41618458162673,
+        "first_spike_ms": 32.690000000000005
+      },
+      "draws": [
+        {
+          "count": 70,
+          "depolarization_mV": 33.135038137605505,
+          "first_spike_ms": 2.0
+        },
+        {
+          "count": 34,
+          "depolarization_mV": 28.518894867874188,
+          "first_spike_ms": 4.6000000000000005
+        },
+        {
+          "count": 31,
+          "depolarization_mV": 15.375566174242664,
+          "first_spike_ms": 8.6
+        },
+        {
+          "count": 47,
+          "depolarization_mV": 33.03142290632739,
+          "first_spike_ms": 2.35
+        }
+      ]
+    },
+    {
+      "cell": "480353286",
+      "seed": 83,
+      "raw_pA": 269.9999694824219,
+      "calibration_pA": [
+        10.0,
+        130.0,
+        190.0
+      ],
+      "calibration_count": [
+        0.0,
+        2.0,
+        11.0
+      ],
+      "target": {
+        "count": 19,
+        "depolarization_mV": 32.41618458162673,
+        "first_spike_ms": 32.690000000000005
+      },
+      "draws": [
+        {
+          "count": 22,
+          "depolarization_mV": 27.820933940143846,
+          "first_spike_ms": 14.3
+        },
+        {
+          "count": 13,
+          "depolarization_mV": 9.156213877734494,
+          "first_spike_ms": 5.6000000000000005
+        },
+        {
+          "count": 25,
+          "depolarization_mV": 25.788648567997797,
+          "first_spike_ms": 2.35
+        },
+        {
+          "count": 12,
+          "depolarization_mV": 33.02462438329381,
+          "first_spike_ms": 13.700000000000001
+        }
+      ]
+    },
+    {
+      "cell": "480353286",
+      "seed": 97,
+      "raw_pA": 269.9999694824219,
+      "calibration_pA": [
+        10.0,
+        130.0,
+        190.0
+      ],
+      "calibration_count": [
+        0.0,
+        2.0,
+        11.0
+      ],
+      "target": {
+        "count": 19,
+        "depolarization_mV": 32.41618458162673,
+        "first_spike_ms": 32.690000000000005
+      },
+      "draws": [
+        {
+          "count": 50,
+          "depolarization_mV": 23.778909949307028,
+          "first_spike_ms": 1.9500000000000002
+        },
+        {
+          "count": 55,
+          "depolarization_mV": 45.383245114989556,
+          "first_spike_ms": 3.9000000000000004
+        },
+        {
+          "count": 57,
+          "depolarization_mV": 13.902508980746866,
+          "first_spike_ms": 1.9000000000000001
+        },
+        {
+          "count": 34,
+          "depolarization_mV": 6.599257378708479,
+          "first_spike_ms": 1.7000000000000002
+        }
+      ]
+    },
+    {
+      "cell": "485574832",
+      "seed": 71,
+      "raw_pA": 330.0,
+      "calibration_pA": [
+        190.0,
+        230.0,
+        270.0
+      ],
+      "calibration_count": [
+        1.0,
+        8.0,
+        16.0
+      ],
+      "target": {
+        "count": 28,
+        "depolarization_mV": 26.07166109129824,
+        "first_spike_ms": 27.120000000000005
+      },
+      "draws": [
+        {
+          "count": 39,
+          "depolarization_mV": 33.89597616728157,
+          "first_spike_ms": 3.6500000000000004
+        },
+        {
+          "count": 37,
+          "depolarization_mV": 4.714566020198475,
+          "first_spike_ms": 19.900000000000002
+        },
+        {
+          "count": 22,
+          "depolarization_mV": 43.76854655677021,
+          "first_spike_ms": 2.4000000000000004
+        },
+        {
+          "count": 54,
+          "depolarization_mV": 48.20613775985256,
+          "first_spike_ms": 3.1500000000000004
+        }
+      ]
+    },
+    {
+      "cell": "485574832",
+      "seed": 83,
+      "raw_pA": 330.0,
+      "calibration_pA": [
+        190.0,
+        230.0,
+        270.0
+      ],
+      "calibration_count": [
+        1.0,
+        8.0,
+        16.0
+      ],
+      "target": {
+        "count": 28,
+        "depolarization_mV": 26.07166109129824,
+        "first_spike_ms": 27.120000000000005
+      },
+      "draws": [
+        {
+          "count": 35,
+          "depolarization_mV": 43.23563466686247,
+          "first_spike_ms": 2.35
+        },
+        {
+          "count": 52,
+          "depolarization_mV": 48.486917982024075,
+          "first_spike_ms": 3.45
+        },
+        {
+          "count": 27,
+          "depolarization_mV": 59.734876140333796,
+          "first_spike_ms": 3.35
+        },
+        {
+          "count": 18,
+          "depolarization_mV": 35.959545314945004,
+          "first_spike_ms": 3.1
+        }
+      ]
+    },
+    {
+      "cell": "485574832",
+      "seed": 97,
+      "raw_pA": 330.0,
+      "calibration_pA": [
+        190.0,
+        230.0,
+        270.0
+      ],
+      "calibration_count": [
+        1.0,
+        8.0,
+        16.0
+      ],
+      "target": {
+        "count": 28,
+        "depolarization_mV": 26.07166109129824,
+        "first_spike_ms": 27.120000000000005
+      },
+      "draws": [
+        {
+          "count": 43,
+          "depolarization_mV": 50.99425140799768,
+          "first_spike_ms": 3.75
+        },
+        {
+          "count": 14,
+          "depolarization_mV": 1.3163139710793814,
+          "first_spike_ms": 3.95
+        },
+        {
+          "count": 22,
+          "depolarization_mV": 17.445484122208505,
+          "first_spike_ms": 1.8
+        },
+        {
+          "count": 2,
+          "depolarization_mV": 91.00328145625424,
+          "first_spike_ms": 2.2
+        }
+      ]
+    }
+  ],
+  "overlap": {
+    "paired": 70,
+    "exact": 69,
+    "count_mae": 0.014285714285714285,
+    "null_matches": 35
+  }
+}

@@ -1,0 +1,101 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,graphicx,microtype,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={When does a diffusion proposal help predict a neuron's response to new currents?}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\pic}[2]{\begin{center}\includegraphics[width=#1\linewidth]{../docs/cross-current/#2}\end{center}}
+\newcommand{\captext}[1]{{\small #1}\par}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries When does a diffusion proposal help predict\\[2pt] a neuron's response to new currents?}\par
+\vspace{4pt}
+{\large A paired evaluation of mechanistic and empirical inference}\par
+{\small Research manuscript for group review}
+\end{center}
+
+\begin{abstract}
+A sampler can reproduce its teacher while assigning the wrong parameters to real observations. We ask a predictive question with a verifiable answer. After observing spike counts at three current levels, can a fitted model predict responses at withheld currents in the same neuron? We train a conditional diffusion parameter estimator on 79,872 Hodgkin--Huxley simulations, distill it to one step, and use its proposals to initialize a fixed-budget evolutionary search. A publicly specified split separates 27 development cells from 53 test cells with 610 withheld current levels. At 16 proposals, diffusion initialization reduces mean absolute count error by 3.64 spikes relative to uniform initialization. At 96 proposals the difference is 0.11 spikes and the paired interval includes zero. Combining a discrepancy-corrected mechanistic curve with linear extrapolation modestly improves over a straight line on the primary cohort, from 4.82 to 4.55 spikes. Transferring the shape of related development-cell curves is more accurate at 3.69. Across eight additional cells with independently tabulated responses, the straight line has the lowest error. Two held-out voltage traces expose errors in spike onset that count predictions alone cannot detect. The most consistent use for diffusion in this setting is proposing parameters when the online simulation budget is small.
+\end{abstract}
+
+\section{Estimating parameters by predicting an intervention}
+Several parameter combinations can explain the activity recorded under one stimulus. Posterior samples express this ambiguity, but fitting an observed record is a weak test of its proposed explanations. Varying the current in the same cell preserves its underlying biophysics while changing its input. The measured response to that intervention gives us a test outcome even when the cell's channel conductances are unknown.
+
+Classical neuronal model fitting uses evolutionary search over features of measured voltage responses \cite{druckmann}. Neural density estimation amortizes the inverse problem across simulations and has been applied to Allen recordings \cite{goncalves}. Differentiable simulators offer another route to fitting detailed morphologies from voltages \cite{jaxley}. Our setting gives every compared method just three real response counts at deployment. The central comparison holds the online parameter-search budget fixed and varies the proposal distribution. A second comparison asks whether a mechanistic model predicts better than a response curve estimated from other cells.
+
+\textbf{Relation to the synthetic benchmark.} In our preceding two-parameter study, the accuracy of a classifier separating simulator pairs from model pairs was 62.3\% for the endpoint student and 52.6\% after energy-score refinement, over 9,216 held-out records. Chance was 50\%. This quality diagnostic motivated the real-cell test. The two-parameter model and the nine-parameter model below use different inputs and measure different outcomes. \href{https://github.com/junyii37/diffusion-26-fall/tree/2871005/docs/extended}{Earlier benchmark, metrics and exact-posterior controls.}
+
+\newpage
+\section{Methods and evaluation}
+\textbf{Data and split.} The primary archive contains long-square electrophysiology for 80 Allen specimens. We use its published PyElectro spike counts, restricted to positive current amplitudes. Repeated sweeps at a given amplitude contribute their median. The archive has 1,433 eligible sweep records. A specimen-ID hash determined development and test membership, with one file used for format inspection assigned to development. No specimen from our preceding ten-cell experiment enters the primary cohort. Given $n$ sorted amplitudes, zero-based indices $0$, $\lfloor(n-1)/2\rfloor$ and $\lfloor 3(n-1)/4\rfloor$ supply the three calibration observations. The remaining test amplitudes comprise 410 interpolation and 200 upper-extrapolation targets. Current designs are known at inference. Responses at withheld amplitudes are hidden from the predictor. The initial split and primary comparison were committed before inspection of test outcomes \cite{protocol}.
+
+\textbf{Generative model.} The single-compartment simulator has eight parameters covering conductances, voltage dependence, adaptation and noise. A ninth nuisance parameter models uncertain current-to-current-density conversion. Each cell's maximum protocol current maps to a log-uniform density between 0.5 and 40 $\mu$A/cm$^2$. We draw 6,144 parameter vectors and simulate 13 relative currents from 0 to 1 for each. Steps begin at 270 ms and last 1 s. We count upward crossings of $-10$ mV within the 1.5-s analysis window, with 0.5-ms minimum separation. This detector approximates the archive's independently implemented peak counter. The simulation step is 0.05 ms. Across 64 near-deterministic numerical checks, halving the step changes counts by 0.19 spikes on average. Linear interpolation of the current grid contributes 0.93 spikes of mean absolute discrepancy on the same check.
+
+The condition comprises three relative currents and their $\log(1+\mathrm{count})$ responses. Training uses synthetic counts and calibration current designs sampled from the development cohort. A conditional variance-preserving score estimator supplies a 32-step ODE teacher. A one-step student learns paired teacher endpoints, then refines its distribution against known simulation parameters using the energy score \cite{gneiting}. Three seeds fit separate networks on one shared simulation bank. For 384 independent simulated parameter vectors, the refined student's nominal 90\% marginal intervals cover 88.7\% on average, with mean width 80.2\% of the nine prior spans. Three counts leave substantial parameter uncertainty.
+
+\textbf{Online adaptation.} We compare populations of 16 initial candidates drawn uniformly from the prior, sampled from the 64 lowest-error online matches in the offline simulation bank (ABC), or produced by the refined student. DE/rand/1/bin uses a mutation factor of 0.7 and crossover probability of 0.8. All three arms minimize mean absolute error over the same three measured counts with the same screening noise. We save the best four candidates after 16, 48 and 96 proposals, then use fresh replay noise for prediction. Raw forecasts are median simulated counts. Thus 96 proposals require 288 fitting sweeps per cell per run, plus final predictive replays. ABC and diffusion require the offline bank, and diffusion additionally requires neural training. The four retained parameter vectors are fitted candidates. They do not carry Bayesian posterior weights.
+
+\textbf{Comparators and model discrepancy.} A nearest-current baseline, a line through the three observations, and a rectified power-law fit use only the target cell's counts. A shape library retrieves curves from development cells, fits a nonnegative vertical gain and offset to each at the three anchors, and takes the median of the five closest fits. We also test a simple discrepancy correction inspired by simulator calibration \cite{kennedy}. Given a curve $m(I)$ and measured anchors $(I_j,y_j)$, we add the piecewise-linear interpolation of $y_j-m(I_j)$ and hold the discrepancy constant outside the observed range. This can be applied to a mechanistic curve or a donor curve. The resulting corrected curve need not be physically realizable by one parameter vector. Development data choose a convex weight between the corrected diffusion-initialized curve and the empirical straight line, independently inside and above the anchor interval. The chosen weights were one inside and zero above.
+
+\newpage
+\section{Results on unseen cells}
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+ & \multicolumn{3}{c}{Primary test, 53 cells} & Second source, 8 cells\\
+Method & All & Interior & Upper & All\\\midrule
+Linear & 4.82 & 2.16 & 9.70 & \textbf{4.30}\\
+Donor shape & 3.78 & 1.53 & 7.97 & 5.36\\
+Donor shape + discrepancy & \textbf{3.69} & \textbf{1.43} & \textbf{7.90} & 5.28\\
+Diffusion samples & 8.58 & 3.20 & 18.61 & 39.32\\
+DE, uniform initialization & 7.92 & 3.04 & 17.05 & 12.60\\
+DE, ABC initialization & 6.82 & 1.68 & 15.76 & 8.11\\
+DE, diffusion initialization & 7.80 & 1.91 & 18.01 & 11.00\\
+Development-selected blend & 4.55 & 1.76 & 9.70 & 5.62\\\bottomrule
+\end{tabular}\end{center}
+\captext{\textbf{Table 1.} Spike-count MAE averaged within a cell and then equally across cells. Each stochastic run is scored separately before averaging across the three seeds. DE rows use 96 proposals. Interior and upper have different numbers of target currents per cell.}
+
+The primary contrast for the frozen blend versus a straight line is $-0.27$ spikes (95\% cell-paired bootstrap interval $[-0.45,-0.10]$). It improves 33 cells, ties three and worsens 17. Its benefit comes from interpolation. The corrected donor curve improves on the blend by 0.86 spikes $[0.38,1.44]$. The donor curves supply shape information that three counts alone do not convey.
+
+\pic{.72}{budget.png}
+\captext{\textbf{Figure 1.} Identical search budgets, three initializations. The left panel uses the best calibration objective. The right panel measures the predictive error of the four retained candidates at withheld currents.}
+
+At 16 proposals, diffusion initialization reduces test error relative to uniform sampling from 11.33 to 7.69 spikes. The paired difference is $-3.64$ $[-5.58,-1.73]$. At 96 proposals it is $-0.11$ $[-1.63,1.42]$. ABC initialization already achieves 6.70 at 16 proposals. As search reduces error at the three fitted currents, its held-out error changes little. Improving the numerical search does not resolve ambiguity between curves that agree at the anchors.
+
+\pic{.85}{curves.png}
+\captext{\textbf{Figure 2.} First, middle and last test specimen by identifier. Solid squares are supplied counts. Open circles are withheld measurements. Shading marks currents above the highest anchor. The curves coincide in this region by the frozen development rule.}
+
+\newpage
+\section{Transfer and voltage-trace checks}
+A separate GLIF metadata archive supplies explicit Allen spike counts. After de-duplicating specimens and excluding both previous cohorts, eight cells have enough distinct positive long-square currents for the same split. We predict 40 held levels, including 16 above the calibration range. Only sweeps with an explicit count enter this test. In seven overlapping source files used for an audit, 69 of 70 matched nonmissing counts agree exactly. Another 35 matching sweeps lack an Allen metadata count. These missing labels were never imputed as zeros. The second source therefore covers a different stimulus and response distribution.
+
+On the second cohort the frozen blend is worse than the line by 1.32 spikes $[0.14,3.48]$. It improves one cell and worsens seven. The benefit of diffusion over uniform initialization at a small search budget has the same sign as on the primary cohort ($-9.93$ spikes at 16 proposals). Its advantage at 96 proposals remains uncertain. A conservative uncertainty audit uses each development cell's largest held-out count error as a calibration score. For the linear and the discrepancy-corrected mechanistic predictors, the estimated simultaneous 90\% half-widths are 26.3 and 107.5 spikes. On the primary cohort these cover all held amplitudes in 40/53 and 53/53 cells respectively. Wide intervals can cover the response while giving little precision.
+
+\pic{.82}{waveform-audit.png}
+\captext{\textbf{Figure 3.} Two raw traces released by the Jaxley authors \cite{jaxley} could be matched to independent calibration currents. The displayed HH trace is the candidate with the lowest calibration-count error for seed 71. Rest voltage is subtracted from each trace. The dotted line marks stimulus onset. One of the two specimens also occurs in the primary cohort.}
+
+For cell 485574832 the recorded first spike follows onset by 27.1 ms, compared with 3.0--3.4 ms for the median of four fitted candidates in each run. Its measured count is 28 and the run medians are 38, 31 and 18. For cell 480353286 the recorded latency is 32.7 ms, versus 1.9--9.6 ms for the fitted candidates. The model can approximate integrated activity while missing when firing begins. We do not evaluate the Jaxley optimizer head-to-head, since the archived study used different morphology and voltage supervision.
+
+\newpage
+\section{A second iteration on the development cells}
+The donor control motivated a test of whether a realistic response shape could guide mechanistic inference while preserving a parameter-level explanation. For each development cell, we construct a donor curve from other development specimens. Of 48 diffusion proposals, four are retained by their mean error on the three observed counts plus an equally weighted mean discrepancy from the donor at the other current levels. The donor supplies pseudo-observations there. Neither selection nor replay reads the target cell's withheld counts. A control retains four of the same 48 proposals using only anchor error. Both arms replay the retained parameters with the same fresh noise.
+
+Over the 27 development cells, guidance reduces the withheld-count MAE from 5.89 to 3.84 spikes. The donor curve itself achieves 2.86. The guided output comes from mechanistic parameter vectors, so it can be replayed under other stimuli. This is an exploratory improvement motivated by the locked results. The 53 primary and eight second-source cells are kept out of this iteration. A fresh specimen set is needed to validate it.
+
+\section{Scope and implications}
+These results support using an amortized diffusion model as an initializer for a limited online search. They give stronger support to a development-cell shape library for the primary predictive task. The effect of source selection, model mismatch and sparse stimulation cannot be separated with the eight-cell replication. Identifiers define specimen-level splits, and potential within-animal dependence is unknown. The comparisons describe recorded spike counts rather than ground-truth conductances. Relative-current normalization and the unknown area trade off with several conductances. Three training seeds measure algorithm variability and do not increase the number of independent cells.
+
+Additional waveform supervision is a testable direction. First-spike latency, adaptation between early and late firing and a subthreshold response could distinguish candidate parameter sets with nearly identical counts. A prospective comparison should give all methods these measurements and predict separate stimuli on untouched cells, ideally including a second protocol family. Until that experiment is run, the curves quantify predictive performance under the observed protocols.
+
+\section*{Reproducibility}
+The repository includes immutable source-blob manifests, the split policy, development weights, per-cell and per-current predictions, synthetic diagnostic data, paired intervals and plotting code. A single shell command, \texttt{bash scripts/reproduce\_cross\_current.sh}, regenerates the benchmark in the project environment. Cell-paired intervals resample specimens 10,000 times, averaging seeds within specimens. Secondary contrasts and the small second-source intervals are descriptive. The empirical residual-tree controls, uncertainty estimates and all intermediate search budgets are available in the full results. No private recordings are used.
+
+\begin{thebibliography}{9}\small
+\bibitem{druckmann} S. Druckmann et al. A novel multiple objective optimization framework for constraining conductance-based neuron models by experimental data. \emph{Frontiers in Neuroscience}, 2007. \href{https://doi.org/10.3389/neuro.01.1.1.001.2007}{Article}.
+\bibitem{goncalves} P. J. Gon\c{c}alves et al. Training deep neural density estimators to identify mechanistic models of neural dynamics. \emph{eLife}, 2020. \href{https://doi.org/10.7554/eLife.56261}{Article}.
+\bibitem{jaxley} M. Deistler et al. Jaxley: differentiable simulation enables large-scale training of detailed biophysical models of neural dynamics. \emph{Nature Methods}, 2025. \href{https://doi.org/10.1038/s41592-025-02895-w}{Article} and \href{https://github.com/mackelab/jaxley_experiments/tree/5e7a86282adb9d4603b5546ac5d8dad59aec7cc0}{waveform archive}.
+\bibitem{gneiting} T. Gneiting and A. E. Raftery. Strictly proper scoring rules, prediction, and estimation. \emph{Journal of the American Statistical Association}, 2007. \href{https://doi.org/10.1198/016214506000001437}{Article}.
+\bibitem{kennedy} M. Kennedy and A. O'Hagan. Bayesian calibration of computer models. \emph{Journal of the Royal Statistical Society B}, 2001. \href{https://doi.org/10.1111/1467-9868.00294}{Article}.
+\bibitem{protocol} Project repository. \href{https://github.com/junyii37/diffusion-26-fall/blob/a0b2c86/docs/cross-current/protocol.md}{Frozen primary evaluation protocol}. Source data and feature extraction: \href{https://github.com/OpenSourceBrain/AllenInstituteNeuroML/tree/bd54a29bc6e8a6af4ffe109854df78f606ffc282}{Open Source Brain AllenInstituteNeuroML}.
+\end{thebibliography}
+\end{document}
