@@ -17,10 +17,16 @@ from .cross_current_sim import curve
 def one(job):
     root, key, x, cal, y, donors, seed = job
     a = x[cal]
-    h = np.setdiff1d(np.arange(len(x)), cal)
     empirical = calibrate_curve(shapes(x, a, y, donors), x, cal, y)
     rng = np.random.default_rng([int(key), seed, 22914])
     theta = proposals(get_sampler(root, seed), a, y, 48, rng.integers(2**31))
+    result, chosen = rank_candidates(theta, x, cal, y, empirical, rng)
+    return dict(cell=key, seed=seed, predictions=result, unit_parameters=chosen)
+
+
+def rank_candidates(theta, x, cal, y, empirical, rng):
+    """Screen and replay a proposal pool using observed anchors and a frozen guide."""
+    h = np.setdiff1d(np.arange(len(x)), cal)
     common = rng.integers(2**32, size=len(x))
     library = np.asarray([curve(p, x, common) for p in theta])
     anchor_loss = np.abs(library[:, cal] - y).mean(1)
@@ -34,7 +40,7 @@ def one(job):
         pred = np.median(np.array([curve(t, x, s) for t, s in zip(elite, fresh)]), axis=0)
         result[k] = pred.tolist()
         chosen[k] = elite.tolist()
-    return dict(cell=key, seed=seed, predictions=result, unit_parameters=chosen)
+    return result, chosen
 
 
 def run(root, dest, workers):

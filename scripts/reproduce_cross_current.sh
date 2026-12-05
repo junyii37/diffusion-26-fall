@@ -12,3 +12,4 @@ python -m a2.cross_current_external
 python -m a2.cross_current_audit
 python -m a2.cross_current_figures
 python -m a2.cross_current_guidance
+bash scripts/reproduce_human_transfer.sh
