@@ -1,0 +1,82 @@
+[
+  {
+    "cell": "485058595",
+    "path": "CellTypesDatabase/models/GLIF/485904755/ephys_sweeps.json",
+    "blob": "08f771c148e26d3a3955aa7f63167150d1629d70"
+  },
+  {
+    "cell": "485574832",
+    "path": "CellTypesDatabase/models/GLIF/486052403/ephys_sweeps.json",
+    "blob": "4387d42f4efa3a604d17a4e164464ce3469d8b6d"
+  },
+  {
+    "cell": "486175203",
+    "path": "CellTypesDatabase/models/GLIF/486557295/ephys_sweeps.json",
+    "blob": "6431c51eebc41c9949060ac4ffd37946ada00218"
+  },
+  {
+    "cell": "486239338",
+    "path": "CellTypesDatabase/models/GLIF/486558431/ephys_sweeps.json",
+    "blob": "e2b96dc8a0976bbb7f6fed208c201c61908e7220"
+  },
+  {
+    "cell": "488501071",
+    "path": "CellTypesDatabase/models/GLIF/489931668/ephys_sweeps.json",
+    "blob": "4b6538928d9e21a77b78e68dbebe10741fd90590"
+  },
+  {
+    "cell": "318556138",
+    "path": "CellTypesDatabase/models/GLIF/566282032/ephys_sweeps.json",
+    "blob": "6d83f1132f122d36624c9ccd8e6fe704af285163"
+  },
+  {
+    "cell": "323834998",
+    "path": "CellTypesDatabase/models/GLIF/566283540/ephys_sweeps.json",
+    "blob": "a113173c514c9bdf4f65a639487d51ab9e6c5287"
+  },
+  {
+    "cell": "324032509",
+    "path": "CellTypesDatabase/models/GLIF/566283879/ephys_sweeps.json",
+    "blob": "1826d34ee04422ddc88b07a985027ea419619abc"
+  },
+  {
+    "cell": "328031983",
+    "path": "CellTypesDatabase/models/GLIF/566288171/ephys_sweeps.json",
+    "blob": "4ab142e92d18fec21afa1a5285a0bd91f3fb80bc"
+  },
+  {
+    "cell": "464198958",
+    "path": "CellTypesDatabase/models/GLIF/566291893/ephys_sweeps.json",
+    "blob": "8cba4fcc5d2ce327e838be1c95eef3e5f5c6607d"
+  },
+  {
+    "cell": "464198958",
+    "path": "CellTypesDatabase/models/GLIF/566291897/ephys_sweeps.json",
+    "blob": "8cba4fcc5d2ce327e838be1c95eef3e5f5c6607d"
+  },
+  {
+    "cell": "470098860",
+    "path": "CellTypesDatabase/models/GLIF/566302725/ephys_sweeps.json",
+    "blob": "b6ec5778a2764cf6c88f06e192e61c38eca41062"
+  },
+  {
+    "cell": "471819401",
+    "path": "CellTypesDatabase/models/GLIF/566303332/ephys_sweeps.json",
+    "blob": "83a236219624afdb4004950611214d14bc889b2e"
+  },
+  {
+    "cell": "477127614",
+    "path": "CellTypesDatabase/models/GLIF/566320096/ephys_sweeps.json",
+    "blob": "2caaed263b9b214ac7da1f9d6de80e79bf717c17"
+  },
+  {
+    "cell": "478058328",
+    "path": "CellTypesDatabase/models/GLIF/566357260/ephys_sweeps.json",
+    "blob": "9f6b94cad227e752c3a366ff61beda9fc44e6461"
+  },
+  {
+    "cell": "478888083",
+    "path": "CellTypesDatabase/models/GLIF/566382734/ephys_sweeps.json",
+    "blob": "efeff6c960dea18851cd4cea85ff6886287fc344"
+  }
+]
