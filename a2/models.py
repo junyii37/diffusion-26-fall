@@ -10,7 +10,7 @@ from sbi.neural_nets import posterior_nn, posterior_score_nn
 from torch import nn
 
 from . import hh
-from .data import data_digest
+from .data import condition, data_digest
 
 
 def to_latent(theta):
@@ -82,10 +82,10 @@ def fit_student(score, x_train, x_val, teacher_steps, epochs):
     return student.eval(), best_loss
 
 
-def train(path: Path, epochs: int, teacher_steps: int, seed: int):
+def train(path: Path, epochs: int, teacher_steps: int, seed: int, observation="full"):
     with np.load(path / "data.npz") as data:
         z = to_latent(torch.from_numpy(data["theta_train"]))
-        x = torch.from_numpy(data["x_train"]).float()
+        x = torch.from_numpy(condition(data["x_train"], observation)).float()
     flow_builder, score_builder = builders()
     prior = torch.distributions.Independent(torch.distributions.Normal(torch.zeros(2), torch.ones(2)), 1)
     trainers = {
@@ -115,7 +115,8 @@ def train(path: Path, epochs: int, teacher_steps: int, seed: int):
     checkpoint = dict(states={k: v.state_dict() for k, v in fitted.items()}, data_sha256=data_digest(path),
                       build_z=z[ids], build_x=x[ids], train_indices=indices,
                       val_indices=val_indices, teacher_steps=teacher_steps, seed=seed,
-                      epochs_cap=epochs, training_seconds=elapsed, student_val_mse=val_mse)
+                      epochs_cap=epochs, training_seconds=elapsed, student_val_mse=val_mse,
+                      observation=observation)
     pending = path / "models.tmp"
     torch.save(checkpoint, pending)
     pending.replace(path / "models.pt")

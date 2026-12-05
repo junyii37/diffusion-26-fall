@@ -35,9 +35,9 @@ def _rates(v):
 
 
 @njit(cache=True)
-def _integrate(g_na, g_k, current, noise, dt):
+def _integrate(g_na, g_k, current, noise, dt, initial_voltage):
     voltage = np.empty(len(current))
-    v = voltage[0] = -70.0
+    v = voltage[0] = initial_voltage
     m, h, n, p = _rates(v)[:4]
     for i in range(1, len(voltage)):
         sodium = g_na * m**3 * h
@@ -54,22 +54,22 @@ def _integrate(g_na, g_k, current, noise, dt):
     return voltage
 
 
-def simulate(theta, seed):
+def simulate(theta, seed, current=CURRENT, dt=DT, initial_voltage=-70.0):
     # Match the tutorial's per-trace Gaussian current noise for a given seed.
-    noise = np.random.RandomState(int(seed)).standard_normal(len(TIME) - 1)
-    return _integrate(*theta, CURRENT, noise, DT)
+    noise = np.random.RandomState(int(seed)).standard_normal(len(current) - 1)
+    return _integrate(*theta, current, noise, dt, initial_voltage)
 
 
-def summarize(voltage):
+def summarize(voltage, on=ON, off=OFF, dt=DT):
     """Seven tutorial features. The second central moment is a variance."""
     rising = np.maximum(voltage, -10.0)
     rising[:-1][np.diff(rising) < 0] = -10.0
     peaks = np.flatnonzero(np.diff(rising) < 0)
-    peaks = peaks[(peaks > ON) & (peaks < OFF)]
-    count = np.count_nonzero(np.diff(TIME[peaks], prepend=-np.inf) > 0.5)
-    stim = voltage[ON + 1:OFF]
+    peaks = peaks[(peaks > on) & (peaks < off)]
+    count = np.count_nonzero(np.diff(peaks * dt, prepend=-np.inf) > 0.5)
+    stim = voltage[on + 1:off]
     centered = stim - stim.mean()
     std = stim.std()
     normalized = centered / std if std else np.zeros_like(centered)
-    return np.array([count, voltage[:ON].mean(), voltage[900:ON].std(),
+    return np.array([count, voltage[:on].mean(), voltage[int(0.9 * on):on].std(),
                      stim.mean(), std**2, np.mean(normalized**3), np.mean(normalized**4)])

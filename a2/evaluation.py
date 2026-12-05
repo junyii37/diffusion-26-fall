@@ -9,6 +9,7 @@ import numpy as np
 import torch
 
 from . import hh
+from .data import condition
 from .models import load_models, to_conductance, transport
 
 LEVELS = np.array([0.50, 0.80, 0.90, 0.95])
@@ -100,6 +101,8 @@ def evaluate(path, n, ppc_n, seed, refinement_steps=None):
         data_seed = int(data["seed"])
         train_x = data["x_train"]
     nets, ckpt = load_models(path)
+    observation = ckpt.get("observation", "full")
+    contexts = condition(x, observation)
     scale = np.maximum(train_x[ckpt["train_indices"].numpy()].std(axis=0), 1e-8)
     rng = np.random.default_rng([seed, 841])
     noise_seeds = rng.integers(0, 2**32, (len(x), ppc_n), dtype=np.uint32)
@@ -111,10 +114,10 @@ def evaluate(path, n, ppc_n, seed, refinement_steps=None):
     methods = ["Prior", "NPE", *(f"NPSE-{k}" for k in dict.fromkeys(budgets)), "Student-1"]
     metrics, samples, arrays = {}, {}, {}
     for method in methods:
-        draw(method, nets, x[0], n)  # per-method warm-up outside the timing loop
+        draw(method, nets, contexts[0], n)  # per-method warm-up outside the timing loop
         batch = []
         latencies = []
-        for context, draw_seed in zip(x, draw_seeds):
+        for context, draw_seed in zip(contexts, draw_seeds):
             torch.manual_seed(int(draw_seed))  # same Gaussian draws for teacher, coarse ODE and student
             start = perf_counter()
             batch.append(draw(method, nets, context, n))
@@ -136,7 +139,7 @@ def evaluate(path, n, ppc_n, seed, refinement_steps=None):
     result = dict(train_pool=len(train_x), train_rows=len(ckpt["train_indices"]),
                   test_records=len(x), draws=n, ppc_draws=ppc_n, interval_levels=LEVELS.tolist(),
                   parameter_order=hh.PARAMETERS, data_seed=data_seed, data_sha256=ckpt["data_sha256"],
-                  fit_seed=ckpt["seed"],
+                  fit_seed=ckpt["seed"], observation=observation,
                   eval_seed=seed, teacher_steps=ckpt["teacher_steps"], epochs_cap=ckpt["epochs_cap"],
                   training_seconds=ckpt["training_seconds"], student_val_mse=ckpt["student_val_mse"],
                   methods=metrics)

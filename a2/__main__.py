@@ -22,6 +22,8 @@ def main():
     sim.add_argument("--test-size", type=positive, default=64)
     fit.add_argument("--epochs", type=positive, default=80)
     fit.add_argument("--teacher-steps", type=positive, default=32)
+    fit.add_argument("--observation", choices=("full", "spikes"), default="full",
+                     help="Condition on all seven voltage summaries or just the spike count")
     test.add_argument("--draws", type=positive, default=128)
     test.add_argument("--ppc-draws", type=positive, default=4)
     test.add_argument("--refinement-steps", type=positive, help="Additional NPSE ODE resolution check")
@@ -36,7 +38,7 @@ def main():
         torch.set_num_threads(1)
         if args.command == "train":
             from .models import train
-            train(args.run, args.epochs, args.teacher_steps, args.seed)
+            train(args.run, args.epochs, args.teacher_steps, args.seed, args.observation)
         else:
             if args.draws < 8 or args.ppc_draws > args.draws:
                 parser.error("need draws >= 8 and ppc-draws <= draws")

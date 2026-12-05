@@ -7,6 +7,15 @@ import numpy as np
 from . import hh
 
 
+def condition(x, observation):
+    """Select inputs to inference. Retain all seven features for predictive checks."""
+    if observation == "spikes":
+        return x[..., :1]
+    if observation == "full":
+        return x
+    raise ValueError(f"Unknown observation: {observation}")
+
+
 def data_digest(path):
     with (path / "data.npz").open("rb") as stream:
         return file_digest(stream, "sha256").hexdigest()
