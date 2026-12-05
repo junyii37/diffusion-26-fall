@@ -1,0 +1,6 @@
+# Tested with Python 3.12. Install the platform-specific PyTorch wheel first.
+torch==2.9.1
+sbi==0.26.1
+numpy==2.2.6
+numba==0.61.2
+matplotlib==3.11.2
