@@ -40,12 +40,12 @@ def transport(score, noise, x, steps):
 
 
 class EndpointStudent(nn.Module):
-    def __init__(self, train_x):
+    def __init__(self, train_x, latent_dim=2):
         super().__init__()
         self.register_buffer("center", train_x.mean(0))
         self.register_buffer("scale", train_x.std(0).clamp_min(1e-6))
-        self.net = nn.Sequential(nn.Linear(train_x.size(1) + 2, 96), nn.SiLU(),
-                                 nn.Linear(96, 96), nn.SiLU(), nn.Linear(96, 2))
+        self.net = nn.Sequential(nn.Linear(train_x.size(1) + latent_dim, 96), nn.SiLU(),
+                                 nn.Linear(96, 96), nn.SiLU(), nn.Linear(96, latent_dim))
 
     def forward(self, noise, x):
         context = ((x - self.center) / self.scale).expand(len(noise), -1)
@@ -54,14 +54,14 @@ class EndpointStudent(nn.Module):
 
 def teacher_pairs(score, x, repeats, teacher_steps):
     context = x.repeat_interleave(repeats, dim=0)
-    noise = torch.randn(len(context), 2)
+    noise = torch.randn(len(context), *score.input_shape)
     targets = torch.cat([transport(score, z, c, teacher_steps)
                          for z, c in zip(noise.split(512), context.split(512))])
     return noise, context, targets
 
 
 def fit_student(score, x_train, x_val, teacher_steps, epochs):
-    student = EndpointStudent(x_train)
+    student = EndpointStudent(x_train, score.input_shape[0])
     noise, context, targets = teacher_pairs(score, x_train, 8, teacher_steps)
     val_noise, val_x, val_targets = teacher_pairs(score, x_val, 8, teacher_steps)
     optimizer = torch.optim.Adam(student.parameters(), lr=1e-3)

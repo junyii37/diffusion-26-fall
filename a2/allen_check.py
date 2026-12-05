@@ -19,11 +19,9 @@ AREA_CM2 = 0.0234 / 126
 JUNCTION_MV = -14.0
 
 
-def load_sweep():
+def decode_sweep(raw, digest):
     # Only deserialize the exact, pinned, numeric archive checked against upstream Git.
-    with urlopen(ARCHIVE, timeout=30) as response:
-        raw = response.read()
-    if sha256(raw).hexdigest() != SHA256:
+    if sha256(raw).hexdigest() != digest:
         raise ValueError("Allen sweep content differs from the pinned archive")
     voltage, current, dt, t_on, t_last = pickle.loads(raw, encoding="latin1")
     voltage = voltage.ravel().astype(float) + JUNCTION_MV
@@ -34,6 +32,11 @@ def load_sweep():
             or not np.allclose([on * dt, (off - 1) * dt], [t_on, t_last])):
         raise ValueError("Current trace does not match the archived square pulse")
     return voltage, current, float(dt), on, off
+
+
+def load_sweep():
+    with urlopen(ARCHIVE, timeout=30) as response:
+        return decode_sweep(response.read(), SHA256)
 
 
 def check(path, seed=1801, size=512):
