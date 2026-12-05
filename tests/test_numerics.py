@@ -8,9 +8,25 @@ from a2 import hh
 from a2.calibration import calibrated_bounds, depth_cutoffs
 from a2.data import condition
 from a2.models import to_conductance, to_latent, transport
+from a2.joint_check import paired_accuracy
 
 
 class NumericsTest(unittest.TestCase):
+    def test_eight_parameter_voltage_matches_authors_reference(self):
+        t = np.arange(5001) * 0.02
+        current = np.where((t >= 10) & (t < 90), 1.5, 0.)
+        theta = np.array([65., 6., .04, .04, 400., 74., .05, 85.])
+        v = hh.simulate(theta, 271, current, .02, -81.5)
+        # Landmarks from the authors' 6_allen/model/HodgkinHuxleyBioPhys.py.
+        ref = [-82.86892092834016, -83.66707087021855, -81.15351794984815, -76.16800165222435]
+        np.testing.assert_allclose(v[[500, 1500, 2750, 4250]], ref, atol=1e-8, rtol=0)
+
+    def test_joint_classifier_preserves_observation_pairs(self):
+        test = paired_accuracy(np.array([1, 1, 1, 0]), np.array([0, 0, 1, 1]))
+        self.assertEqual((test["wins"], test["losses"]), (2, 1))
+        self.assertEqual(test["accuracy"], 0.625)
+        self.assertEqual(test["paired_p_upper"], 0.5)
+
     def test_one_feature_keeps_array_batch_shape(self):
         x = np.arange(21).reshape(3, 7)
         np.testing.assert_equal(condition(x, "spikes"), [[0], [7], [14]])

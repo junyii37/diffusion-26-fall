@@ -13,14 +13,14 @@ from . import hh
 from .data import condition, data_digest
 
 
-def to_latent(theta):
+def to_latent(theta, low=hh.LOW, high=hh.HIGH):
     # A uniform conductance prior becomes N(0,I) in these coordinates.
-    u = (theta.double() - torch.tensor(hh.LOW)) / torch.tensor(hh.HIGH - hh.LOW)
+    u = (theta.double() - torch.tensor(low)) / torch.tensor(high - low)
     return torch.special.ndtri(u.clamp(1e-12, 1 - 1e-12)).float()
 
 
-def to_conductance(z):
-    return torch.tensor(hh.LOW) + torch.special.ndtr(z.double()) * torch.tensor(hh.HIGH - hh.LOW)
+def to_conductance(z, low=hh.LOW, high=hh.HIGH):
+    return torch.tensor(low) + torch.special.ndtr(z.double()) * torch.tensor(high - low)
 
 
 def builders():

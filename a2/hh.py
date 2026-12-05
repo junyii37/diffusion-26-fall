@@ -23,30 +23,32 @@ def _efun(z):
 
 
 @njit(cache=True)
-def _rates(v):
+def _rates(v, v_threshold, tau_max):
     # Steady states and inverse time constants of the m, h, n and p gates.
-    a_m, b_m = 1.28 * _efun(-0.25 * (v + 47)), 1.4 * _efun(0.2 * (v + 20))
-    a_h, b_h = 0.128 * np.exp(-(v + 43) / 18), 4 / (1 + np.exp(-0.2 * (v + 20)))
-    a_n, b_n = 0.16 * _efun(-0.2 * (v + 45)), 0.5 * np.exp(-(v + 50) / 40)
+    shift = v - v_threshold
+    a_m, b_m = 1.28 * _efun(-0.25 * (shift - 13)), 1.4 * _efun(0.2 * (shift - 40))
+    a_h, b_h = 0.128 * np.exp(-(shift - 17) / 18), 4 / (1 + np.exp(-0.2 * (shift - 40)))
+    a_n, b_n = 0.16 * _efun(-0.2 * (shift - 15)), 0.5 * np.exp(-(shift - 10) / 40)
     p_inf = 1 / (1 + np.exp(-0.1 * (v + 35)))
-    p_rate = (3.3 * np.exp(0.05 * (v + 35)) + np.exp(-0.05 * (v + 35))) / 600
+    p_rate = (3.3 * np.exp(0.05 * (v + 35)) + np.exp(-0.05 * (v + 35))) / tau_max
     return (a_m / (a_m + b_m), a_h / (a_h + b_h), a_n / (a_n + b_n), p_inf,
             a_m + b_m, a_h + b_h, a_n + b_n, p_rate)
 
 
 @njit(cache=True)
-def _integrate(g_na, g_k, current, noise, dt, initial_voltage):
+def _integrate(g_na, g_k, current, noise, dt, initial_voltage, g_leak, g_m,
+               tau_max, v_threshold, sigma, e_leak):
     voltage = np.empty(len(current))
     v = voltage[0] = initial_voltage
-    m, h, n, p = _rates(v)[:4]
+    m, h, n, p = _rates(v, v_threshold, tau_max)[:4]
     for i in range(1, len(voltage)):
         sodium = g_na * m**3 * h
-        potassium = g_k * n**4 + 0.07 * p
-        total = sodium + potassium + 0.1
-        drive = 53 * sodium - 107 * potassium - 7 + current[i - 1]
-        v_inf = (drive + 0.1 * noise[i - 1] / np.sqrt(dt)) / total
+        potassium = g_k * n**4 + g_m * p
+        total = sodium + potassium + g_leak
+        drive = 53 * sodium - 107 * potassium + g_leak * e_leak + current[i - 1]
+        v_inf = (drive + sigma * noise[i - 1] / np.sqrt(dt)) / total
         v = voltage[i] = v_inf + (v - v_inf) * np.exp(-dt * total)
-        m0, h0, n0, p0, rm, rh, rn, rp = _rates(v)
+        m0, h0, n0, p0, rm, rh, rn, rp = _rates(v, v_threshold, tau_max)
         m = m0 + (m - m0) * np.exp(-dt * rm)
         h = h0 + (h - h0) * np.exp(-dt * rh)
         n = n0 + (n - n0) * np.exp(-dt * rn)
@@ -57,7 +59,11 @@ def _integrate(g_na, g_k, current, noise, dt, initial_voltage):
 def simulate(theta, seed, current=CURRENT, dt=DT, initial_voltage=-70.0):
     # Match the tutorial's per-trace Gaussian current noise for a given seed.
     noise = np.random.RandomState(int(seed)).standard_normal(len(current) - 1)
-    return _integrate(*theta, current, noise, dt, initial_voltage)
+    if len(theta) == 2:
+        return _integrate(*theta, current, noise, dt, initial_voltage, .1, .07, 600., -60., .1, -70.)
+    g_na, g_k, g_leak, g_m, tau_max, neg_vt, sigma, neg_el = theta
+    return _integrate(g_na, g_k, current, noise, dt, initial_voltage, g_leak, g_m,
+                      tau_max, -neg_vt, sigma, -neg_el)
 
 
 def summarize(voltage, on=ON, off=OFF, dt=DT):

@@ -19,7 +19,7 @@ AREA_CM2 = 0.0234 / 126
 JUNCTION_MV = -14.0
 
 
-def check(path, seed=1801, size=512):
+def load_sweep():
     # Only deserialize the exact, pinned, numeric archive checked against upstream Git.
     with urlopen(ARCHIVE, timeout=30) as response:
         raw = response.read()
@@ -33,6 +33,11 @@ def check(path, seed=1801, size=512):
     if (len(active) != off - on or len(voltage) != len(current)
             or not np.allclose([on * dt, (off - 1) * dt], [t_on, t_last])):
         raise ValueError("Current trace does not match the archived square pulse")
+    return voltage, current, float(dt), on, off
+
+
+def check(path, seed=1801, size=512):
+    voltage, current, dt, on, off = load_sweep()
     observed = hh.summarize(voltage, on, off, dt)
     rng = np.random.default_rng(seed)
     parameters = rng.uniform(hh.LOW, hh.HIGH, size=(size, 2))
