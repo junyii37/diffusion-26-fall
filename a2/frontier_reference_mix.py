@@ -96,8 +96,38 @@ def aggregate(root, dest):
                 }
                 for j, (k, d) in enumerate(diffs.items())
             }
+            all_methods = {
+                k.split("/")[1]: previous[k]
+                for k in previous.files
+                if k.startswith(f + "/") and k.endswith("/energy")
+            }
+            all_methods["ConDiSim-mixture"] = ref
+            candidates = (TARGET, "ConDiSim-mixture")
+            count = len(candidates) * (len(all_methods) - 1) * len(FAMILIES)
+            exploration = {}
+            for candidate in candidates:
+                ds = {
+                    k: all_methods[candidate] - v for k, v in all_methods.items() if k != candidate
+                }
+                xb = bootstrap_means(np.stack([v.mean(0) for v in ds.values()], axis=1), 20000)
+                bounds = {
+                    k: {
+                        "mean": float(v.mean()),
+                        "by_seed": v.mean(1).tolist(),
+                        "adjusted_upper": float(np.quantile(xb[:, j], 1 - 0.05 / count)),
+                    }
+                    for j, (k, v) in enumerate(ds.items())
+                }
+                exploration[candidate] = {
+                    "contrasts": bounds,
+                    "all_lower": all(
+                        t["adjusted_upper"] < 0 and max(t["by_seed"]) < 0 for t in bounds.values()
+                    ),
+                }
             report[f] = {
                 "reference_mixture_energy": float(ref.mean()),
+                "exploratory_comparisons": count,
+                "exploratory_candidates": exploration,
                 "target_energy": float(target.mean()),
                 "reference_by_seed": ref.mean(1).tolist(),
                 "paired_target_minus": contrast,
