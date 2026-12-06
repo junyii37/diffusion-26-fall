@@ -1,0 +1,21 @@
+{
+  "models": {
+    "balanced-diffusion.pt": "1fcfa12a1775e1ea7bd1ce0236b3aa0b3d1e8f14a212912905e99dfa02dbbe40",
+    "balanced-flow.pt": "cc599a288246793b2bd8f4297db97609483afb8f228f2ee0a644233d9dd0cde4"
+  },
+  "calibration_records": 512,
+  "weights": {
+    "diffusion-mixture": {
+      "ABC": 0.0,
+      "adjusted-ABC": 0.5508118606068712,
+      "MAF": 3.0189887711305366e-17,
+      "one-step": 0.44918813939312885
+    },
+    "control-mixture": {
+      "ABC": 1.0991419540396247e-17,
+      "adjusted-ABC": 0.6621914182090821,
+      "MAF": 0.03604688263658645,
+      "scratch": 0.30176169915433143
+    }
+  }
+}
