@@ -124,8 +124,11 @@ def scores(pred, unit):
 
 
 def intervention(pred, true_counts):
-    # Each method faces identical new membrane noise per patient/draw, distinct from the observation.
-    cells = LOW[:3] + pred[:PROBES, :16, :3] * (HIGH - LOW)[:3]
+    # ABC draws are sorted by distance. Sample uniformly from the whole ensemble.
+    rng = np.random.default_rng(401379)
+    slots = np.stack([rng.choice(pred.shape[1], 16, replace=False) for _ in range(PROBES)])
+    sampled = pred[np.arange(PROBES)[:, None], slots, :3]
+    cells = LOW[:3] + sampled * (HIGH - LOW)[:3]
     seeds = np.random.default_rng(190738).integers(2**31, size=cells.shape[:2])
     counts = np.array(
         [
