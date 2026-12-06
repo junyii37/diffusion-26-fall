@@ -1,0 +1,13 @@
+{
+  "models": {
+    "balanced-diffusion.pt": "43d55d8edeaec8df4362bcb1326ba51ee5147208e9056ec305ee233e92a315cc",
+    "balanced-flow.pt": "02a429e266309c00ae58a1bdb265a83db1c6079bc3ff47beeaec8bcf0b40527e",
+    "condisim.pt": "88ead433649a161233606c10416c73db612c0897307c3344edf295b5414fac88"
+  },
+  "weights": {
+    "ABC": 2.6680427271629837e-17,
+    "adjusted-ABC": 0.4103276588596367,
+    "MAF": 0.0,
+    "ConDiSim": 0.5896723411403634
+  }
+}

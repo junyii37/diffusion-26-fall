@@ -1,0 +1,9 @@
+{
+  "upstream_revision": "965a8f538eecb72192c008fefffdb2962639f97e",
+  "hh_main_sha256": "07106a655262da2f0f3ba4f025dc5deb26ba07ce5fd656311e3c39497b51bfbb",
+  "source_url": "https://github.com/mayank05942/ConDiSim-Conditional-Diffusion-Models-for-Simulation-Based-Inference/blob/965a8f538eecb72192c008fefffdb2962639f97e/hh/hh_main.py",
+  "comparison": "Same fitted seed-71 weights, standardized context, 300-step schedule and Gaussian draws against the original published class and diffusion_loss. Two stimulus designs and two sampling seeds.",
+  "training_loss_max_abs_diff": 0.0,
+  "reverse_raw_unit_coordinate_max_abs_diff": 6.556510925292969e-07,
+  "compared_scalar_outputs": 4608
+}

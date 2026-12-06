@@ -18,6 +18,6 @@ Allen 的原始研究测量了小鼠神经元对注入电流的响应。本轮�
 
 ## 参数后验最接近的先例
 
-Simformer 在 Hodgkin–Huxley 仿真上根据多种观测推断参数，还估计给定电压时的能量。ConDiSim 的作者沿用七参数 HH 任务，把八个观测特征输入条件 DDPM，用参数边缘分布及电压回放与 Simformer 比较。论文附录 D.2 对这个任务给出图形比较。我们在自己的九参数、三电流协议上重新实现了其 HH 分支，使用相同的 300 步反向采样和噪声日程，并另列输入、样本量与批大小差异。两个任务上的成绩要分别解读。[Simformer 原文](https://proceedings.mlr.press/v235/gloeckler24a.html) · [ConDiSim 原文与附录](https://proceedings.mlr.press/v300/nautiyal26a.html) · [ConDiSim 作者的 HH 实现](https://github.com/mayank05942/ConDiSim-Conditional-Diffusion-Models-for-Simulation-Based-Inference/blob/965a8f538eecb72192c008fefffdb2962639f97e/hh/hh_main.py)
+Simformer 在 Hodgkin–Huxley 仿真上根据多种观测推断参数，还估计给定电压时的能量。ConDiSim 的作者沿用七参数 HH 任务，把八个观测特征输入条件 DDPM，用参数边缘分布及电压回放与 Simformer 比较。论文附录 D.2 对这个任务给出图形比较。我们在自己的九参数、三电流协议上重新实现了其 HH 分支，使用相同的 300 步反向采样和噪声日程，并另列输入、样本量与批大小差异。给作者原始反向采样器和我们的实现完全相同的权重、条件及高斯噪声，训练损失相同，4,608 个输出坐标的最大绝对差为 6.6×10⁻⁷。两个任务上的成绩要分别解读。[实现核对](condisim-check.json)[Simformer 原文](https://proceedings.mlr.press/v235/gloeckler24a.html) · [ConDiSim 原文与附录](https://proceedings.mlr.press/v300/nautiyal26a.html) · [ConDiSim 作者的 HH 实现](https://github.com/mayank05942/ConDiSim-Conditional-Diffusion-Models-for-Simulation-Based-Inference/blob/965a8f538eecb72192c008fefffdb2962639f97e/hh/hh_main.py)
 
 对最近仿真样本按观测差异做局部线性校正，有明确的 ABC 先例。用严格适当评分规则学习分布混合权重也有先例。这里实际检验的是，在相同仿真预算下，变化刺激布局的训练、一步扩散和局部校正 ABC 的组合能否泛化，以及移除扩散预训练的代价。算法构件的原创性与在这个实验中的预测价值需要分别判断。[Beaumont 等，2002](https://doi.org/10.1093/genetics/162.4.2025) · [Yao 等，2018](https://doi.org/10.1214/17-BA1091)

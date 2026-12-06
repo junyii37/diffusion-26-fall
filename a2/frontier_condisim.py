@@ -39,24 +39,45 @@ class ConditionalDDPM(nn.Module):
         noisy = (abar + 1e-5).sqrt() * truth + (1 - abar + 1e-5).sqrt() * noise
         return nn.functional.mse_loss(self(noisy, x, t), noise)
 
+    def _reverse(self, normalized_context, generator):
+        x = normalized_context
+        state = torch.randn(len(x), len(self.mean_p), generator=generator)
+        for i in range(len(self.beta) - 1, -1, -1):
+            t = torch.full((len(x),), i)
+            noise_estimate = self(state, x, t)
+            beta = self.beta[i]
+            state = (state - beta / (1 - self.abar[i] + 1e-5).sqrt() * noise_estimate) / (
+                1 - beta + 1e-5
+            ).sqrt()
+            if i:
+                state += (beta + 1e-5).sqrt() * torch.randn(state.shape, generator=generator)
+        return state * self.sd_p + self.mean_p
+
     @torch.no_grad()
     def posterior(self, context, draws=128, seed=78502):
         gen = torch.Generator().manual_seed(seed)
         results = []
         for chunk in context.split(16):
             x = ((chunk - self.mean_x) / self.sd_x).repeat_interleave(draws, dim=0)
-            state = torch.randn(len(x), len(self.mean_p), generator=gen)
-            for i in range(len(self.beta) - 1, -1, -1):
-                t = torch.full((len(x),), i)
-                noise_estimate = self(state, x, t)
-                beta = self.beta[i]
-                state = (state - beta / (1 - self.abar[i] + 1e-5).sqrt() * noise_estimate) / (
-                    1 - beta + 1e-5
-                ).sqrt()
-                if i:
-                    state += (beta + 1e-5).sqrt() * torch.randn(state.shape, generator=gen)
-            results.append((state * self.sd_p + self.mean_p).reshape(len(chunk), draws, -1))
+            results.append(self._reverse(x, gen).reshape(len(chunk), draws, -1))
         return torch.cat(results).double().numpy()
+
+    @torch.no_grad()
+    def selected_posterior(self, context, selected, seed):
+        # Draw the costly DDPM component only at positions allocated to it.
+        # Unfilled slots are NaN so a mistaken mixture choice fails visibly.
+        mask = torch.as_tensor(selected, dtype=torch.bool)
+        if mask.ndim != 2 or len(mask) != len(context):
+            raise ValueError("Selection mask must have one row per observation")
+        gen = torch.Generator().manual_seed(seed)
+        output = torch.full((*mask.shape, len(self.mean_p)), float("nan"))
+        normalized = (context - self.mean_x) / self.sd_x
+        for offset in range(0, len(mask), 16):
+            block = mask[offset : offset + 16]
+            rows, slots = torch.where(block)
+            if len(rows):
+                output[offset + rows, slots] = self._reverse(normalized[offset + rows], gen)
+        return output.double().numpy()
 
 
 def fit(root, old, folder, seed):

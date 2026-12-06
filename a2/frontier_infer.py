@@ -27,6 +27,12 @@ class HHSampler:
         self.latent = ndtri(self.unit.clip(1e-12, 1 - 1e-12))
         self.weights = json.loads((DOCS / "design-shift-lock.json").read_text())["weights"]
 
+    def enable_reference_mixture(self):
+        self.reference_ddpm = load_condisim(ART)
+        self.weights["ConDiSim-mixture"] = json.loads(
+            (DOCS / "reference-mixture-71.json").read_text()
+        )["weights"]
+
     @torch.no_grad()
     def sample(self, levels, counts, draws, seed, method="diffusion-mixture"):
         levels, counts = np.asarray(levels), np.asarray(counts)
@@ -50,6 +56,8 @@ class HHSampler:
             if name in ("ABC", "adjusted-ABC"):
                 both = abc_posteriors(levels, counts, self.unit, self.latent, rng, n)
                 out[ix] = both[int(name == "adjusted-ABC")]
+            elif name == "ConDiSim":
+                out[ix] = self.reference_ddpm.posterior(x, draws=n, seed=net_seed)[0].clip(0, 1)
             elif name == "MAF":
                 with torch.random.fork_rng(devices=[]):
                     torch.manual_seed(net_seed)
@@ -62,11 +70,13 @@ class HHSampler:
         return out
 
 
-def timing(dest):
+def timing(dest, reference=False):
     from .frontier_design_fit import FAMILIES
 
     sampler = HHSampler()
     ddpm = load_condisim(ART)
+    if reference:
+        sampler.enable_reference_mixture()
     with np.load(dest / "replication-truth.npz") as d:
         cases = [
             (amp, y)
@@ -74,6 +84,8 @@ def timing(dest):
             for amp, y in zip(d[f + "-currents"][:12], d[f + "-counts"][:12], strict=True)
         ]
     methods = ["one-step", "MAF", "adjusted-ABC", "diffusion-mixture", "ConDiSim"]
+    if reference:
+        methods = ["diffusion-mixture", "ConDiSim-mixture"]
     times = {k: [] for k in methods}
     rng = np.random.default_rng(70113)
     for i, (amp, y) in enumerate([cases[0], *cases]):
@@ -96,7 +108,7 @@ def timing(dest):
         "unknown",
     )
     write_json(
-        dest / "posterior-latency.json",
+        dest / ("reference-mixture-latency.json" if reference else "posterior-latency.json"),
         {
             "cpu": cpu_model,
             "torch_threads": torch.get_num_threads(),
@@ -131,10 +143,11 @@ if __name__ == "__main__":
     run.add_argument("--out", type=Path, required=True)
     clock = sub.add_parser("time")
     clock.add_argument("--out", type=Path, default=DOCS)
+    clock.add_argument("--reference-mixture", action="store_true")
     args = cli.parse_args()
     torch.set_num_threads(1)
     if args.command == "time":
-        timing(args.out)
+        timing(args.out, args.reference_mixture)
     else:
         if not np.isfinite(args.max_current) or args.max_current <= 0:
             cli.error("--max-current must be a positive finite protocol maximum")
