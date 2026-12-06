@@ -46,11 +46,11 @@ def simulate_truths(root, old, seed, n, workers):
     return cohorts
 
 
-def abc_posteriors(amp, target, points, latent, rng):
+def abc_posteriors(amp, target, points, latent, rng, draws=DRAWS):
     residual = interpolation(amp) - target
     distance = np.abs(residual).mean(axis=1)
     ids = np.argsort(distance, kind="stable")[:128]
-    naive = points[rng.choice(ids[:64], size=DRAWS, replace=True)]
+    naive = points[rng.choice(ids[:64], size=draws, replace=True)]
     distance = distance[ids]
     weight = (1 - (distance / max(distance[-1] + 1e-7, 1e-6)) ** 2).clip(min=0)
     weight /= weight.sum()
@@ -63,7 +63,7 @@ def abc_posteriors(amp, target, points, latent, rng):
         gram + 0.015 * np.eye(dx.shape[1]), (standardized.T * weight) @ latent[ids]
     )
     adjusted = ndtr(latent[ids] - (dx / scale) @ slopes)
-    return naive, adjusted[rng.choice(len(ids), size=DRAWS, p=weight)]
+    return naive, adjusted[rng.choice(len(ids), size=draws, p=weight)]
 
 
 def frozen_models(art):
@@ -81,11 +81,11 @@ def frozen_models(art):
 
 
 @torch.no_grad()
-def samples(models, amps, counts):
+def samples(models, amps, counts, seed_offset=0):
     nets, flow = models
     x = context(amps, counts)
-    pred = draw(nets, x, 10833)
-    torch.manual_seed(74591)
+    pred = draw(nets, x, 10833 + seed_offset)
+    torch.manual_seed(74591 + seed_offset)
     draws = [
         flow.sample((DRAWS,), condition=c).double().transpose(0, 1)
         for c in torch.tensor(x).split(64)
@@ -93,7 +93,7 @@ def samples(models, amps, counts):
     pred["MAF"] = torch.special.ndtr(torch.cat(draws, dim=0)).numpy()
     _, points = bank()
     latent = ndtri(np.clip(points, 1e-12, 1 - 1e-12))
-    rng = np.random.default_rng(69813)
+    rng = np.random.default_rng(69813 + seed_offset)
     pairs = [abc_posteriors(a, y, points, latent, rng) for a, y in zip(amps, counts, strict=True)]
     pred["ABC"], pred["adjusted-ABC"] = (np.stack(v) for v in zip(*pairs, strict=True))
     return pred
