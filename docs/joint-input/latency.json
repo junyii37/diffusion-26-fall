@@ -1,0 +1,21 @@
+{
+  "unit": "ms per observation, 128 draws",
+  "cpu_threads": 1,
+  "warmups_per_seed": 12,
+  "training_seeds": [
+    71,
+    83,
+    97
+  ],
+  "per_method_measurements": 384,
+  "median_ms": {
+    "one-step": 0.2274855,
+    "flow": 5.8151304999999995,
+    "teacher": 18.1221475
+  },
+  "p90_ms": {
+    "one-step": 0.2824427,
+    "flow": 6.5116869,
+    "teacher": 19.634562499999998
+  }
+}

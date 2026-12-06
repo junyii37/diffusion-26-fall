@@ -159,6 +159,7 @@ def plot(report, test, i, art, doc):
     ax[0, 1].legend(frameon=False)
     cell = physical(test["unit"][i])
     v1, v2, _ = recording(test["unit"][i], int(test["seeds"][i]), common_rate=200)
+    np.save(doc / "example-voltage.npy", v1)
     ax[1, 0].plot(np.arange(len(v1)) * RECORD_DT, v1, lw=1.5, color=gray, label="Independent input")
     ax[1, 0].plot(
         np.arange(len(v2)) * RECORD_DT, v2, lw=0.8, ls="--", color=blue, label="With shared events"
