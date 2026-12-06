@@ -1,0 +1,86 @@
+{
+  "candidate": "ensemble-response-diffusion",
+  "control": "ensemble-point",
+  "passes_development": true,
+  "stacks": {
+    "stack-control": {
+      "interior": {
+        "registered": 0.2529212725840803,
+        "aug-point": 0.057062710166373494,
+        "aug-quantile": 0.11988620175875284,
+        "catboost": 0.4184429053835167,
+        "abc+catboost": 0.15168691010727153
+      },
+      "upper": {
+        "Hill": 0.016954717953157953,
+        "population-GP": 0.037645991915085525,
+        "abc+median": 0.4845928295093284,
+        "abc+catboost": 0.4074297436509934,
+        "four-step-implicit": 0.0533767169714348
+      }
+    },
+    "stack-with-diffusion": {
+      "interior": {
+        "registered": 0.2529212725840168,
+        "aug-point": 0.05706271016628472,
+        "aug-quantile": 0.11988620175888125,
+        "catboost": 0.41844290538356715,
+        "abc+catboost": 0.15168691010725055
+      },
+      "upper": {
+        "Hill": 0.06736349483614382,
+        "population-GP": 0.034163148853200855,
+        "abc+catboost": 0.2614744128386272,
+        "abc+diffusion": 0.3900214804973336,
+        "four-step-diffusion": 0.24697746297469464
+      }
+    }
+  },
+  "checkpoint_sha256": {
+    "aug-joint-19.pt": "d41c25e3b280e3fb2edccece65b40ce7adfa7f86fac8a58539954864ecf67845",
+    "aug-joint-47.pt": "391fbe53c59b0ea1db630ddac167588c3e710950e0ed3bb75c63179164ee44fe",
+    "aug-joint-83.pt": "c67121526896c42fa4a2662e60e925a055ce5acfe920e62b7ab3afa92dc5d6af",
+    "aug-point-19.pt": "0b8ce09ed72b9a901cb5bbe62eeb01db52e62977605a374a141fbd6c7b90c83a",
+    "aug-point-47.pt": "68ab06eec8b635a5c0219d975988baa4822592189e5b0ad36a7dc18b712eca66",
+    "aug-point-83.pt": "539ed037808275f3b3f4a87b8a8f495b8c79243d9bc478a1fd24445c8e0fadb2",
+    "aug-quantile-19.pt": "208a1762e055312abaac244340a9aedcfaca6639e823024dc548a0abb8b4fbf8",
+    "aug-quantile-47.pt": "db21293da1b5295efc4e0d35429a5d41d3d1efe13e6bd3b57eee2fa5d0aa0704",
+    "aug-quantile-83.pt": "adc5512dbffbc5d23d2fd98176592d0521d515f21222ee969346b1695af4883b",
+    "aug-trees.pkl": "89db891c2caab252dbc15393c49e28ce9b19862cc0082005e6279ec201878a8a",
+    "cat-abc.cbm": "e2d4ef42de42052e98dd19febce8b720a67d5b3a2d74b1f55976c2ebc9e3caa3",
+    "cat-diff.cbm": "36649a20108148160762974d9f25dfd117bf71d02d3952a3779a4acfdbec31c3",
+    "cat-none.cbm": "77f5a3e6f25ab61686ecbe6de8f011e4f1f58c6d1fff6c236e859bbf77bdb542",
+    "diffusion-abc-19.pt": "0670e9de62dff524775e5fde2f52a287aa5697bc0ce6989b95e18ed6ef913b90",
+    "diffusion-abc-47.pt": "825b27e328ff1bf43c656e883cbc5a64a4507ececfd3cf4405650630e576144d",
+    "diffusion-abc-83.pt": "67d3e48fabb88db2f478f6b57e59eedb7621a5d9fc6acebdf641a630f22099a6",
+    "diffusion-diff-19.pt": "313c90421e6937f36fb1d093cc318bfc9ba4995545787c6a15c33d9596c8e2ad",
+    "diffusion-diff-47.pt": "cd08e108bb18b6a6af8975e3ac1914a819725d09aa25eda7733922f0803160bd",
+    "diffusion-diff-83.pt": "009ac8947093aa1a5a4e90770a12370196d2e60592dd9f54078a1ab9fa20637f",
+    "diffusion-none-19.pt": "44b472a686f088dc93122b178ce62dd89d7a5983fecb2038b32ccd721fc99c62",
+    "diffusion-none-47.pt": "5e26aff8a261946ed9b8098e47ab1b734e694b580d7f588d62e84d87fb2da534",
+    "diffusion-none-83.pt": "5bcffeb110fd3716acd28b6d0ec934b8c20318d377e302e46fb82fa2416e76bf",
+    "flow.pt": "6ec594a50afc546fd7bfad5a090932d6be5172a0ca06ee98cd718e50092c3eef",
+    "four-step-diffusion-19.pt": "bcc68cd5d9d7024bd1c3ad6d2a1b3f1676489c8b5dc8554bb4d92e3ee131bbcc",
+    "four-step-diffusion-47.pt": "57425f9dd76f120a8f6f6d5f284f937d9fecfaa6de1e849c81f3b582ea0b70a3",
+    "four-step-diffusion-83.pt": "87845e1aff38ccd936199cbfda3e02cef2faa59d1f7518e1b46d2b04df7b8780",
+    "four-step-implicit-19.pt": "178b2b4c6052cd93ac9214bd2ad49b7452bdcc057a819fe5b864daf39c1b8940",
+    "four-step-implicit-47.pt": "8271e266b6d56c96dcf3f61ddfcb934cda25b389a136010643daa9e3745832a7",
+    "four-step-implicit-83.pt": "dd9ef1fbb2d2a932fff586631eecafe4b37ba279232337bc907021167c38353c",
+    "median-abc-19.pt": "9407399bd50722265b5bce4b231083011f9238b840f8be9688a62282196013c8",
+    "median-abc-47.pt": "cdad57dc00ecc05df6355fe3553e267dcbdd85550a2d266d2642078533d7134d",
+    "median-abc-83.pt": "6054027825108c7e150830786d2fbe950986539235e8bf6c8709a67de09dbb2d",
+    "median-diff-19.pt": "72f0f40312098a0ebb99b91812b0aacd830dd97c3ca614a39fcc20f652c531df",
+    "median-diff-47.pt": "c5363b87867d7eabdef578c4244a0cd6adf69e600e91b785f41282fcfd465b9c",
+    "median-diff-83.pt": "5441fae0f6716cd123274990e3431f0e25becfe932c7aefe55e8ba448810e550",
+    "median-none-19.pt": "95070f811bbf521c07247de9b7be2fdea7c9233eb5387db5ceddad46bf5412d4",
+    "median-none-47.pt": "039625970527ace68cd23edd18c4a325c7bb8d17ffee91a6895e0e41a09995e3",
+    "median-none-83.pt": "24d149bfc30c6d8ab014bb444dba8634c394a51ce0b4731ec4899dbbcd9cf845",
+    "trees-abc.pkl": "63d9e06e656b6ba13273676bbc10514c973e9ce5b179414b015ec2b83a656932",
+    "trees-diff.pkl": "964b97621ba16f755ebdd336a74ebde5708f4b3b2bdb700029a19e780b6826d6",
+    "trees-none.pkl": "8246b6b9a46ad869011e579ec6f7ccfd24886a9d21daa331b2228a2d20c4999b"
+  },
+  "oracle": {
+    "optimistic_mean_spikes": 2.9214970478855715,
+    "description": "Lowest held MAE among 6144 frozen interpolated curves using the development answers. No predictive use."
+  }
+}

@@ -20,7 +20,7 @@ def context(levels, counts):
     return np.concatenate((levels, np.log1p(counts)), axis=-1).astype(np.float32)
 
 
-def fit(root, seed):
+def synthetic_training_pairs(root, seed):
     cells = [c for c in cohort(root) if c["dev"]]
     design = np.array([c["x"][c["cal"]] / c["x"][-1] for c in cells])
     with np.load(root / "bank.npz") as bank:
@@ -30,6 +30,11 @@ def fit(root, seed):
     counts = np.array([np.interp(x, GRID, v) for x, v in zip(levels, curves)])
     x = torch.from_numpy(context(levels, counts))
     z = to_latent(torch.from_numpy(u), ZERO, ONE)
+    return x, z
+
+
+def fit(root, seed):
+    x, z = synthetic_training_pairs(root, seed)
     torch.manual_seed(seed)
     _, builder = builders()
     prior = torch.distributions.Independent(torch.distributions.Normal(torch.zeros(9), torch.ones(9)), 1)
