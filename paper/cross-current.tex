@@ -16,7 +16,7 @@
 \end{center}
 
 \begin{abstract}
-A useful inverse model should express uncertainty about parameters and predict a cell's response to a new stimulus. We evaluate these goals separately with three observed firing counts. In a nine-parameter Hodgkin--Huxley simulator, a distilled parameter diffusion loses its advantage over simulation-bank retrieval when the three currents move. Training on four stimulus views per parameter and mixing the one-step sampler with locally adjusted approximate Bayesian computation addresses this failure. We compare three fitted seeds with a matched non-diffusion mixture, a normalizing flow and a 300-step ConDiSim adaptation. On 8,192 independent simulated parameters, the fast mixture leads the non-diffusion controls in both stimulus populations. Giving ConDiSim the same mixture calibration yields the lowest mean energy in both. After accounting for 44 possible comparisons, its advantage over the fast mixture is conclusive in the original designs and uncertain in the new ones. On one CPU thread, the two mixtures generate 128 parameter vectors in 98.90 and 1.35 ms, respectively. In a prospective study of 294 biological recordings and 49 configurations, a separately trained response diffusion ensemble misses by 3.91 spikes on the primary Allen cohort. A matched direct predictor misses by 3.73. Retrospective replay of the slow and fast parameter mixtures yields 5.71 and 7.09 spikes, respectively.
+A useful inverse model should express uncertainty about parameters and predict a cell's response to a new stimulus. Our main benchmark conditions on three firing counts at known stimulation currents. In a nine-parameter Hodgkin--Huxley simulator, a distilled parameter diffusion loses its advantage over simulation-bank retrieval when the three currents move. Training on four stimulus views per parameter and mixing the one-step sampler with locally adjusted approximate Bayesian computation addresses this failure. We compare three fitted seeds with a matched non-diffusion mixture, a normalizing flow and a 300-step ConDiSim adaptation. On 8,192 independent simulated parameters, the fast mixture leads the non-diffusion controls in both stimulus populations. Giving ConDiSim the same mixture calibration yields the lowest mean energy in both. After accounting for 44 possible comparisons, its advantage over the fast mixture is conclusive in the original designs and uncertain in the new ones. On one CPU thread, the two mixtures generate 128 parameter vectors in 98.90 and 1.35 ms, respectively. In a prospective study of 294 biological recordings and 49 configurations, a separately trained response diffusion ensemble misses by 3.91 spikes on the primary Allen cohort. A matched direct predictor misses by 3.73. Retrospective replay of the slow and fast parameter mixtures yields 5.71 and 7.09 spikes, respectively. In a separate simulation with hidden input, a single voltage trace constrains the difference between excitatory and inhibitory rates more tightly than their sum. Allowing synchronous inputs exposes an exact ambiguity in the inferred rates.
 \end{abstract}
 
 \section{Estimating parameters by predicting an intervention}
@@ -167,6 +167,8 @@ The diffusion mixture ranks first within the prespecified comparison under both 
 \section{Scope and implications}
 In simulation the same prior and HH dynamics generate training and test parameters. The design shift changes where the neuron is stimulated. Teaching the posterior to handle both stimulus populations helps on known truth, and local simulation retrieval supplies a complementary distribution. A straight comparison of posterior sample quality under this simulator cannot reveal missing mechanisms in the biological cell.
 
+The separate voltage-trace experiment in Appendix~\ref{app:hidden} shows why assumptions about the input also matter. Two distinct input-rate pairs can give the same voltage at every time point.
+
 Across real cells, diffusion initializes a limited evolutionary search more effectively than a uniform prior. Empirical curves or direct response predictors achieve lower absolute count errors in our primary biological comparisons. Three silent calibration currents can leave the onset of firing largely unconstrained (Fig.~4). Unknown cell area introduces an ambiguity between current density and conductance. The first Allen study splits by specimen, the expanded Allen study by recorded tissue donor, and the human cohort comes from one tissue source. Recording date is the only available cluster identifier for iSteps. Only independent interventions or richer observations can establish which of the recovered explanations transfer beyond the measured counts.
 
 \section*{Reproducibility}
@@ -174,7 +176,8 @@ From the repository root, the following commands reproduce the original study, t
 \begin{quote}\small\ttfamily
 bash scripts/reproduce\_cross\_current.sh\\
 bash scripts/reproduce\_frontier.sh replay\\
-bash scripts/reproduce\_frontier\_posterior.sh replay
+bash scripts/reproduce\_frontier\_posterior.sh replay\\
+bash scripts/reproduce\_joint\_input.sh replay
 \end{quote}
 The repository includes frozen networks and simulation bank, source manifests, per-current predictions, retained parameters, timing replays, and all search budgets. Biological paired intervals use 10,000 bootstrap samples of the relevant cells, donors, subjects or recording dates. Synthetic contrasts pair scores by the independently generated parameter and average over the fixed training seeds. Secondary contrasts are descriptive.
 
@@ -194,4 +197,18 @@ The repository includes frozen networks and simulation bank, source manifests, p
 \bibitem{kennedy} M. Kennedy and A. O'Hagan. Bayesian calibration of computer models. \emph{Journal of the Royal Statistical Society B}, 2001. \href{https://doi.org/10.1111/1467-9868.00294}{Article}.
 \bibitem{protocol} Project repository. \href{https://github.com/junyii37/diffusion-26-fall/blob/a0b2c86/docs/cross-current/protocol.md}{Frozen primary evaluation protocol}. Source data and feature extraction: \href{https://github.com/OpenSourceBrain/AllenInstituteNeuroML/tree/bd54a29bc6e8a6af4ffe109854df78f606ffc282}{Open Source Brain AllenInstituteNeuroML}.
 \end{thebibliography}
+\clearpage
+\appendix
+\section{Inferring hidden input rates and cell parameters from voltage}
+\label{app:hidden}
+How much can a single voltage trace tell us about both the cell and the current that drove it? We varied three Hodgkin--Huxley conductances (sodium, potassium and leak) and four input rates. After 50 ms at rest, each of two 240 ms windows had independent excitatory and inhibitory Poisson inputs at 200--1,000 events/s per stream. Each event produced an equal-magnitude signed current pulse with a 5 ms decay. The estimators received 42 summaries of voltage sampled every 0.25 ms. We trained on 8,192 simulated traces, selected checkpoints on 1,024 validation traces, and froze the models before drawing 1,024 test traces. Each of three training seeds produced 128 samples per test trace.
+
+\begin{center}\includegraphics[width=0.86\linewidth]{../docs/joint-input/joint-input.png}\end{center}
+\captext{\textbf{Figure 6.} A shows the seven-dimensional energy score in prior-range units. B compares errors of posterior medians. C overlays two voltage traces that coincide at every sample. D shows the early-window rate pairs generating those traces and posterior samples under the independent-input assumption.}
+
+The refined one-step student scored 0.2160, compared with 0.2218 for the same network trained from scratch, 0.2299 for the conditional flow and 0.2503 for the teacher. The student-minus-scratch paired difference was $-0.00575$ (95\% bootstrap interval [$-0.00690,-0.00461$]). The student produced 128 draws in 0.23 ms on one CPU thread given precomputed summaries. Compared with the prior, mean absolute error fell from 266 to 62 events/s for the rate difference and from 274 to 179 for the sum. The four rates' nominal 90\% marginal intervals covered their targets in 85.8--88.5\% of cases.
+
+The rates are recoverable only under assumptions about input timing. Adding one shared 200-events/s Poisson process to both streams raises the total rate by 400 events/s. Its positive and negative current pulses cancel exactly. In all 64 paired cases the largest voltage difference was 0 mV. This ambiguity applies to the equal and opposite current kernels used here. In a separate test with decay times of 3 and 8 ms and matched charge per event, the student's score rose to 0.2233.
+
+For 128 held-out simulated cells, we used all posterior draws to predict spike counts under a new 240 ms square pulse. The student missed by 1.45 spikes on average, the flow by 1.55 and the prior by 4.04. The paired interval for student minus flow spanned zero ($-0.21$ to $+0.02$ spikes). The patch-clamp cohorts did not measure the four input rates. \href{https://github.com/junyii37/diffusion-26-fall/tree/7c04e54/docs/joint-input}{Protocol, ablations, per-trace scores and reproducible example.}
 \end{document}
