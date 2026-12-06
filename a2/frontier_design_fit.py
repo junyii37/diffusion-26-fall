@@ -53,8 +53,8 @@ def training_pairs(root, old):
     return x, z, *grouped_views(n)
 
 
-def fit_conditional(builder, x, z, train, valid):
-    torch.manual_seed(SEED)
+def fit_conditional(builder, x, z, train, valid, seed=SEED):
+    torch.manual_seed(seed)
     net = builder(z[train], x[train])
     optimizer = torch.optim.Adam(net.parameters(), lr=7e-4)
     mini_batches = torch.Generator().manual_seed(19933)
@@ -82,10 +82,10 @@ def fit_conditional(builder, x, z, train, valid):
     return net.eval(), best_epoch
 
 
-def fit(kind, root, old, out):
+def fit(kind, root, old, out, seed=SEED):
     x, z, train, valid = training_pairs(root, old)
     flow, score = builders()
-    model, epoch = fit_conditional(flow if kind == "flow" else score, x, z, train, valid)
+    model, epoch = fit_conditional(flow if kind == "flow" else score, x, z, train, valid, seed)
     payload = dict(
         ex_x=x[train[:32]],
         ex_z=z[train[:32]],
@@ -100,10 +100,10 @@ def fit(kind, root, old, out):
         g = torch.Generator().manual_seed(8173)
         train_sub = train[torch.randperm(len(train), generator=g)[:6144]]
         val_sub = valid[torch.randperm(len(valid), generator=g)[:768]]
-        torch.manual_seed(SEED + 1)
+        torch.manual_seed(seed + 1)
         student, _ = fit_student(model, x[train_sub], x[val_sub], 32, 48)
         for key, init in (("one-step", "Energy-warm"), ("scratch", "Energy-scratch")):
-            net, best_epoch = fit_energy(init, student, x, z, train, valid, SEED + 6506)
+            net, best_epoch = fit_energy(init, student, x, z, train, valid, seed + 6506)
             payload[key] = net.state_dict()
             payload[key + "_epoch"] = best_epoch
     out.mkdir(parents=True, exist_ok=True)
@@ -120,6 +120,7 @@ if __name__ == "__main__":
     cli.add_argument("--run", type=Path, default=ROOT)
     cli.add_argument("--design", type=Path, default=Path("runs/cross-current"))
     cli.add_argument("--out", type=Path, default=ART)
+    cli.add_argument("--seed", type=int, default=SEED)
     args = cli.parse_args()
     torch.set_num_threads(1)
-    fit(args.kind, args.run, args.design, args.out)
+    fit(args.kind, args.run, args.design, args.out, args.seed)
