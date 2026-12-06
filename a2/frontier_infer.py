@@ -138,6 +138,11 @@ if __name__ == "__main__":
     run.add_argument(
         "--max-current", type=float, required=True, help="Largest current in this protocol (pA)"
     )
+    run.add_argument(
+        "--method",
+        choices=("diffusion-mixture", "ConDiSim-mixture", "one-step"),
+        default="diffusion-mixture",
+    )
     run.add_argument("--draws", type=int, default=128)
     run.add_argument("--seed", type=int, default=71)
     run.add_argument("--out", type=Path, required=True)
@@ -151,8 +156,15 @@ if __name__ == "__main__":
     else:
         if not np.isfinite(args.max_current) or args.max_current <= 0:
             cli.error("--max-current must be a positive finite protocol maximum")
-        unit = HHSampler().sample(
-            np.asarray(args.currents) / args.max_current, args.counts, args.draws, args.seed
+        sampler = HHSampler()
+        if args.method == "ConDiSim-mixture":
+            sampler.enable_reference_mixture()
+        unit = sampler.sample(
+            np.asarray(args.currents) / args.max_current,
+            args.counts,
+            args.draws,
+            args.seed,
+            method=args.method,
         )
         if args.out.suffix != ".npz":
             cli.error("--out must end in .npz")

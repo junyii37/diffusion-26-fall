@@ -2,21 +2,21 @@
 \usepackage[a4paper,margin=23mm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,booktabs,graphicx,microtype,xcolor,hyperref}
-\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={When does a diffusion proposal help predict a neuron's response to new currents?}}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={When does a fast diffusion posterior help infer neuronal parameters?}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
 \newcommand{\pic}[2]{\begin{center}\includegraphics[width=#1\linewidth]{../docs/cross-current/#2}\end{center}}
 \newcommand{\captext}[1]{{\small #1}\par}
 \begin{document}
 \begin{center}
-{\LARGE\bfseries When does a diffusion proposal help predict\\[2pt] a neuron's response to new currents?}\par
+{\LARGE\bfseries When does a fast diffusion posterior help\\[2pt] infer neuronal parameters?}\par
 \vspace{4pt}
-{\large A paired evaluation of mechanistic and empirical inference}\par
+{\large Parameter recovery in simulation and prediction in patch-clamp recordings}\par
 {\small Research manuscript for group review}
 \end{center}
 
 \begin{abstract}
-A sampler can reproduce its teacher while assigning the wrong parameters to real observations. We ask a predictive question with a verifiable answer. After observing spike counts at three current levels, can a fitted model predict responses at withheld currents in the same neuron? We train a conditional diffusion parameter estimator on 79,872 Hodgkin--Huxley simulations, distill it to one step, and use its proposals to initialize a fixed-budget evolutionary search. A publicly specified split separates 27 development cells from 53 test cells with 610 withheld current levels. At 16 proposals, diffusion initialization reduces mean absolute count error by 3.64 spikes relative to uniform initialization. At 96 proposals the difference is 0.11 spikes and the paired interval includes zero. Combining a discrepancy-corrected mechanistic curve with linear extrapolation modestly improves over a straight line on the primary cohort, from 4.82 to 4.55 spikes. Transferring the shape of related development-cell curves is more accurate at 3.69. Across eight additional cells with independently tabulated responses, the straight line has the lowest error. Two held-out voltage traces expose errors in spike onset that count predictions alone cannot detect. On an independently collected human cohort (14 one-second recordings, seven tissue subjects), a frozen donor-guided selection rule reduces diffusion's held-count error from 7.55 to 6.03 spikes. Guided simulation-bank retrieval reaches 4.89 and a straight line 3.80. Diffusion narrows search relative to a uniform prior, while the evidence favors simpler alternatives for count prediction.
+A useful inverse model should express uncertainty about parameters and predict a cell's response to a new stimulus. We evaluate these goals separately with three observed firing counts. In a nine-parameter Hodgkin--Huxley simulator, a distilled parameter diffusion loses its advantage over simulation-bank retrieval when the three currents move. Training on four stimulus views per parameter and mixing the one-step sampler with locally adjusted approximate Bayesian computation addresses this failure. We compare three fitted seeds with a matched non-diffusion mixture, a normalizing flow and a 300-step ConDiSim adaptation. On 8,192 independent simulated parameters, the fast mixture leads the non-diffusion controls in both stimulus populations. Giving ConDiSim the same mixture calibration yields the lowest mean energy in both. After accounting for 44 possible comparisons, its advantage over the fast mixture is conclusive in the original designs and uncertain in the new ones. On one CPU thread, the two mixtures generate 128 parameter vectors in 98.90 and 1.35 ms, respectively. In a prospective study of 294 biological recordings and 49 configurations, a separately trained response diffusion ensemble misses by 3.91 spikes on the primary Allen cohort. A matched direct predictor misses by 3.73. Retrospective replay of the slow and fast parameter mixtures yields 5.71 and 7.09 spikes, respectively.
 \end{abstract}
 
 \section{Estimating parameters by predicting an intervention}
@@ -111,15 +111,79 @@ Guidance reduces diffusion error by 1.52 spikes per recording (guided minus anch
 \newpage
 \textbf{Can the fitted model predict when the first spike arrives?} After fitting we replay each retained parameter vector at the measured lowest positive command firing within 500 ms. This stimulus is selected using the observation for diagnostic purposes only. The measured first voltage peak is located by its absolute sample index relative to step onset. The simulated peak detector uses the source height, prominence and separation rules. In the one-second cohort, 116 of 168 guided diffusion replays respond within 500 ms, spanning 12 of 14 recordings. For each responding recording we take the median over its responding replays. The paired median signed timing error is $-48.0$ ms and mean absolute error is 76.7 ms. Two recordings yield no responding replay. The selected peak amplitude was a withheld stimulus for 11 recordings. This reproduces the earlier timing discrepancy in independently collected data. The human analysis relies on published per-sweep summaries and peak indices; we did not re-extract the raw human voltages.
 
-\section{Scope and implications}
-Diffusion improves on uniform initialization at small search budgets. An empirical curve predicts counts most accurately on the primary Allen cohort, and a straight line wins on both transfer cohorts. Guided simulation-bank retrieval also outperforms guided diffusion on UHN. At the single-recording level, three silent anchors can leave an abrupt rise in firing completely unconstrained (Fig.~4). Source selection, protocol differences and simulator mismatch limit comparisons across studies.
+\section{Can a response diffusion beat matched point predictors?}
+We constructed a prospective comparison using a separately exported Allen sweep inventory \cite{frontier}. Previous Allen specimens and their known tissue donors were excluded. We reserved the 24 new specimens with a reported count at every positive current in their one-second protocol. Their 24 donors were excluded from development. Other eligible specimens had missing counts. Splitting these by donor yielded 900 training cells, 151 development cells and 260 additional test cells. Only their labelled currents enter prediction and scoring. None of the 900 training cells had a silent observed anchor. A third blind test uses all 10 independent iSteps recordings with verified one-second protocols. Their repeated sweeps are grouped by recording and date. Tissue subject identifiers are unavailable for iSteps.
 
-True channel conductances are known only in simulation. Relative current and unknown cell area trade off with conductances, and repeated training seeds supply no independent biological observations. Allen splits separate specimens; their within-animal dependence is unknown. The human cohort comes from a single tissue source. A useful follow-up would give every method first-spike timing and subthreshold voltage at its calibration currents, then compare accuracy on separate stimuli in new cells.
+We compared 49 forecast configurations. A conditional set network denoises the vector of count residuals at the target currents, an application of function-space diffusion \cite{ndp}. The selected four-model ensemble shares three members with its strongest development control. For the fourth member both use identical curve features, including 16 ABC-derived HH proposals. One estimates the joint response distribution and returns a sampled median. The other regresses the conditional median directly. This is a response predictor with a discrepancy term. For a separate physical parameter output, a response draw guides selection in the 6,144-vector HH bank. Each retained vector is replayed using new noise. Further controls include a matched nine-parameter posterior flow, a saturating Hill curve, population covariance conditioning, CatBoost, and donor-cross-fitted stacking.
+
+The selected ensemble scored 4.897 spikes on development compared with 4.919 for its matched control. We committed the data protocol, then the exact fitted weights and comparison, then the 294 blind forecasts before scoring their 1,682 hidden targets. The table uses recording-weighted MAE. The primary contrast resamples tissue donors. A recording-date interval on the external source is descriptive with only three dates.
+
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+ & Allen complete & Allen partial & iSteps\\
+ & 24 cells & 260 cells & 10 recordings\\\midrule
+Linear & 4.63 & 6.67 & 8.51\\
+Registered empirical curves & 3.77 & 5.80 & 7.94\\
+Matched point ensemble & 3.73 & 5.02 & 7.03\\
+Response diffusion ensemble & 3.91 & 5.05 & 7.09\\
+HH bank, point guide & 3.93 & 5.56 & 7.11\\
+HH bank, diffusion draws & 3.78 & 5.45 & 7.06\\
+\bottomrule\end{tabular}\end{center}
+\captext{\textbf{Table 3.} Spike-count error at held currents, scored separately by source and completeness of the recorded current grid. Full rankings include every precommitted comparator.}
+
+The paired difference (response diffusion minus point ensemble) is $0.17$ [$0.03,0.35$] spikes on the primary test, $0.03$ [$-0.08,0.19$] on the partial-label test and $0.06$ [$-0.01,0.16$] on iSteps (95\% intervals). On the primary contrast the matched point predictor is more accurate, with lower error on 15 of 24 cells. A second detector independently reproduces 188 of 200 iSteps counts. Its largest discrepancy is 61 spikes at a held current. Substituting the independent held labels while preserving all predictions gives 7.40 versus 7.35 spikes on iSteps. The retained HH vectors give replayable explanations. Observed counts alone cannot establish recovery of the recorded cell's conductances.
+
+
+\section{Recovering known parameters under shifted stimulation}
+The preceding biological tests have no ground-truth conductances. We therefore draw fresh nine-dimensional parameter vectors from the stated prior and simulate counts directly at the three exact currents, with fresh injected-current noise. On the original design population, an initial 384-observation comparison favors the frozen one-step diffusion (energy 0.5519) over a matched MAF (0.5623) and unadjusted nearest-neighbor ABC (0.5615). The median lowest anchor moves from 4.3\% to 44\% of the protocol maximum. Changing only the distribution of stimulus triples reverses this finding on 384 further parameters. The old student scores 0.6063, MAF 0.5932 and ABC 0.5557.
+
+We reuse the same 6,144 parameter curves. Each parameter now supplies two observation triples from each of the two design populations. Parameter identity determines the training/validation split. No parameter occurs in both. MAF and the score network see the same interpolated observations. We distill a 32-step transport into a one-evaluation network and refine its samples by energy score in probit coordinates. An identically sized network trained from scratch controls for the generator architecture. At evaluation, scores use the original unit-prior coordinates. We include locally linear regression-adjusted ABC \cite{beaumont} and fit two four-component distribution mixtures under the multivariate energy score on 512 separate calibration observations \cite{stacking}. The non-diffusion mixture substitutes the scratch network for the distilled student. Across seeds the diffusion mixtures place 53--55\% of their weight on adjusted ABC and 33--47\% on the student. One retains a 12\% flow component. The parameter bank and all fitted mixture coefficients are fixed at inference. The 512 extra mixture-calibration simulations are shared by the mixtures. Stand-alone methods use their grouped training-bank validation split for early stopping. More offline work is required to train the diffusion pipeline.
+
+One seed tested on 1,024 additional truths gives mean energies of 0.54306 and 0.54131 across the two designs for the diffusion mixture, versus 0.54431 and 0.54301 for the matched mixture. We then add two further seeds and a ConDiSim reimplementation with the authors' 300-step quadratic schedule, layer widths and reverse transitions \cite{condisim}. Our implementation changes the input/output dimensions, uses the same 6,144 curves and a grouped split, increases the training batch size from 32 to 128, and reports raw and support-clipped draws. The original seven-parameter paper uses eight observation features and qualitative HH posterior predictive comparisons. With identical fitted coefficients and noise, our reverse sampler agrees with the authors\textquotesingle{} code to within $7\times10^{-7}$ in unit parameter coordinates. Our scores refer to the three-count problem. On the first three-seed replication (512 new truths per design), the diffusion mixture ranks first in both, but its paired intervals against ConDiSim include zero. The protocol fixes one larger independent test sized using this uncertainty.
+
+A fixed independent test with 4,096 truths per stimulus population pairs scores within each observation, averaged over all three fitted seeds. The one-sided family-wise upper bounds use 20,000 paired bootstrap draws with a Bonferroni correction for seven comparisons in each of the two populations.
+
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule Method & Original designs & New designs\\\midrule
+Diffusion mixture & 0.54130 & 0.54327\\
+Matched non-diffusion mixture & 0.54200 & 0.54421\\
+ConDiSim (adapted) & 0.54176 & 0.54423\\
+ConDiSim mixture (additional control) & 0.54027 & 0.54261\\
+Adjusted ABC & 0.54541 & 0.54726\\
+Balanced one-step diffusion alone & 0.54379 & 0.54575\\
+Conditional MAF & 0.54750 & 0.55074\\
+\bottomrule\end{tabular}\end{center}
+\captext{\textbf{Table 4.} Nine-dimensional energy score on 8,192 fresh simulations. Each method returns 128 parameter draws per observation. Lower is better.}
+
+The diffusion mixture ranks first within the prespecified comparison under both stimulus distributions. Its family-wise upper bounds versus the matched control are $-0.00027$ and $-0.00048$, and versus adapted ConDiSim they are $0.00092$ and $0.00041$. The full prespecified superiority criterion is unmet. The nominal 90\% marginal coverages are 88.5\% and 88.7\%. \begin{center}\includegraphics[width=0.96\linewidth]{../docs/frontier/precision-comparison.png}\end{center}
+\captext{\textbf{Figure 5.} Points at left give the three-seed paired mean difference. Each line ends at the multiplicity-adjusted upper bound for the expanded 16 comparisons. The timing panel shows medians and interquartile ranges for a single CPU thread.}
+
+
+\textbf{Same-calibration published-method control.} We subsequently gave ConDiSim the same four mixture slots and the same 512 calibration simulations. This additional challenge was documented after precision jobs started and before any precision aggregate was examined. It uses the same final cases. In the original designs, the fast mixture minus the ConDiSim mixture is $0.00102$ (paired 95\% interval [$0.00054, 0.00151$]). In the new designs, the fast mixture minus the ConDiSim mixture is $0.00066$ (paired 95\% interval [$0.00017, 0.00115$]). The expanded 16-comparison dominance criterion is unmet. Interleaved single-thread timings of the full mixtures give 1.35 ms for the fast mixture and 98.90 ms for its ConDiSim counterpart.  Allowing either mixture to be selected gives 44 adjusted exploratory contrasts. The ConDiSim mixture leads every tested configuration on the original designs. On the new designs, only its contrast to the fast mixture fails this stronger threshold (upper bound $0.00010$).
+
+\textbf{Cost and transfer.} For one recording on a single warmed CPU thread, median wall time for 128 posterior draws is 0.39 ms for the one-step network alone, 1.13 ms for the ABC--diffusion mixture and 153.79 ms for adapted ConDiSim (24 interleaved inputs, excluding model loading and HH replay). In the 1,024-observation three-seed replication, the seed-71 mixture retains about 86\% of prior-range width for sodium conductance, compared with 58--61\% for the current scale. Mean coverage over 32 fixed random projections is 88.4--88.6\% at nominal 90\%. In an exploratory biological transfer, we generate 32 HH parameters from the seed-71 posteriors and simulate each retained current directly, without a fitted discrepancy term. On the previously reported 24 complete Allen cells, the diffusion mixture has MAE 7.09 and the matched non-diffusion mixture 6.00. On ten iSteps records the values are 7.97 and 8.37, respectively. The equally calibrated ConDiSim mixture gives 5.71 and 7.54. The plain ABC posterior scores 6.60 and 7.28 on those cohorts. These retrospective replays use the same parameter sampler that was tested with synthetic truth.
+
+\section{Scope and implications}
+In simulation the same prior and HH dynamics generate training and test parameters. The design shift changes where the neuron is stimulated. Teaching the posterior to handle both stimulus populations helps on known truth, and local simulation retrieval supplies a complementary distribution. A straight comparison of posterior sample quality under this simulator cannot reveal missing mechanisms in the biological cell.
+
+Across real cells, diffusion initializes a limited evolutionary search more effectively than a uniform prior. Empirical curves or direct response predictors achieve lower absolute count errors in our primary biological comparisons. Three silent calibration currents can leave the onset of firing largely unconstrained (Fig.~4). Unknown cell area introduces an ambiguity between current density and conductance. The first Allen study splits by specimen, the expanded Allen study by recorded tissue donor, and the human cohort comes from one tissue source. Recording date is the only available cluster identifier for iSteps. Only independent interventions or richer observations can establish which of the recovered explanations transfer beyond the measured counts.
 
 \section*{Reproducibility}
-Run \texttt{bash scripts/reproduce\_cross\_current.sh} in the project environment. The repository includes frozen networks and simulation bank, source manifests, per-current predictions, retained parameters, timing replays, and all search budgets. Paired intervals use 10,000 bootstrap samples of Allen cells or UHN tissue subjects after averaging over seeds. Secondary contrasts are descriptive.
+From the repository root, the following commands reproduce the original study, the enlarged biological comparison and the parameter-posterior studies.
+\begin{quote}\small\ttfamily
+bash scripts/reproduce\_cross\_current.sh\\
+bash scripts/reproduce\_frontier.sh replay\\
+bash scripts/reproduce\_frontier\_posterior.sh replay
+\end{quote}
+The repository includes frozen networks and simulation bank, source manifests, per-current predictions, retained parameters, timing replays, and all search budgets. Biological paired intervals use 10,000 bootstrap samples of the relevant cells, donors, subjects or recording dates. Synthetic contrasts pair scores by the independently generated parameter and average over the fixed training seeds. Secondary contrasts are descriptive.
 
-\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\begin{thebibliography}{12}\small\setlength{\itemsep}{1pt}
+\bibitem{beaumont} M. Beaumont, W. Zhang and D. Balding. Approximate Bayesian computation in population genetics. \emph{Genetics}, 2002. \href{https://doi.org/10.1093/genetics/162.4.2025}{Article}.
+\bibitem{stacking} Y. Yao, A. Vehtari, D. Simpson and A. Gelman. Using stacking to average Bayesian predictive distributions. \emph{Bayesian Analysis}, 2018. \href{https://doi.org/10.1214/17-BA1091}{Article}.
+\bibitem{condisim} M. Nautiyal, A. Hellander and P. Singh. ConDiSim: Conditional diffusion models for simulation-based inference. \emph{AISTATS}, 2026. \href{https://proceedings.mlr.press/v300/nautiyal26a.html}{Article and appendix}.
+\bibitem{frontier} \href{https://github.com/Patel-Princy/INCM_project/tree/e035f400a43729528293d37b557682b5aeb0dbc7/data/metadata}{Allen inventory snapshot}. \href{https://github.com/garrettscarpa/iSteps/tree/3bf3e38637dd38875b5c94b2b5526053b5cd6f17}{iSteps voltage recordings}. \href{https://github.com/junyii37/diffusion-26-fall/tree/078bf7b/docs/frontier}{Frozen candidate, protocol and weights}.
+\bibitem{ndp} V. Dutordoir et al. Neural diffusion processes. \emph{ICML}, 2023. \href{https://proceedings.mlr.press/v202/dutordoir23a.html}{Article}.
 \bibitem{geffner} T. Geffner, G. Papamakarios and A. Mnih. Compositional score modeling for simulation-based inference. \emph{ICML}, 2023. \href{https://proceedings.mlr.press/v202/geffner23a.html}{Article}.
 \bibitem{howard} D. Howard et al. An in vitro whole-cell electrophysiology dataset of human cortical neurons. \emph{GigaScience}, 2022. \href{https://doi.org/10.1093/gigascience/giac108}{Article}, \href{https://doi.org/10.48324/dandi.000293/0.220708.1652}{DANDI 000293}, \href{https://github.com/derekhoward/nwb_conversion/tree/4d96fd5fc31438c5110c0521b53012f1e7d6c6e6}{author metadata}.
 \bibitem{humanprotocol} \href{https://github.com/magland/neurosift-ndrh-2026-presentation/tree/3f9f262319ddfcd8d52e242f5351b95ce89278c9/exploration2}{Frozen Neurosift feature extraction}; \href{https://github.com/junyii37/diffusion-26-fall/blob/0909647/docs/cross-current/human/protocol.md}{prospective external evaluation protocol}.

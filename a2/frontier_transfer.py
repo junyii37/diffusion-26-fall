@@ -9,7 +9,9 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from .cross_current_fit import context
 from .cross_current_score import write_json
+from .frontier_condisim import load as load_condisim
 from .cross_current_sim import curve
 from .frontier_compare import metrics, paired
 from .frontier_data import DOCS
@@ -60,9 +62,60 @@ def predict(dest, workers):
         f.write(json.dumps(out, separators=(",", ":")).encode())
 
 
-def report(dest):
+def simulate_reference(job):
+    record, grid, proposals = job
+    gen = np.random.default_rng([int(record), 30713])
+    seeds = gen.integers(2**32, size=(COUNT, len(grid)))
+    return np.stack([curve(p, grid, s) for p, s in zip(proposals[:COUNT], seeds, strict=True)])
+
+
+def predict_reference(dest, workers):
+    with gzip.open(dest / "blind-forecasts.json.gz", "rt") as f:
+        inputs = {r["record"]: r for r in json.load(f) if r["cohort"] in ARMS}
+    with gzip.open(dest / "posterior-transfer-draws.json.gz", "rt") as f:
+        earlier = json.load(f)
+    rows = [inputs[r["record"]] for r in earlier]
+    amps = np.stack([np.asarray(r["amp"])[r["cal"]] / max(r["amp"]) for r in rows])
+    counts = np.stack([r["anchors"] for r in rows])
+    params = load_condisim(ART).posterior(torch.tensor(context(amps, counts))).clip(0, 1)
+    weights = json.loads((dest / "reference-mixture-71.json").read_text())["weights"]
+    keys = list(weights)
+    labels = {k: np.full((len(rows), 128, 1), i) for i, k in enumerate(keys)}
+    selected = mixture(labels, weights, 94473)[:, :COUNT, 0]
+    jobs = [
+        (r["record"], np.asarray(r["held_pA"]) / max(r["amp"]), ps)
+        for r, ps in zip(rows, params, strict=True)
+    ]
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        ddpm = list(pool.map(simulate_reference, jobs))
+    output = []
+    for i, r in enumerate(earlier):
+        parts = {**r["draws"], "ConDiSim": ddpm[i].astype(int).tolist()}
+        combined = [parts[keys[c]][j] for j, c in enumerate(selected[i])]
+        output.append(
+            {
+                "record": r["record"],
+                "held_pA": r["held_pA"],
+                "draws": {"ConDiSim": parts["ConDiSim"], "ConDiSim-mixture": combined},
+            }
+        )
+    with gzip.GzipFile(
+        filename=str(dest / "reference-transfer-draws.json.gz"), mode="wb", mtime=0
+    ) as fp:
+        fp.write(json.dumps(output, separators=(",", ":")).encode())
+
+
+def report(dest, reference=False):
     with gzip.open(dest / "posterior-transfer-draws.json.gz", "rt") as f:
         rows = json.load(f)
+    if reference:
+        with gzip.open(dest / "reference-transfer-draws.json.gz", "rt") as f:
+            extra = {r["record"]: r for r in json.load(f)}
+        for r in rows:
+            e = extra[r["record"]]
+            if r["held_pA"] != e["held_pA"]:
+                raise ValueError("Reference predictions use different held currents")
+            r["draws"].update(e["draws"])
     with gzip.open(dest / "blind-outcomes.json.gz", "rt") as f:
         outcomes = {r["record"]: r for r in json.load(f)}
     answer = {}
@@ -91,17 +144,30 @@ def report(dest):
                 for k in ("control-mixture", "one-step", "adjusted-ABC", "old-one-step")
             },
         }
-    write_json(dest / "posterior-transfer-results.json", answer)
+        if reference:
+            answer[arm]["reference_mixture_minus"] = {
+                k: paired(group, "ConDiSim-mixture", k)
+                for k in ("diffusion-mixture", "control-mixture", "ConDiSim", "ABC")
+            }
+    write_json(
+        dest
+        / ("reference-transfer-results.json" if reference else "posterior-transfer-results.json"),
+        answer,
+    )
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("command", choices=("predict", "score"))
+    cli.add_argument(
+        "command", choices=("predict", "score", "predict-reference", "score-reference")
+    )
     cli.add_argument("--out", type=Path, default=DOCS)
     cli.add_argument("--workers", type=int, default=2)
     args = cli.parse_args()
     torch.set_num_threads(1)
     if args.command == "predict":
         predict(args.out, args.workers)
+    elif args.command == "predict-reference":
+        predict_reference(args.out, args.workers)
     else:
-        report(args.out)
+        report(args.out, args.command == "score-reference")
