@@ -30,7 +30,10 @@ SETTINGS = {"calibration": (734912, 256), "confirm": (665421, 512)}
 
 
 def truth_data(root, old, part, workers):
-    seed, n = SETTINGS[part]
+    return simulate_truths(root, old, *SETTINGS[part], workers)
+
+
+def simulate_truths(root, old, seed, n, workers):
     rng = np.random.default_rng(seed)
     cohorts = {}
     for label, family in zip(FAMILIES, designs(root, old), strict=True):

@@ -1,0 +1,65 @@
+{
+  "71": {
+    "models": {
+      "balanced-diffusion.pt": "1fcfa12a1775e1ea7bd1ce0236b3aa0b3d1e8f14a212912905e99dfa02dbbe40",
+      "balanced-flow.pt": "cc599a288246793b2bd8f4297db97609483afb8f228f2ee0a644233d9dd0cde4",
+      "condisim.pt": "010800cf5571e83c333e793572d2f4ec7d0612a4c050499aaceca09f4f97e1fa"
+    },
+    "weights": {
+      "diffusion-mixture": {
+        "ABC": 0.0,
+        "adjusted-ABC": 0.5508118606068712,
+        "MAF": 3.0189887711305366e-17,
+        "one-step": 0.44918813939312885
+      },
+      "control-mixture": {
+        "ABC": 1.0991419540396247e-17,
+        "adjusted-ABC": 0.6621914182090821,
+        "MAF": 0.03604688263658645,
+        "scratch": 0.30176169915433143
+      }
+    }
+  },
+  "83": {
+    "models": {
+      "balanced-diffusion.pt": "d0c668befc67800f122e7099b6a4f2bc9deff5daa4b33adce861eb53de5701da",
+      "balanced-flow.pt": "3473117eab691ed95bb1b121bf247c057d618d262b74665a888dc846ad40c662",
+      "condisim.pt": "5fa916c1d68059a9361520f97978343c3b5c8575ed1b2b8d4a206d7ef2131974"
+    },
+    "weights": {
+      "diffusion-mixture": {
+        "ABC": 3.234644629181941e-18,
+        "adjusted-ABC": 0.5290311692665834,
+        "MAF": 1.4724821874963305e-17,
+        "one-step": 0.4709688307334166
+      },
+      "control-mixture": {
+        "ABC": 0.0,
+        "adjusted-ABC": 0.649193098475032,
+        "MAF": 0.03524534145854799,
+        "scratch": 0.31556156006641994
+      }
+    }
+  },
+  "97": {
+    "models": {
+      "balanced-diffusion.pt": "43d55d8edeaec8df4362bcb1326ba51ee5147208e9056ec305ee233e92a315cc",
+      "balanced-flow.pt": "02a429e266309c00ae58a1bdb265a83db1c6079bc3ff47beeaec8bcf0b40527e",
+      "condisim.pt": "88ead433649a161233606c10416c73db612c0897307c3344edf295b5414fac88"
+    },
+    "weights": {
+      "diffusion-mixture": {
+        "ABC": 0.0,
+        "adjusted-ABC": 0.5513711362224998,
+        "MAF": 0.11881149952716238,
+        "one-step": 0.32981736425033786
+      },
+      "control-mixture": {
+        "ABC": 1.140925716675389e-17,
+        "adjusted-ABC": 0.6162417505561061,
+        "MAF": 0.16697754264284692,
+        "scratch": 0.21678070680104694
+      }
+    }
+  }
+}
