@@ -1,0 +1,11 @@
+{
+  "training": {
+    "train": "e8cf5dd878bcc2020f99b45ac8f91a3be7e60817389830568b37d4ca5136e0be",
+    "valid": "ae643e357d6db05745e32acda219ad576664d37c8d2d48bde9b6c4a0fddc9dde"
+  },
+  "models": {
+    "71": "1b86c616c542e7da3517f5c44f719b37483f9eba1a1c704b62f180c894b329e5",
+    "83": "99e41c6ec8324ca36c27973048834728cf7ecbc7f153b1906fb263f5ac3bbaac",
+    "97": "fd44abd0f6f7e97fadcbfacef38bb20043aa6e40806f84668e64e01472d8bad8"
+  }
+}
