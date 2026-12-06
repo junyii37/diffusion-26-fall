@@ -1,0 +1,46 @@
+{
+  "previous_allen": {
+    "compared": 1357,
+    "counts": {
+      "missing_recorded_zero": 559,
+      "explicit_agree": 785,
+      "explicit_disagree": 13
+    },
+    "median_amplitude_gap_pa": 1.4667319874206441e-06,
+    "max_amplitude_gap_pa": 1.4968368986956193e-05
+  },
+  "isteps_raw": {
+    "sweeps": 200,
+    "largest_disagreement": {
+      "record": "202505080051",
+      "amp_pA": 400.0,
+      "absolute_gap": 61,
+      "source_count": 172,
+      "independent_count": 111,
+      "count_with_minus10mV_height": 111,
+      "role": "held"
+    },
+    "held_target_recount": {
+      "fixed_input_and_predictions": true,
+      "candidate_mae": 7.404970270404777,
+      "control_mae": 7.347087777503444,
+      "best": "abc-guided",
+      "best_mae": 6.347058823529411,
+      "paired": {
+        "mean": 0.05788249290133683,
+        "ci95": [
+          -0.011691857884132786,
+          0.15823943263708787
+        ],
+        "wins": 4,
+        "ties": 0,
+        "losses": 6
+      }
+    },
+    "matches": 188,
+    "source_zero_sweeps": 38,
+    "mae": 0.36,
+    "max_abs_gap": 61,
+    "independent_detector": "Step-window peak >=0 mV, prominence >=20 mV, separation >=1 ms."
+  }
+}

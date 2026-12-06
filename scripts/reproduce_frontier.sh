@@ -11,6 +11,7 @@ case "$mode" in
   replay)
     sha256sum --check artifacts/frontier/SHA256SUMS
     tar -xzf artifacts/frontier/frozen-fits.tar.gz -C "$run_dir/fits"
+    cp artifacts/frontier/frozen-flow-proposals.npz "$run_dir/fits/"
     cp docs/frontier/{lock,development}.json "$output_dir/"
     ;;
   train)

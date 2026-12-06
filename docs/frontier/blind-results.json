@@ -1,0 +1,1100 @@
+{
+  "complete": {
+    "cells": 24,
+    "donors_or_dates": 24,
+    "held": 121,
+    "silent_anchor_cells": 3,
+    "ranking": [
+      "aug-point",
+      "aug-joint-location",
+      "aug-quantile",
+      "aug-joint-combined",
+      "bank-empirical-draws",
+      "abc+extra-trees",
+      "aug-joint-samples",
+      "diff+boost",
+      "stack-control",
+      "boost",
+      "abc+median",
+      "abc+boost",
+      "aug-extra-trees",
+      "stack-with-diffusion",
+      "diff+extra-trees",
+      "ensemble-quantile",
+      "ensemble-point",
+      "registered",
+      "ensemble-implicit",
+      "bank-diffusion-draws",
+      "extra-trees",
+      "diff+catboost",
+      "four-step-diffusion",
+      "four-step-implicit",
+      "ensemble-response-diffusion",
+      "diffusion",
+      "bank-point-guide",
+      "abc+catboost",
+      "median",
+      "aug-boost",
+      "diff+diffusion",
+      "diff+median",
+      "catboost",
+      "abc+diffusion",
+      "abc-point-guide",
+      "abc-guided",
+      "linear",
+      "power",
+      "bank-anchor",
+      "diff-guided",
+      "abc-anchor",
+      "population-GP",
+      "diff-point-guide",
+      "flow-point-guide",
+      "flow-guided",
+      "flow-anchor",
+      "diff-anchor",
+      "Hill",
+      "donor"
+    ],
+    "methods": {
+      "linear": {
+        "mae": 4.626604662698412,
+        "upper": 7.9694444444444414,
+        "interior": 2.2303218193843195
+      },
+      "power": {
+        "mae": 4.822832499643948,
+        "upper": 6.860931357610389,
+        "interior": 2.9088378260155197
+      },
+      "Hill": {
+        "mae": 12.360498427173091,
+        "upper": 29.650235538138308,
+        "interior": 3.0927009256844697
+      },
+      "donor": {
+        "mae": 15.856827580733233,
+        "upper": 39.315836954376636,
+        "interior": 4.117685302940841
+      },
+      "population-GP": {
+        "mae": 6.198935459634844,
+        "upper": 9.211999066242697,
+        "interior": 3.884978433384663
+      },
+      "registered": {
+        "mae": 3.7653115694199166,
+        "upper": 5.4993739471429,
+        "interior": 2.0977619270779573
+      },
+      "abc-anchor": {
+        "mae": 6.06341765873016,
+        "upper": 9.302777777777777,
+        "interior": 3.483964646464647
+      },
+      "abc-guided": {
+        "mae": 4.613330853174603,
+        "upper": 5.552083333333333,
+        "interior": 3.812405303030303
+      },
+      "diff-anchor": {
+        "mae": 8.061582341269842,
+        "upper": 13.020138888888889,
+        "interior": 4.600726010101011
+      },
+      "diff-guided": {
+        "mae": 6.0383184523809526,
+        "upper": 8.200694444444444,
+        "interior": 4.295454545454546
+      },
+      "boost": {
+        "mae": 3.6498646936844703,
+        "upper": 5.284767848596565,
+        "interior": 2.232337107983311
+      },
+      "extra-trees": {
+        "mae": 3.814153381403193,
+        "upper": 5.768244892088522,
+        "interior": 2.2387587127527753
+      },
+      "catboost": {
+        "mae": 4.411180777360082,
+        "upper": 7.250240644138299,
+        "interior": 2.3823616559435137
+      },
+      "median": {
+        "mae": 4.048576846326559,
+        "upper": 6.92230977633088,
+        "interior": 2.2625262767121903
+      },
+      "diffusion": {
+        "mae": 3.918146061116893,
+        "upper": 5.520333144239269,
+        "interior": 2.451080867570924
+      },
+      "abc+boost": {
+        "mae": 3.663254987886266,
+        "upper": 5.223940513341996,
+        "interior": 2.3019211265090576
+      },
+      "abc+extra-trees": {
+        "mae": 3.5960613160279524,
+        "upper": 4.988307704020314,
+        "interior": 2.2526924931081003
+      },
+      "abc+catboost": {
+        "mae": 3.9649845430532906,
+        "upper": 6.24258470023337,
+        "interior": 2.211933186857632
+      },
+      "abc+median": {
+        "mae": 3.6622710917381407,
+        "upper": 5.280296382323531,
+        "interior": 2.219615804809601
+      },
+      "abc+diffusion": {
+        "mae": 4.435711168717576,
+        "upper": 6.58324811116109,
+        "interior": 2.6852581813921383
+      },
+      "diff+boost": {
+        "mae": 3.6285300755763594,
+        "upper": 5.2421831630692814,
+        "interior": 2.2287521170772235
+      },
+      "diff+extra-trees": {
+        "mae": 3.686511714097311,
+        "upper": 5.085396544422726,
+        "interior": 2.303712512409163
+      },
+      "diff+catboost": {
+        "mae": 3.822091722169313,
+        "upper": 5.8074306875087816,
+        "interior": 2.169728919407724
+      },
+      "diff+median": {
+        "mae": 4.409167311714968,
+        "upper": 5.992376321207854,
+        "interior": 3.5177442797898557
+      },
+      "diff+diffusion": {
+        "mae": 4.192957962894749,
+        "upper": 5.598133895275089,
+        "interior": 2.518789717064083
+      },
+      "aug-boost": {
+        "mae": 4.161741397050232,
+        "upper": 5.104161898364787,
+        "interior": 2.8848379510520203
+      },
+      "aug-extra-trees": {
+        "mae": 3.6705956267750843,
+        "upper": 4.839864340310643,
+        "interior": 2.294315425528991
+      },
+      "aug-point": {
+        "mae": 3.3683098175172574,
+        "upper": 4.487658759981355,
+        "interior": 2.2177142235313205
+      },
+      "aug-quantile": {
+        "mae": 3.525254252793644,
+        "upper": 5.00879399987946,
+        "interior": 2.1772557500430216
+      },
+      "aug-joint-location": {
+        "mae": 3.492540815387738,
+        "upper": 4.5857998387381285,
+        "interior": 2.2690898732019416
+      },
+      "aug-joint-samples": {
+        "mae": 3.600949650371824,
+        "upper": 4.936914401169044,
+        "interior": 2.142036479144667
+      },
+      "aug-joint-combined": {
+        "mae": 3.5290322020441707,
+        "upper": 4.649752692165112,
+        "interior": 2.2080890857216793
+      },
+      "four-step-implicit": {
+        "mae": 3.869112612965804,
+        "upper": 6.12511592251954,
+        "interior": 2.445566579397298
+      },
+      "four-step-diffusion": {
+        "mae": 3.845156053827862,
+        "upper": 5.078693376519641,
+        "interior": 2.781821687022724
+      },
+      "abc-point-guide": {
+        "mae": 4.455071924603176,
+        "upper": 6.111805555555556,
+        "interior": 3.1604166666666664
+      },
+      "diff-point-guide": {
+        "mae": 6.604203869047619,
+        "upper": 9.613194444444444,
+        "interior": 4.892045454545454
+      },
+      "flow-anchor": {
+        "mae": 7.946192956349205,
+        "upper": 10.56875,
+        "interior": 5.041729797979798
+      },
+      "flow-guided": {
+        "mae": 7.183717757936507,
+        "upper": 8.874305555555557,
+        "interior": 5.5323547979797985
+      },
+      "flow-point-guide": {
+        "mae": 7.046391369047619,
+        "upper": 8.890972222222222,
+        "interior": 5.4185606060606055
+      },
+      "bank-anchor": {
+        "mae": 5.046230158730158,
+        "upper": 7.3819444444444455,
+        "interior": 2.8446338383838388
+      },
+      "bank-point-guide": {
+        "mae": 3.934771825396826,
+        "upper": 5.550694444444445,
+        "interior": 2.718213383838384
+      },
+      "bank-empirical-draws": {
+        "mae": 3.5482638888888887,
+        "upper": 5.21875,
+        "interior": 2.24229797979798
+      },
+      "bank-diffusion-draws": {
+        "mae": 3.7827628968253966,
+        "upper": 5.427083333333333,
+        "interior": 2.45479797979798
+      },
+      "ensemble-point": {
+        "mae": 3.7335506797739857,
+        "upper": 5.367228754966061,
+        "interior": 2.300480997215178
+      },
+      "ensemble-quantile": {
+        "mae": 3.705045980200323,
+        "upper": 5.2919415188612575,
+        "interior": 2.3162016780108927
+      },
+      "ensemble-implicit": {
+        "mae": 3.7685097369641625,
+        "upper": 5.579383505725008,
+        "interior": 2.3130250285915572
+      },
+      "ensemble-response-diffusion": {
+        "mae": 3.9070075846803363,
+        "upper": 5.691625025851667,
+        "interior": 2.3676573056253187
+      },
+      "stack-control": {
+        "mae": 3.6313552900339645,
+        "upper": 5.232578030625907,
+        "interior": 2.2000230946795476
+      },
+      "stack-with-diffusion": {
+        "mae": 3.6747587156685637,
+        "upper": 4.945894341775485,
+        "interior": 2.2000230946795716
+      }
+    },
+    "paired": {
+      "ensemble-response-diffusion minus ensemble-point": {
+        "mean": 0.17345690490635038,
+        "ci95": [
+          0.03399152038384681,
+          0.3498834718664021
+        ],
+        "wins": 9,
+        "ties": 0,
+        "losses": 15
+      },
+      "abc+diffusion minus abc+median": {
+        "mean": 0.7734400769794357,
+        "ci95": [
+          0.17215778508062704,
+          1.5450573993070316
+        ],
+        "wins": 9,
+        "ties": 0,
+        "losses": 15
+      },
+      "bank-diffusion-draws minus bank-point-guide": {
+        "mean": -0.15200892857142856,
+        "ci95": [
+          -0.645677703373016,
+          0.3232806299603172
+        ],
+        "wins": 10,
+        "ties": 2,
+        "losses": 12
+      },
+      "bank-diffusion-draws minus bank-empirical-draws": {
+        "mean": 0.2344990079365079,
+        "ci95": [
+          -0.10972346230158729,
+          0.6420374503968251
+        ],
+        "wins": 7,
+        "ties": 4,
+        "losses": 13
+      },
+      "ensemble-response-diffusion minus linear": {
+        "mean": -0.7195970780180759,
+        "ci95": [
+          -1.7187031499086114,
+          0.21352651477665818
+        ],
+        "wins": 17,
+        "ties": 0,
+        "losses": 7
+      },
+      "ensemble-response-diffusion minus aug-point": {
+        "mean": 0.5386977671630788,
+        "ci95": [
+          -0.023020425203104575,
+          1.3899754446704466
+        ],
+        "wins": 9,
+        "ties": 0,
+        "losses": 15
+      }
+    }
+  },
+  "partial-test": {
+    "cells": 260,
+    "donors_or_dates": 141,
+    "held": 1391,
+    "silent_anchor_cells": 0,
+    "ranking": [
+      "stack-control",
+      "aug-joint-location",
+      "aug-quantile",
+      "diff+catboost",
+      "abc+median",
+      "aug-joint-combined",
+      "catboost",
+      "ensemble-point",
+      "ensemble-quantile",
+      "aug-point",
+      "ensemble-response-diffusion",
+      "diff+median",
+      "stack-with-diffusion",
+      "ensemble-implicit",
+      "aug-joint-samples",
+      "abc+catboost",
+      "aug-extra-trees",
+      "median",
+      "abc+diffusion",
+      "four-step-diffusion",
+      "four-step-implicit",
+      "aug-boost",
+      "diff+diffusion",
+      "diffusion",
+      "diff+extra-trees",
+      "bank-diffusion-draws",
+      "abc+extra-trees",
+      "extra-trees",
+      "bank-empirical-draws",
+      "bank-point-guide",
+      "diff+boost",
+      "boost",
+      "abc+boost",
+      "registered",
+      "abc-point-guide",
+      "population-GP",
+      "abc-guided",
+      "linear",
+      "bank-anchor",
+      "donor",
+      "abc-anchor",
+      "Hill",
+      "power",
+      "flow-guided",
+      "flow-point-guide",
+      "flow-anchor",
+      "diff-point-guide",
+      "diff-guided",
+      "diff-anchor"
+    ],
+    "methods": {
+      "linear": {
+        "mae": 6.669080613335077,
+        "upper": 8.471727716727715,
+        "interior": 4.290900869963371
+      },
+      "power": {
+        "mae": 10.507591744237963,
+        "upper": 14.753344085895954,
+        "interior": 4.439253809630562
+      },
+      "Hill": {
+        "mae": 8.041275753944273,
+        "upper": 10.852579967679873,
+        "interior": 4.766210588015736
+      },
+      "donor": {
+        "mae": 7.32624176375178,
+        "upper": 9.714076075942124,
+        "interior": 4.274097457922809
+      },
+      "population-GP": {
+        "mae": 6.484864569952683,
+        "upper": 8.153977013531055,
+        "interior": 5.0760271638264465
+      },
+      "registered": {
+        "mae": 5.803897398534312,
+        "upper": 6.961484544372631,
+        "interior": 4.202116955541713
+      },
+      "abc-anchor": {
+        "mae": 7.914934509934511,
+        "upper": 11.195352564102565,
+        "interior": 4.902568681318681
+      },
+      "abc-guided": {
+        "mae": 6.493509892884892,
+        "upper": 8.43429487179487,
+        "interior": 4.743031135531136
+      },
+      "diff-anchor": {
+        "mae": 15.799973013098015,
+        "upper": 23.602884615384614,
+        "interior": 9.816387362637363
+      },
+      "diff-guided": {
+        "mae": 14.587534063159064,
+        "upper": 20.635256410256407,
+        "interior": 10.340558608058608
+      },
+      "boost": {
+        "mae": 5.641631101304077,
+        "upper": 6.92572511254506,
+        "interior": 4.176432305952802
+      },
+      "extra-trees": {
+        "mae": 5.481193193922386,
+        "upper": 6.818632959563002,
+        "interior": 4.191822828211013
+      },
+      "catboost": {
+        "mae": 5.003865133725829,
+        "upper": 5.884496853987484,
+        "interior": 4.073699491643545
+      },
+      "median": {
+        "mae": 5.118274360483314,
+        "upper": 6.001732286420742,
+        "interior": 4.218536879076127
+      },
+      "diffusion": {
+        "mae": 5.314303169894089,
+        "upper": 6.295720211639516,
+        "interior": 4.1834180251517274
+      },
+      "abc+boost": {
+        "mae": 5.670971330622801,
+        "upper": 6.990200265959645,
+        "interior": 4.151206606626033
+      },
+      "abc+extra-trees": {
+        "mae": 5.454184792831214,
+        "upper": 6.674498500248245,
+        "interior": 4.205986498075562
+      },
+      "abc+catboost": {
+        "mae": 5.103869355842439,
+        "upper": 6.175333824971889,
+        "interior": 4.073949711803074
+      },
+      "abc+median": {
+        "mae": 4.998358737311962,
+        "upper": 5.778983121902846,
+        "interior": 4.2179432744080465
+      },
+      "abc+diffusion": {
+        "mae": 5.152410139851411,
+        "upper": 5.958262423860707,
+        "interior": 4.1739683165723775
+      },
+      "diff+boost": {
+        "mae": 5.586324219424924,
+        "upper": 6.773227639853653,
+        "interior": 4.208550769732655
+      },
+      "diff+extra-trees": {
+        "mae": 5.381857639400722,
+        "upper": 6.580695786590924,
+        "interior": 4.222941921899402
+      },
+      "diff+catboost": {
+        "mae": 4.9931498251011615,
+        "upper": 5.9924497716838525,
+        "interior": 4.074946247833637
+      },
+      "diff+median": {
+        "mae": 5.054543144295775,
+        "upper": 5.904044205379509,
+        "interior": 4.258151446069979
+      },
+      "diff+diffusion": {
+        "mae": 5.246429905768322,
+        "upper": 6.133588619007902,
+        "interior": 4.225019124871652
+      },
+      "aug-boost": {
+        "mae": 5.2434639487935595,
+        "upper": 6.280476570509243,
+        "interior": 4.083657275434483
+      },
+      "aug-extra-trees": {
+        "mae": 5.114621197783824,
+        "upper": 5.981951616954174,
+        "interior": 4.274636455202346
+      },
+      "aug-point": {
+        "mae": 5.040451294929915,
+        "upper": 5.898559430039935,
+        "interior": 4.177211121064972
+      },
+      "aug-quantile": {
+        "mae": 4.991188537274138,
+        "upper": 5.832570307374714,
+        "interior": 4.174858433643853
+      },
+      "aug-joint-location": {
+        "mae": 4.970176754130209,
+        "upper": 5.776607973220703,
+        "interior": 4.213620853695508
+      },
+      "aug-joint-samples": {
+        "mae": 5.099761608278147,
+        "upper": 5.849737496278996,
+        "interior": 4.258082430766014
+      },
+      "aug-joint-combined": {
+        "mae": 5.003611653804182,
+        "upper": 5.744806912423204,
+        "interior": 4.2216948018129905
+      },
+      "four-step-implicit": {
+        "mae": 5.196509965181199,
+        "upper": 6.092931719345079,
+        "interior": 4.198041423422794
+      },
+      "four-step-diffusion": {
+        "mae": 5.181385544501877,
+        "upper": 6.082608379448627,
+        "interior": 4.199609652103535
+      },
+      "abc-point-guide": {
+        "mae": 6.400421522921523,
+        "upper": 7.959615384615384,
+        "interior": 4.909345238095239
+      },
+      "diff-point-guide": {
+        "mae": 14.541770937395938,
+        "upper": 20.64423076923077,
+        "interior": 10.32341117216117
+      },
+      "flow-anchor": {
+        "mae": 12.255080613830614,
+        "upper": 18.572115384615383,
+        "interior": 7.625430402930402
+      },
+      "flow-guided": {
+        "mae": 11.536041736041735,
+        "upper": 15.922596153846154,
+        "interior": 8.570604395604395
+      },
+      "flow-point-guide": {
+        "mae": 11.58459713897214,
+        "upper": 16.12099358974359,
+        "interior": 8.456149267399267
+      },
+      "bank-anchor": {
+        "mae": 7.034154595404597,
+        "upper": 9.555288461538462,
+        "interior": 4.59084706959707
+      },
+      "bank-point-guide": {
+        "mae": 5.560170870795871,
+        "upper": 6.682211538461539,
+        "interior": 4.538667582417583
+      },
+      "bank-empirical-draws": {
+        "mae": 5.557689255189255,
+        "upper": 6.467948717948717,
+        "interior": 4.659070512820514
+      },
+      "bank-diffusion-draws": {
+        "mae": 5.445217629592631,
+        "upper": 6.31025641025641,
+        "interior": 4.593937728937729
+      },
+      "ensemble-point": {
+        "mae": 5.01716259285492,
+        "upper": 5.863523598537388,
+        "interior": 4.14606156885643
+      },
+      "ensemble-quantile": {
+        "mae": 5.038989386486436,
+        "upper": 5.911183173421062,
+        "interior": 4.1385457625715425
+      },
+      "ensemble-implicit": {
+        "mae": 5.094503260270473,
+        "upper": 5.984226247275929,
+        "interior": 4.144975005363409
+      },
+      "ensemble-response-diffusion": {
+        "mae": 5.04881363779943,
+        "upper": 5.889602484544299,
+        "interior": 4.124912463763722
+      },
+      "stack-control": {
+        "mae": 4.9544907657753345,
+        "upper": 5.836860965397428,
+        "interior": 4.087012305781534
+      },
+      "stack-with-diffusion": {
+        "mae": 5.068001509602781,
+        "upper": 5.9253896942337745,
+        "interior": 4.087012305781521
+      }
+    },
+    "paired": {
+      "ensemble-response-diffusion minus ensemble-point": {
+        "mean": 0.0316510449445103,
+        "ci95": [
+          -0.08431514492505907,
+          0.18549983278275764
+        ],
+        "wins": 140,
+        "ties": 0,
+        "losses": 120
+      },
+      "abc+diffusion minus abc+median": {
+        "mean": 0.15405140253944877,
+        "ci95": [
+          -0.1952230631466648,
+          0.5995910742778293
+        ],
+        "wins": 130,
+        "ties": 0,
+        "losses": 130
+      },
+      "bank-diffusion-draws minus bank-point-guide": {
+        "mean": -0.1149532412032412,
+        "ci95": [
+          -0.3046756673025384,
+          0.07115643035493346
+        ],
+        "wins": 117,
+        "ties": 29,
+        "losses": 114
+      },
+      "bank-diffusion-draws minus bank-empirical-draws": {
+        "mean": -0.11247162559662559,
+        "ci95": [
+          -0.3053359505212702,
+          0.06383849082212675
+        ],
+        "wins": 103,
+        "ties": 67,
+        "losses": 90
+      },
+      "ensemble-response-diffusion minus linear": {
+        "mean": -1.620266975535648,
+        "ci95": [
+          -3.5520085181932783,
+          -0.21733224249937888
+        ],
+        "wins": 170,
+        "ties": 0,
+        "losses": 90
+      },
+      "ensemble-response-diffusion minus stack-control": {
+        "mean": 0.09432287202409466,
+        "ci95": [
+          -0.11483167455977202,
+          0.36207163861716185
+        ],
+        "wins": 124,
+        "ties": 0,
+        "losses": 136
+      }
+    }
+  },
+  "external": {
+    "cells": 10,
+    "donors_or_dates": 3,
+    "held": 170,
+    "silent_anchor_cells": 9,
+    "ranking": [
+      "abc-guided",
+      "donor",
+      "power",
+      "abc+boost",
+      "bank-anchor",
+      "aug-quantile",
+      "abc+catboost",
+      "aug-point",
+      "abc-point-guide",
+      "ensemble-quantile",
+      "Hill",
+      "aug-boost",
+      "diff+boost",
+      "extra-trees",
+      "abc+extra-trees",
+      "boost",
+      "ensemble-point",
+      "ensemble-implicit",
+      "catboost",
+      "bank-diffusion-draws",
+      "ensemble-response-diffusion",
+      "aug-extra-trees",
+      "bank-point-guide",
+      "stack-control",
+      "diff+catboost",
+      "four-step-diffusion",
+      "diff+extra-trees",
+      "diff+median",
+      "aug-joint-location",
+      "abc+median",
+      "diffusion",
+      "stack-with-diffusion",
+      "bank-empirical-draws",
+      "aug-joint-combined",
+      "abc-anchor",
+      "four-step-implicit",
+      "median",
+      "aug-joint-samples",
+      "diff+diffusion",
+      "abc+diffusion",
+      "registered",
+      "linear",
+      "diff-guided",
+      "diff-anchor",
+      "diff-point-guide",
+      "flow-point-guide",
+      "flow-guided",
+      "population-GP",
+      "flow-anchor"
+    ],
+    "methods": {
+      "linear": {
+        "mae": 8.510065359477123,
+        "upper": 9.783999999999999,
+        "interior": 7.979259259259261
+      },
+      "power": {
+        "mae": 6.7237753503645905,
+        "upper": 10.813667857265028,
+        "interior": 5.0196534724894075
+      },
+      "Hill": {
+        "mae": 6.924867276455972,
+        "upper": 10.876556664493664,
+        "interior": 5.278330031440267
+      },
+      "donor": {
+        "mae": 6.294146502586488,
+        "upper": 11.390351791965816,
+        "interior": 4.170727632011767
+      },
+      "population-GP": {
+        "mae": 9.692135298478227,
+        "upper": 9.467917580467127,
+        "interior": 9.78555934764952
+      },
+      "registered": {
+        "mae": 7.944996032304888,
+        "upper": 9.075298757646575,
+        "interior": 7.474036563412521
+      },
+      "abc-anchor": {
+        "mae": 7.361764705882353,
+        "upper": 9.620000000000001,
+        "interior": 6.420833333333334
+      },
+      "abc-guided": {
+        "mae": 6.0058823529411764,
+        "upper": 7.590000000000001,
+        "interior": 5.345833333333333
+      },
+      "diff-anchor": {
+        "mae": 8.85,
+        "upper": 11.14,
+        "interior": 7.895833333333333
+      },
+      "diff-guided": {
+        "mae": 8.66470588235294,
+        "upper": 10.74,
+        "interior": 7.8
+      },
+      "boost": {
+        "mae": 7.0085631934163235,
+        "upper": 8.421024026624988,
+        "interior": 6.420037846246048
+      },
+      "extra-trees": {
+        "mae": 6.96976221407896,
+        "upper": 8.521841898328947,
+        "interior": 6.323062345641465
+      },
+      "catboost": {
+        "mae": 7.0372122687631755,
+        "upper": 8.334905050470498,
+        "interior": 6.496506943051791
+      },
+      "median": {
+        "mae": 7.403730292096817,
+        "upper": 9.2856297246982,
+        "interior": 6.619605528512909
+      },
+      "diffusion": {
+        "mae": 7.289169120134612,
+        "upper": 9.746089043023904,
+        "interior": 6.265452485597407
+      },
+      "abc+boost": {
+        "mae": 6.743445355545608,
+        "upper": 7.896031355430928,
+        "interior": 6.263201188926725
+      },
+      "abc+extra-trees": {
+        "mae": 6.989074452685683,
+        "upper": 8.704565331307007,
+        "interior": 6.274286586593463
+      },
+      "abc+catboost": {
+        "mae": 6.879232866183807,
+        "upper": 8.61822196138418,
+        "interior": 6.1546540765169855
+      },
+      "abc+median": {
+        "mae": 7.288758954912582,
+        "upper": 9.110405624155112,
+        "interior": 6.529739509394861
+      },
+      "abc+diffusion": {
+        "mae": 7.55732488838589,
+        "upper": 9.814509329184906,
+        "interior": 6.616831371386297
+      },
+      "diff+boost": {
+        "mae": 6.942686613111985,
+        "upper": 8.169391662132629,
+        "interior": 6.431559509353386
+      },
+      "diff+extra-trees": {
+        "mae": 7.224892748545345,
+        "upper": 8.673087449649582,
+        "interior": 6.621478289751915
+      },
+      "diff+catboost": {
+        "mae": 7.1540162372397145,
+        "upper": 9.47824858733679,
+        "interior": 6.185586091365933
+      },
+      "diff+median": {
+        "mae": 7.276211990320985,
+        "upper": 9.094451247397048,
+        "interior": 6.518612299872625
+      },
+      "diff+diffusion": {
+        "mae": 7.443003093020138,
+        "upper": 9.65853476563922,
+        "interior": 6.5198648960955214
+      },
+      "aug-boost": {
+        "mae": 6.936157291422461,
+        "upper": 7.677970848400851,
+        "interior": 6.627068309348131
+      },
+      "aug-extra-trees": {
+        "mae": 7.1051384503620145,
+        "upper": 8.406995259639231,
+        "interior": 6.562698113163174
+      },
+      "aug-point": {
+        "mae": 6.885671702422195,
+        "upper": 8.56900888765751,
+        "interior": 6.184281208574146
+      },
+      "aug-quantile": {
+        "mae": 6.844270725081209,
+        "upper": 8.715436008318838,
+        "interior": 6.064618523732199
+      },
+      "aug-joint-location": {
+        "mae": 7.284296252660018,
+        "upper": 8.800916867261648,
+        "interior": 6.652370996576005
+      },
+      "aug-joint-samples": {
+        "mae": 7.409338782367271,
+        "upper": 8.932899658169594,
+        "interior": 6.774521750782972
+      },
+      "aug-joint-combined": {
+        "mae": 7.336010617987687,
+        "upper": 8.864470050062373,
+        "interior": 6.699152521289901
+      },
+      "four-step-implicit": {
+        "mae": 7.383811760936195,
+        "upper": 10.019248506363478,
+        "interior": 6.285713117008159
+      },
+      "four-step-diffusion": {
+        "mae": 7.1608805252238925,
+        "upper": 9.620918716001494,
+        "interior": 6.135864612399891
+      },
+      "abc-point-guide": {
+        "mae": 6.920588235294117,
+        "upper": 7.520000000000001,
+        "interior": 6.6708333333333325
+      },
+      "diff-point-guide": {
+        "mae": 9.01764705882353,
+        "upper": 11.16,
+        "interior": 8.124999999999998
+      },
+      "flow-anchor": {
+        "mae": 10.588235294117647,
+        "upper": 13.45,
+        "interior": 9.395833333333332
+      },
+      "flow-guided": {
+        "mae": 9.326470588235294,
+        "upper": 11.079999999999998,
+        "interior": 8.595833333333333
+      },
+      "flow-point-guide": {
+        "mae": 9.19705882352941,
+        "upper": 10.959999999999999,
+        "interior": 8.4625
+      },
+      "bank-anchor": {
+        "mae": 6.785294117647058,
+        "upper": 9.21,
+        "interior": 5.775
+      },
+      "bank-point-guide": {
+        "mae": 7.111764705882353,
+        "upper": 8.76,
+        "interior": 6.425
+      },
+      "bank-empirical-draws": {
+        "mae": 7.335294117647057,
+        "upper": 9.41,
+        "interior": 6.470833333333333
+      },
+      "bank-diffusion-draws": {
+        "mae": 7.058823529411764,
+        "upper": 9.11,
+        "interior": 6.2041666666666675
+      },
+      "ensemble-point": {
+        "mae": 7.025342988139405,
+        "upper": 8.475578620575652,
+        "interior": 6.421078141290971
+      },
+      "ensemble-quantile": {
+        "mae": 6.921419295132905,
+        "upper": 8.376836216616583,
+        "interior": 6.314995577848039
+      },
+      "ensemble-implicit": {
+        "mae": 7.027413624969398,
+        "upper": 8.676770559309537,
+        "interior": 6.340181568994341
+      },
+      "ensemble-response-diffusion": {
+        "mae": 7.086302276004358,
+        "upper": 8.650930204587837,
+        "interior": 6.434373972427906
+      },
+      "stack-control": {
+        "mae": 7.135355597633624,
+        "upper": 8.450266434196205,
+        "interior": 6.587476082399215
+      },
+      "stack-with-diffusion": {
+        "mae": 7.299262921375826,
+        "upper": 9.007551334919842,
+        "interior": 6.587476082399152
+      }
+    },
+    "paired": {
+      "ensemble-response-diffusion minus ensemble-point": {
+        "mean": 0.06095928786494972,
+        "ci95": [
+          -0.011691857884132786,
+          0.15823943263708787
+        ],
+        "wins": 3,
+        "ties": 0,
+        "losses": 7
+      },
+      "abc+diffusion minus abc+median": {
+        "mean": 0.26856593347330643,
+        "ci95": [
+          -0.0471112171029733,
+          0.6938996110041641
+        ],
+        "wins": 3,
+        "ties": 0,
+        "losses": 7
+      },
+      "bank-diffusion-draws minus bank-point-guide": {
+        "mean": -0.052941176470588235,
+        "ci95": [
+          -0.3161764705882353,
+          0.17058823529411762
+        ],
+        "wins": 7,
+        "ties": 0,
+        "losses": 3
+      },
+      "bank-diffusion-draws minus bank-empirical-draws": {
+        "mean": -0.27647058823529413,
+        "ci95": [
+          -0.6823529411764706,
+          0.16176470588235292
+        ],
+        "wins": 5,
+        "ties": 2,
+        "losses": 3
+      },
+      "ensemble-response-diffusion minus linear": {
+        "mean": -1.4237630834727677,
+        "ci95": [
+          -3.044800941531052,
+          0.682107162969718
+        ],
+        "wins": 6,
+        "ties": 0,
+        "losses": 4
+      },
+      "ensemble-response-diffusion minus abc-guided": {
+        "mean": 1.0804199230631801,
+        "ci95": [
+          0.3807999734272339,
+          1.5549376205604515
+        ],
+        "wins": 3,
+        "ties": 0,
+        "losses": 7
+      }
+    }
+  }
+}

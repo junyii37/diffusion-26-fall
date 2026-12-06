@@ -1,4 +1,4 @@
-"""Ordered-boosting library control on the identical training designs and covariates."""
+"""CatBoost library control on the identical training designs and covariates."""
 
 import argparse
 from pathlib import Path

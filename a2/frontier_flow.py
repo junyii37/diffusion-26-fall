@@ -1,6 +1,7 @@
 """Matched nine-dimensional neural posterior flow control for held-current forecasts."""
 
 import argparse
+import hashlib
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
 from pathlib import Path
@@ -42,6 +43,24 @@ def load_flow(path):
     return model.eval()
 
 
+@lru_cache(maxsize=1)
+def replay_proposals(folder):
+    path = folder / "frozen-flow-proposals.npz"
+    if not path.exists():
+        return {}
+    with np.load(path) as z:
+        if (
+            hashlib.sha256((folder / "flow.pt").read_bytes()).hexdigest()
+            != z["model_sha256"].item()
+        ):
+            raise ValueError("Frozen proposals belong to different flow weights")
+        return dict(
+            zip(
+                z["records"], zip(z["currents"], z["anchors"], z["theta"], strict=True), strict=True
+            )
+        )
+
+
 @torch.no_grad()
 def simulate_flow(job):
     root, key, amp, cal, y = job
@@ -53,10 +72,18 @@ def simulate_flow(job):
             np.testing.assert_array_equal(z["x"], x)
         return
     rng = np.random.default_rng([int(key), 71, 120431])
-    torch.manual_seed(int(rng.integers(2**31)))
-    model = load_flow(root / "fits" / "flow.pt")
-    z = model.sample((N,), condition=torch.tensor(context(x[cal], y))[None, :])[:, 0]
-    theta = torch.special.ndtr(z.double()).numpy()
+    sampling_seed = int(rng.integers(2**31))
+    historical = replay_proposals(root / "fits").get(key)
+    if historical is None:
+        model = load_flow(root / "fits" / "flow.pt")
+        # Constructing a network consumes random numbers on a worker's first call.
+        torch.manual_seed(sampling_seed)
+        z = model.sample((N,), condition=torch.tensor(context(x[cal], y))[None, :])[:, 0]
+        theta = torch.special.ndtr(z.double()).numpy()
+    else:
+        frozen_x, frozen_y, theta = historical
+        np.testing.assert_array_equal(frozen_x, x[cal])
+        np.testing.assert_array_equal(frozen_y, y)
     rng.choice(64, N, replace=False)  # Align screening and replay noise with ABC and diffusion.
     common = rng.integers(2**32, size=len(x))
     independent = rng.integers(2**32, size=(N, len(x)))
