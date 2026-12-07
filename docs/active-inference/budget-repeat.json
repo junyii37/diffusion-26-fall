@@ -1,0 +1,716 @@
+{
+  "n": 2048,
+  "methods": {
+    "fixed/diffusion": {
+      "calibration": {
+        "threshold": 0.8300000000000001,
+        "accuracy": 0.8639322916666666,
+        "lcb": 0.8487004213445511,
+        "shots": 3.904296875,
+        "calibrated": false
+      },
+      "n": 2048,
+      "accuracy": 0.85498046875,
+      "lower95": 0.8415616156617168,
+      "mean_shots": 3.90673828125,
+      "mean_total_ms": 2076.2348803027344,
+      "certified": false,
+      "reached_cap": 0.56103515625,
+      "budgets": [
+        {
+          "ms": 550,
+          "accuracy": 0.71533203125,
+          "lcb": 0.6984642574224886,
+          "mean_completed": 1.0
+        },
+        {
+          "ms": 1100,
+          "accuracy": 0.81689453125,
+          "lcb": 0.8022597709694415,
+          "mean_completed": 2.0
+        },
+        {
+          "ms": 1650,
+          "accuracy": 0.84033203125,
+          "lcb": 0.8264144735627427,
+          "mean_completed": 3.0
+        },
+        {
+          "ms": 2200,
+          "accuracy": 0.8447265625,
+          "lcb": 0.8309542520644663,
+          "mean_completed": 4.0
+        },
+        {
+          "ms": 2750,
+          "accuracy": 0.85693359375,
+          "lcb": 0.8435844814955117,
+          "mean_completed": 5.0
+        }
+      ],
+      "fixed_pulses_accuracy": [
+        0.71533203125,
+        0.81689453125,
+        0.84033203125,
+        0.8447265625,
+        0.85693359375
+      ],
+      "single_cpu_ms_p50_p95": [
+        1.268979,
+        2.0785317499999993
+      ]
+    },
+    "fixed/MDN5": {
+      "calibration": {
+        "threshold": 0.69,
+        "accuracy": 0.8170572916666666,
+        "lcb": 0.8000602237769396,
+        "shots": 2.978515625,
+        "calibrated": false
+      },
+      "n": 2048,
+      "accuracy": 0.80810546875,
+      "lower95": 0.7932246955526134,
+      "mean_shots": 3.01904296875,
+      "mean_total_ms": 1604.0124322753904,
+      "certified": false,
+      "reached_cap": 0.32373046875,
+      "budgets": [
+        {
+          "ms": 550,
+          "accuracy": 0.697265625,
+          "lcb": 0.6801199166624465,
+          "mean_completed": 1.0
+        },
+        {
+          "ms": 1100,
+          "accuracy": 0.76513671875,
+          "lcb": 0.7492084768383965,
+          "mean_completed": 2.0
+        },
+        {
+          "ms": 1650,
+          "accuracy": 0.80810546875,
+          "lcb": 0.7932246955526134,
+          "mean_completed": 3.0
+        },
+        {
+          "ms": 2200,
+          "accuracy": 0.80419921875,
+          "lcb": 0.7892128225385018,
+          "mean_completed": 4.0
+        },
+        {
+          "ms": 2750,
+          "accuracy": 0.8095703125,
+          "lcb": 0.7947297288440444,
+          "mean_completed": 5.0
+        }
+      ],
+      "fixed_pulses_accuracy": [
+        0.697265625,
+        0.76513671875,
+        0.80810546875,
+        0.80419921875,
+        0.8095703125
+      ],
+      "single_cpu_ms_p50_p95": [
+        1.186792,
+        1.7483290999999999
+      ]
+    },
+    "fixed/bank": {
+      "calibration": {
+        "threshold": 0.72,
+        "accuracy": 0.7415364583333334,
+        "lcb": 0.7225035336078556,
+        "shots": 3.953125,
+        "calibrated": false
+      },
+      "n": 2048,
+      "accuracy": 0.74462890625,
+      "lower95": 0.7282812479135627,
+      "mean_shots": 4.00830078125,
+      "mean_total_ms": 2129.5432715581055,
+      "certified": false,
+      "reached_cap": 0.65576171875,
+      "budgets": [
+        {
+          "ms": 550,
+          "accuracy": 0.63671875,
+          "lcb": 0.6188566640699391,
+          "mean_completed": 1.0
+        },
+        {
+          "ms": 1100,
+          "accuracy": 0.74267578125,
+          "lcb": 0.7262906373685538,
+          "mean_completed": 2.0
+        },
+        {
+          "ms": 1650,
+          "accuracy": 0.75,
+          "lcb": 0.7337575873138563,
+          "mean_completed": 3.0
+        },
+        {
+          "ms": 2200,
+          "accuracy": 0.7373046875,
+          "lcb": 0.7208185840721415,
+          "mean_completed": 4.0
+        },
+        {
+          "ms": 2750,
+          "accuracy": 0.74560546875,
+          "lcb": 0.7292767094135297,
+          "mean_completed": 5.0
+        }
+      ],
+      "fixed_pulses_accuracy": [
+        0.63671875,
+        0.74267578125,
+        0.75,
+        0.7373046875,
+        0.74560546875
+      ],
+      "single_cpu_ms_p50_p95": [
+        1.1804325,
+        1.8773485999999997
+      ]
+    },
+    "fixed/direct": {
+      "calibration": {
+        "threshold": 0.87,
+        "accuracy": 0.8665364583333334,
+        "lcb": 0.8514174534704657,
+        "shots": 2.978515625,
+        "calibrated": false
+      },
+      "n": 2048,
+      "accuracy": 0.859375,
+      "lower95": 0.8461141966095836,
+      "mean_shots": 2.9677734375,
+      "mean_total_ms": 1576.550911131836,
+      "certified": false,
+      "reached_cap": 0.25390625,
+      "budgets": [
+        {
+          "ms": 550,
+          "accuracy": 0.71240234375,
+          "lcb": 0.6954873573950375,
+          "mean_completed": 1.0
+        },
+        {
+          "ms": 1100,
+          "accuracy": 0.8076171875,
+          "lcb": 0.7927230886769686,
+          "mean_completed": 2.0
+        },
+        {
+          "ms": 1650,
+          "accuracy": 0.85107421875,
+          "lcb": 0.8375182438532316,
+          "mean_completed": 3.0
+        },
+        {
+          "ms": 2200,
+          "accuracy": 0.85595703125,
+          "lcb": 0.8425729488787819,
+          "mean_completed": 4.0
+        },
+        {
+          "ms": 2750,
+          "accuracy": 0.85791015625,
+          "lcb": 0.8445962152075074,
+          "mean_completed": 5.0
+        }
+      ],
+      "fixed_pulses_accuracy": [
+        0.71240234375,
+        0.8076171875,
+        0.85107421875,
+        0.85595703125,
+        0.85791015625
+      ],
+      "single_cpu_ms_p50_p95": [
+        0.9557675000000001,
+        1.6603658499999994
+      ]
+    },
+    "adaptive/diffusion": {
+      "calibration": {
+        "threshold": 0.73,
+        "accuracy": 0.86328125,
+        "lcb": 0.8480214393498732,
+        "shots": 2.889322916666667,
+        "calibrated": false
+      },
+      "n": 2048,
+      "accuracy": 0.85009765625,
+      "lower95": 0.8365078831667898,
+      "mean_shots": 2.88330078125,
+      "mean_total_ms": 1532.384098230957,
+      "certified": false,
+      "reached_cap": 0.2734375,
+      "budgets": [
+        {
+          "ms": 550,
+          "accuracy": 0.71533203125,
+          "lcb": 0.6984642574224886,
+          "mean_completed": 1.0
+        },
+        {
+          "ms": 1100,
+          "accuracy": 0.8173828125,
+          "lcb": 0.8027620682612157,
+          "mean_completed": 2.0
+        },
+        {
+          "ms": 1650,
+          "accuracy": 0.833984375,
+          "lcb": 0.819863268263535,
+          "mean_completed": 3.0
+        },
+        {
+          "ms": 2200,
+          "accuracy": 0.8515625,
+          "lcb": 0.8380234958492544,
+          "mean_completed": 4.0
+        },
+        {
+          "ms": 2750,
+          "accuracy": 0.8525390625,
+          "lcb": 0.8390341441183404,
+          "mean_completed": 5.0
+        }
+      ],
+      "fixed_pulses_accuracy": [
+        0.71533203125,
+        0.8173828125,
+        0.833984375,
+        0.8515625,
+        0.8525390625
+      ],
+      "single_cpu_ms_p50_p95": [
+        1.3598569999999999,
+        2.1765613
+      ]
+    },
+    "adaptive/MDN5": {
+      "calibration": {
+        "threshold": 0.75,
+        "accuracy": 0.8307291666666666,
+        "lcb": 0.814199551251112,
+        "shots": 3.705078125,
+        "calibrated": false
+      },
+      "n": 2048,
+      "accuracy": 0.8076171875,
+      "lower95": 0.7927230886769686,
+      "mean_shots": 3.7177734375,
+      "mean_total_ms": 1976.8863779887695,
+      "certified": false,
+      "reached_cap": 0.517578125,
+      "budgets": [
+        {
+          "ms": 550,
+          "accuracy": 0.697265625,
+          "lcb": 0.6801199166624465,
+          "mean_completed": 1.0
+        },
+        {
+          "ms": 1100,
+          "accuracy": 0.76513671875,
+          "lcb": 0.7492084768383965,
+          "mean_completed": 2.0
+        },
+        {
+          "ms": 1650,
+          "accuracy": 0.79931640625,
+          "lcb": 0.7842010874889453,
+          "mean_completed": 3.0
+        },
+        {
+          "ms": 2200,
+          "accuracy": 0.8046875,
+          "lcb": 0.7897141846171356,
+          "mean_completed": 4.0
+        },
+        {
+          "ms": 2750,
+          "accuracy": 0.80517578125,
+          "lcb": 0.7902155813680372,
+          "mean_completed": 5.0
+        }
+      ],
+      "fixed_pulses_accuracy": [
+        0.697265625,
+        0.76513671875,
+        0.79931640625,
+        0.8046875,
+        0.80517578125
+      ],
+      "single_cpu_ms_p50_p95": [
+        1.7296209999999999,
+        2.501930149999999
+      ]
+    },
+    "adaptive/bank": {
+      "calibration": {
+        "threshold": 0.74,
+        "accuracy": 0.744140625,
+        "lcb": 0.7251646151514358,
+        "shots": 4.150390625,
+        "calibrated": false
+      },
+      "n": 2048,
+      "accuracy": 0.74365234375,
+      "lower95": 0.727285890695282,
+      "mean_shots": 4.18701171875,
+      "mean_total_ms": 2226.610134895508,
+      "certified": false,
+      "reached_cap": 0.7265625,
+      "budgets": [
+        {
+          "ms": 550,
+          "accuracy": 0.63671875,
+          "lcb": 0.6188566640699391,
+          "mean_completed": 1.0
+        },
+        {
+          "ms": 1100,
+          "accuracy": 0.7412109375,
+          "lcb": 0.7247979513314737,
+          "mean_completed": 2.0
+        },
+        {
+          "ms": 1650,
+          "accuracy": 0.751953125,
+          "lcb": 0.7357497786425524,
+          "mean_completed": 3.0
+        },
+        {
+          "ms": 2200,
+          "accuracy": 0.7412109375,
+          "lcb": 0.7247979513314737,
+          "mean_completed": 4.0
+        },
+        {
+          "ms": 2750,
+          "accuracy": 0.74169921875,
+          "lcb": 0.7252954875472191,
+          "mean_completed": 5.0
+        }
+      ],
+      "fixed_pulses_accuracy": [
+        0.63671875,
+        0.7412109375,
+        0.751953125,
+        0.7412109375,
+        0.74169921875
+      ],
+      "single_cpu_ms_p50_p95": [
+        1.725331,
+        2.6973551999999996
+      ]
+    },
+    "adaptive/direct": {
+      "calibration": {
+        "threshold": 0.88,
+        "accuracy": 0.876953125,
+        "lcb": 0.8623040423540445,
+        "shots": 3.0813802083333335,
+        "calibrated": false
+      },
+      "n": 2048,
+      "accuracy": 0.84765625,
+      "lower95": 0.8339828085148828,
+      "mean_shots": 3.05810546875,
+      "mean_total_ms": 1625.3330709194336,
+      "certified": false,
+      "reached_cap": 0.2705078125,
+      "budgets": [
+        {
+          "ms": 550,
+          "accuracy": 0.71240234375,
+          "lcb": 0.6954873573950375,
+          "mean_completed": 1.0
+        },
+        {
+          "ms": 1100,
+          "accuracy": 0.80615234375,
+          "lcb": 0.7912184792813692,
+          "mean_completed": 2.0
+        },
+        {
+          "ms": 1650,
+          "accuracy": 0.830078125,
+          "lcb": 0.815835299582276,
+          "mean_completed": 3.0
+        },
+        {
+          "ms": 2200,
+          "accuracy": 0.853515625,
+          "lcb": 0.8400449860707186,
+          "mean_completed": 4.0
+        },
+        {
+          "ms": 2750,
+          "accuracy": 0.85009765625,
+          "lcb": 0.8365078831667898,
+          "mean_completed": 5.0
+        }
+      ],
+      "fixed_pulses_accuracy": [
+        0.71240234375,
+        0.80615234375,
+        0.830078125,
+        0.853515625,
+        0.85009765625
+      ],
+      "single_cpu_ms_p50_p95": [
+        1.4683220000000001,
+        2.205312899999999
+      ]
+    },
+    "random/diffusion": {
+      "calibration": {
+        "threshold": 0.88,
+        "accuracy": 0.8359375,
+        "lcb": 0.8195955208407442,
+        "shots": 4.569661458333334,
+        "calibrated": false
+      },
+      "n": 2048,
+      "accuracy": 0.830078125,
+      "lower95": 0.815835299582276,
+      "mean_shots": 4.556640625,
+      "mean_total_ms": 2421.8544869453126,
+      "certified": false,
+      "reached_cap": 0.7939453125,
+      "budgets": [
+        {
+          "ms": 550,
+          "accuracy": 0.7158203125,
+          "lcb": 0.6989604895760018,
+          "mean_completed": 0.98828125
+        },
+        {
+          "ms": 1100,
+          "accuracy": 0.76513671875,
+          "lcb": 0.7492084768383965,
+          "mean_completed": 2.0
+        },
+        {
+          "ms": 1650,
+          "accuracy": 0.802734375,
+          "lcb": 0.7877089433602475,
+          "mean_completed": 3.0
+        },
+        {
+          "ms": 2200,
+          "accuracy": 0.81201171875,
+          "lcb": 0.7972388328068853,
+          "mean_completed": 4.0
+        },
+        {
+          "ms": 2750,
+          "accuracy": 0.8291015625,
+          "lcb": 0.814828717885038,
+          "mean_completed": 5.0
+        }
+      ],
+      "fixed_pulses_accuracy": [
+        0.71533203125,
+        0.76513671875,
+        0.802734375,
+        0.81201171875,
+        0.8291015625
+      ],
+      "single_cpu_ms_p50_p95": [
+        1.2277175,
+        1.8946417999999998
+      ]
+    },
+    "random/MDN5": {
+      "calibration": {
+        "threshold": 0.72,
+        "accuracy": 0.79296875,
+        "lcb": 0.7752287518053806,
+        "shots": 3.537109375,
+        "calibrated": false
+      },
+      "n": 2048,
+      "accuracy": 0.79052734375,
+      "lower95": 0.7751883799593846,
+      "mean_shots": 3.52783203125,
+      "mean_total_ms": 1874.4796871821288,
+      "certified": false,
+      "reached_cap": 0.48046875,
+      "budgets": [
+        {
+          "ms": 550,
+          "accuracy": 0.697265625,
+          "lcb": 0.6801199166624465,
+          "mean_completed": 1.0
+        },
+        {
+          "ms": 1100,
+          "accuracy": 0.74755859375,
+          "lcb": 0.7312679468392298,
+          "mean_completed": 2.0
+        },
+        {
+          "ms": 1650,
+          "accuracy": 0.78173828125,
+          "lcb": 0.7661860658872102,
+          "mean_completed": 3.0
+        },
+        {
+          "ms": 2200,
+          "accuracy": 0.7919921875,
+          "lcb": 0.77668976309751,
+          "mean_completed": 4.0
+        },
+        {
+          "ms": 2750,
+          "accuracy": 0.7919921875,
+          "lcb": 0.77668976309751,
+          "mean_completed": 5.0
+        }
+      ],
+      "fixed_pulses_accuracy": [
+        0.697265625,
+        0.74755859375,
+        0.78173828125,
+        0.7919921875,
+        0.7919921875
+      ],
+      "single_cpu_ms_p50_p95": [
+        1.213497,
+        2.0241564999999997
+      ]
+    },
+    "random/bank": {
+      "calibration": {
+        "threshold": 0.74,
+        "accuracy": 0.7037760416666666,
+        "lcb": 0.6840090626559789,
+        "shots": 4.362630208333334,
+        "calibrated": false
+      },
+      "n": 2048,
+      "accuracy": 0.71728515625,
+      "lower95": 0.700449327589793,
+      "mean_shots": 4.37890625,
+      "mean_total_ms": 2326.6541084160153,
+      "certified": false,
+      "reached_cap": 0.77783203125,
+      "budgets": [
+        {
+          "ms": 550,
+          "accuracy": 0.63671875,
+          "lcb": 0.6188566640699391,
+          "mean_completed": 1.0
+        },
+        {
+          "ms": 1100,
+          "accuracy": 0.68017578125,
+          "lcb": 0.6627953036112408,
+          "mean_completed": 2.0
+        },
+        {
+          "ms": 1650,
+          "accuracy": 0.693359375,
+          "lcb": 0.676157642026781,
+          "mean_completed": 3.0
+        },
+        {
+          "ms": 2200,
+          "accuracy": 0.70068359375,
+          "lcb": 0.6835880771498524,
+          "mean_completed": 4.0
+        },
+        {
+          "ms": 2750,
+          "accuracy": 0.716796875,
+          "lcb": 0.6999530246229314,
+          "mean_completed": 5.0
+        }
+      ],
+      "fixed_pulses_accuracy": [
+        0.63671875,
+        0.68017578125,
+        0.693359375,
+        0.70068359375,
+        0.716796875
+      ],
+      "single_cpu_ms_p50_p95": [
+        1.224508,
+        2.0086841499999992
+      ]
+    },
+    "random/direct": {
+      "calibration": {
+        "threshold": 0.88,
+        "accuracy": 0.8346354166666666,
+        "lcb": 0.8182460135638476,
+        "shots": 3.5084635416666665,
+        "calibrated": false
+      },
+      "n": 2048,
+      "accuracy": 0.82861328125,
+      "lower95": 0.814325487836689,
+      "mean_shots": 3.45458984375,
+      "mean_total_ms": 1834.6815602592774,
+      "certified": false,
+      "reached_cap": 0.37744140625,
+      "budgets": [
+        {
+          "ms": 550,
+          "accuracy": 0.71240234375,
+          "lcb": 0.6954873573950375,
+          "mean_completed": 1.0
+        },
+        {
+          "ms": 1100,
+          "accuracy": 0.7509765625,
+          "lcb": 0.7347536295192039,
+          "mean_completed": 2.0
+        },
+        {
+          "ms": 1650,
+          "accuracy": 0.78125,
+          "lcb": 0.7656862326995945,
+          "mean_completed": 3.0
+        },
+        {
+          "ms": 2200,
+          "accuracy": 0.814453125,
+          "lcb": 0.7997488422665723,
+          "mean_completed": 4.0
+        },
+        {
+          "ms": 2750,
+          "accuracy": 0.8369140625,
+          "lcb": 0.8228860011349036,
+          "mean_completed": 5.0
+        }
+      ],
+      "fixed_pulses_accuracy": [
+        0.71240234375,
+        0.7509765625,
+        0.78125,
+        0.814453125,
+        0.8369140625
+      ],
+      "single_cpu_ms_p50_p95": [
+        0.9734535,
+        1.5140948999999997
+      ]
+    }
+  },
+  "fastest_certified": null,
+  "fewest_certified": null,
+  "paired_fastest_minus": {}
+}

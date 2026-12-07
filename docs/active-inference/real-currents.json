@@ -1,0 +1,201 @@
+{
+  "allen-original": {
+    "n": 53,
+    "donors": 53,
+    "mae": {
+      "fixed/common": 2.3337936242388784,
+      "fixed/process": 2.6321742240435984,
+      "adaptive/common": 2.51686892654114,
+      "adaptive/process": 2.5912146718069375,
+      "given/process": 5.3770824665764865,
+      "given/linear": 5.733590252227965
+    },
+    "paired": {
+      "adaptive-fixed/common": [
+        0.1830753023022615,
+        -0.2815768996132311,
+        0.6642895863896924
+      ],
+      "adaptive-fixed/process": [
+        -0.040959552236661714,
+        -0.2776103761915122,
+        0.16903251247742243
+      ],
+      "process-minus-given/linear": [
+        -0.35650778565147884,
+        -1.8258621985761816,
+        1.1708694343222625
+      ]
+    }
+  },
+  "allen-complete": {
+    "n": 24,
+    "donors": 24,
+    "mae": {
+      "fixed/common": 3.9640391487979207,
+      "fixed/process": 3.1491296988585247,
+      "adaptive/common": 3.8166501322751323,
+      "adaptive/process": 4.016640272266648,
+      "given/process": 5.814018257710688,
+      "given/linear": 5.35656498015873,
+      "given/population-GP": 6.198935459634844,
+      "given/stack-control": 3.6313552900339645,
+      "given/stack-with-diffusion": 3.6747587156685637
+    },
+    "paired": {
+      "adaptive-fixed/common": [
+        -0.14738901652278827,
+        -0.8147048611111111,
+        0.6542499912976885
+      ],
+      "adaptive-fixed/process": [
+        0.8675105734081239,
+        -0.08645179904564322,
+        2.311689649844324
+      ],
+      "process-minus-given/linear": [
+        0.45745327755195825,
+        -0.5504233626208542,
+        1.4618138514439702
+      ],
+      "process-minus-given/population-GP": [
+        -0.3849172019241551,
+        -1.775478490643607,
+        1.088819930432841
+      ],
+      "process-minus-given/stack-control": [
+        2.1826629676767233,
+        1.3689220464982084,
+        3.0182638057756312
+      ],
+      "process-minus-given/stack-with-diffusion": [
+        2.1392595420421245,
+        1.1704248137514626,
+        3.1770041481423323
+      ]
+    }
+  },
+  "human-exploratory": {
+    "n": 14,
+    "donors": 7,
+    "mae": {
+      "fixed/common": 2.0327380952380953,
+      "fixed/process": 2.0777407832361914,
+      "adaptive/common": 2.0396825396825395,
+      "adaptive/process": 2.3194819674092977,
+      "given/process": 5.060863285798827,
+      "given/linear": 4.471088435374149
+    },
+    "paired": {
+      "adaptive-fixed/common": [
+        0.006944444444444404,
+        -0.17559523809523814,
+        0.1916666666666666
+      ],
+      "adaptive-fixed/process": [
+        0.24174118417310628,
+        0.04494046739451239,
+        0.498795349426627
+      ],
+      "process-minus-given/linear": [
+        0.5897748504246775,
+        -1.160674320455623,
+        2.3746056360518883
+      ]
+    }
+  },
+  "allen-partial": {
+    "n": 260,
+    "donors": 141,
+    "mae": {
+      "fixed/common": 4.844925706771862,
+      "fixed/process": 5.173636816681633,
+      "adaptive/common": 4.525862672583827,
+      "adaptive/process": 5.268787737591776,
+      "given/process": 6.72400770950827,
+      "given/linear": 7.457379814134279,
+      "given/population-GP": 6.484864569952683,
+      "given/stack-control": 4.9544907657753345,
+      "given/stack-with-diffusion": 5.068001509602781
+    },
+    "paired": {
+      "adaptive-fixed/common": [
+        -0.3190630341880343,
+        -0.5981342287597741,
+        -0.06500392135484408
+      ],
+      "adaptive-fixed/process": [
+        0.09515092091014428,
+        -0.2598609951579899,
+        0.47106128472218733
+      ],
+      "process-minus-given/linear": [
+        -0.7333721046260078,
+        -1.4621306108802603,
+        -0.020478633921791764
+      ],
+      "process-minus-given/population-GP": [
+        0.2391431395555884,
+        -0.3425809789107639,
+        0.8441260990308741
+      ],
+      "process-minus-given/stack-control": [
+        1.7695169437329359,
+        1.1817587602034918,
+        2.3925744294354505
+      ],
+      "process-minus-given/stack-with-diffusion": [
+        1.6560061999054894,
+        1.0151733315269964,
+        2.319576050227438
+      ]
+    }
+  },
+  "iSteps": {
+    "n": 10,
+    "donors": 3,
+    "mae": {
+      "fixed/common": 5.844444444444444,
+      "fixed/process": 10.208027087634193,
+      "adaptive/common": 8.143518518518517,
+      "adaptive/process": 10.167925881415856,
+      "given/process": 17.0338087219412,
+      "given/linear": 10.526535947712418,
+      "given/population-GP": 9.692135298478227,
+      "given/stack-control": 7.135355597633624,
+      "given/stack-with-diffusion": 7.299262921375826
+    },
+    "paired": {
+      "adaptive-fixed/common": [
+        2.299074074074076,
+        0.39814814814814836,
+        2.8814814814814826
+      ],
+      "adaptive-fixed/process": [
+        -0.040101206218335815,
+        -0.16696031360694308,
+        0.18507090263044557
+      ],
+      "process-minus-given/linear": [
+        6.507272774228778,
+        -0.30039567801198963,
+        12.495763609101656
+      ],
+      "process-minus-given/population-GP": [
+        7.34167342346297,
+        0.39212943660095334,
+        11.597683384763682
+      ],
+      "process-minus-given/stack-control": [
+        9.898453124307576,
+        0.4495993008588197,
+        16.877947361667673
+      ],
+      "process-minus-given/stack-with-diffusion": [
+        9.734545800565371,
+        0.36777904080850465,
+        16.49057727362671
+      ]
+    }
+  }
+}

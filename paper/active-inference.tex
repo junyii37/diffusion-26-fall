@@ -1,0 +1,40 @@
+\clearpage
+\section{How many current injections buy 90\% accuracy?}
+We tested a stopping decision in a single-compartment simulator with five unknowns. Each cell had unknown sodium, potassium, leak and slow potassium conductances and an effective membrane area. The classification target was independent versus partly synchronous excitatory and inhibitory input. A common first pulse delivered $+360$ pA. Each of eight subsequent waveforms was available once. A method observed only the traces it requested. Each cell received a final classification, including cells that used the entire budget.
+
+A shared waveform encoder combined subthreshold spectra, voltage changes at multiple lags, phase slopes and time-window summaries. A direct supervised readout predicted the input label. A distilled diffusion readout generated 128 joint samples of the five continuous parameters and a dequantized class variable from the same representation. Both readouts had access to the same supervised encoder. The choice of the next current and the decision to stop were separate. A fixed schedule used development cells to optimize a sequence of waveforms. An adaptive schedule estimated action utilities from the responses obtained so far.
+
+We fitted the models on 4,096 cells, monitored training on 768 and fitted schedule policies on 2,048 additional cells. On 1,536 independent calibration cells, each configuration selected the least expensive threshold for which its one-sided 95\% binomial accuracy lower bound exceeded or equalled 90\%. We then scored two fresh cohorts of 2,048 cells each. All four configurations in Table~\ref{tab:active-stop} passed the lower-bound criterion in both cohorts.
+
+\begin{center}
+\begin{tabular}{llrrr}
+\toprule
+Readout & Schedule & Accuracy & Mean pulses & Mean time (s)\\
+\midrule
+Direct    & Fixed    & 91.2\% & 2.25 & 1.20\\
+Diffusion & Fixed    & 91.9\% & 2.34 & 1.25\\
+Direct    & Adaptive & 91.8\% & 2.44 & 1.30\\
+Diffusion & Adaptive & 91.8\% & 2.40 & 1.28\\
+\bottomrule
+\end{tabular}
+\end{center}
+\refstepcounter{table}\label{tab:active-stop}
+\captext{Table \thetable. All-cell accuracy and cost with a five-pulse maximum. Total time combines a 530 ms acquisition window per pulse with measured single-cell CPU processing and selection time. The hardware acquisition and switching delays remain unmeasured.}
+
+A fixed three-pulse schedule with the direct readout also yielded 91.2\% accuracy. Early stopping saved 0.75 pulses per cell [0.71, 0.79], with an accuracy difference of $-0.02$ percentage points [$-0.81,+0.76$]. Under a common deadline of 1.65 s the direct and diffusion readouts scored 91.2\% and 91.6\%; the paired difference was $+0.32$ percentage points [$-0.12,+0.76$]. With the diffusion readout, randomizing the current order reduced accuracy to 86.4\% at that deadline. Extending the maximum to nine pulses let fixed-order diffusion reach 91.5\% accuracy in 2.22 pulses on average. At 4.95 s, when all nine responses were available, direct and diffusion readouts reached 95.4\% and 95.6\%.
+
+\includegraphics[width=\linewidth]{../docs/active-inference/accuracy-time.png}
+
+\clearpage
+\section{Physical inference, short observations and transfer}
+An initial five-pulse study using a representation based on principal components missed the 90\% all-cell calibration target for diffusion, mixture density estimation, nearest-neighbor retrieval and supervised prediction. The richer representation and jointly trained encoder were evaluated on new calibration and test cells. An additional pair of fresh cohorts evaluated thresholds randomized to give exactly 90.0\% expected accuracy on the calibration sample. At that operating point direct and diffusion readouts reached 90.1\% and 89.9\%, using 1.95 and 1.91 pulses on average under the fixed schedule. These cohorts illustrate the difference between a nominal target and confirmed out-of-sample accuracy.
+
+We also calibrated simultaneous prediction sets over all five looks with one split-conformal score per calibration cell, the maximum nonconformity along its frozen adaptive trajectory. In the initial five-pulse study, the diffusion posterior reached a 90\% area interval with half-width at most 2,500 $\mu$m$^2$ in 54.8\% of test cells. Of these accepted intervals, 93.2\% covered the true area. The direct regression control reached the same width in 76.5\% of cells.
+
+\textbf{What voltage reveals.} A sustained $+1{,}080$ pA second pulse gave a mean area error of 1,389 $\mu$m$^2$, versus 4,032 under prior sampling. Slow potassium conductance error fell from 0.077 to 0.019 mS/cm$^2$. Two dedicated spike-slope features added little to the overall five-dimensional energy score over 42 waveform features. Initial charging transients reduced mean energy from 0.178 to 0.166. Across four independent Allen recordings, one of four nominal area intervals contained the soma-plus-dendrite surface from its matched SWC reconstruction. Three anatomical surface estimates were below the model's rescaled prior support. The fitted electrical area depends on the single-compartment geometry and assumed specific capacitance.
+
+\textbf{One millisecond after onset.} Causal replay used the first 0.5 ms of the response and 50 ms of pre-stimulus baseline. The complete software path returned 128 five-dimensional draws and transmitted a two-level current command over a local socket. In two series of 1,000 decisions, 80.1\% and 71.2\% reached the receiving socket within 1 ms of onset. Both series had a 95th percentile of about 1.15 ms. Early selection did not improve the two-pulse balanced task over the optimized fixed waveform on either held-out cohort.
+
+\textbf{Earlier benchmarks.} We added a full-covariance mixture density network, a rational-quadratic spline flow, heteroscedastic ABC residual adjustment and a matched non-diffusion pool. On a fresh two-dimensional benchmark, the energy score dropped from 0.01058 for the frozen one-step model to 0.01009 with residual adjustment. On seven dimensions a diffusion-containing pool scored 0.20989 versus 0.22809 for a non-diffusion pool. The original 300-step ConDiSim mixture retained the best mean score on the archived 8,192 nine-dimensional cases. A donor-trained mixture of Gaussian processes supplied an additional three-query control on five biological cohorts. Under the same interpolation decoder, adaptation improved count MAE by 0.32 spikes per cell on 260 Allen records and increased error by 2.30 on ten external iSteps recordings.
+
+Amortized adaptive design draws on \href{https://arxiv.org/abs/2103.02438}{Foster et al.} and joint policy/inference training has a close precedent in \href{https://arxiv.org/abs/2512.22999}{Bracher et al.}. Our comparisons isolate acquisition order, stopping, representation and readout under an observed-current budget. \href{https://github.com/junyii37/diffusion-26-fall/tree/main/docs/active-inference}{Protocols, archived predictions, all baselines and executable replay}.

@@ -21,6 +21,10 @@ def cases(run, old, new):
             (str(i), str(i), z["amps"], y, u)
             for i, (y, u) in enumerate(zip(z["counts"], z["units"], strict=True))
         ]
+    return {"simulation": synth, **real_cases(old, new)}
+
+
+def real_cases(old, new):
     first = [(c["cell"], c["cell"], c["x"], c["y"], None) for c in cohort(old) if not c["dev"]]
     cs, _ = allen(new, arms=("complete",))
     second = [(c.key, c.donor, c.amp, c.counts, None) for c in cs]
@@ -30,7 +34,6 @@ def cases(run, old, new):
         if abs(c["duration"] - 1) <= 0.01
     ]
     return {
-        "simulation": synth,
         "allen-original": first,
         "allen-complete": second,
         "human-exploratory": human,
