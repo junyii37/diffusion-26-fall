@@ -30,7 +30,7 @@ def gate_table():
 
 
 @njit(cache=True)
-def count_response(p, amp, table):
+def count_response(p, amp, table, bins=None):
     v = -70.0
     m, h, n, s = hh._rates(v, -60.0, 600.0)[:4]
     count = 0
@@ -44,6 +44,8 @@ def count_response(p, amp, table):
         v = inf + (v - inf) * np.exp(-DT * total)
         if tick >= 1000 and prev < -10.0 and v >= -10.0:
             count += 1
+        if bins is not None and tick >= 999 and (tick - 999) % 5 == 0:
+            bins[(tick - 999) // 400] += v / 80
         z = (v - LOW) / STEP
         i = int(np.floor(z))
         if 0 <= i < len(table) - 1:
@@ -106,10 +108,7 @@ def check_table(table):
 
 
 @torch.inference_mode()
-def forecast():
-    cells = json.loads((DOC / "recordings.json").read_text())
-    with np.load(DOC / "three-observations.npz") as data:
-        v, observed = data["voltage"], data["counts"]
+def encode(v):
     feat = np.stack([[multiscale(w.astype(float)) for w in row] for row in v])
     enc = load_encoder()
     slots = torch.tensor([0, 2, 5])
@@ -117,7 +116,15 @@ def forecast():
     mask = torch.zeros(len(v), 9, dtype=torch.bool)
     emb[:, slots] = enc.embed(torch.from_numpy(feat), slots)
     mask[:, slots] = True
-    x = enc.aggregate(emb, mask)
+    return enc, enc.aggregate(emb, mask)
+
+
+@torch.inference_mode()
+def forecast():
+    cells = json.loads((DOC / "recordings.json").read_text())
+    with np.load(DOC / "three-observations.npz") as data:
+        v, observed = data["voltage"], data["counts"]
+    enc, x = encode(v)
     out = [{} for c in cells]
     table = gate_table()
     checks = check_table(table)
@@ -154,9 +161,11 @@ def forecast():
         print(k, flush=True)
     (DOC / "real-predictions.json").write_text(
         json.dumps(
-            dict(
-                solver_checks=checks, cell_order=[c["name"] for c in cells], methods=out
-            ),
+            {
+                "solver_checks": checks,
+                "cell_order": [c["name"] for c in cells],
+                "methods": out,
+            },
             indent=2,
         )
         + "\n"
