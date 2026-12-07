@@ -19,6 +19,8 @@ SPLITS = {
     "design": (1024, 2630051),
     "test": (1024, 2630063),
     "repeat": (1024, 2630087),
+    "joint-test": (1024, 3441167),
+    "joint-repeat": (1024, 3441191),
 }
 # The first trial is separate, including when the same positive step is repeated.
 ACTIONS = np.array(
