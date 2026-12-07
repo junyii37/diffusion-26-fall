@@ -10,17 +10,22 @@ from weasyprint import HTML
 
 repo = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument(
-    "--project", action="store_true", help="render the consolidated project report"
-)
-project = parser.parse_args().project
-markdown = repo / (
-    "docs/project-report.md" if project else "docs/active-inference/README.md"
-)
+mode = parser.add_mutually_exclusive_group()
+mode.add_argument("--project", action="store_true", help="render the consolidated project report")
+mode.add_argument("--supplement", action="store_true", help="render the sample-budget supplement")
+args = parser.parse_args()
+project = args.project or args.supplement
+if args.supplement:
+    markdown = repo / "docs/sampling-supplement/README.md"
+    filename = "sampling-supplement-zh.pdf"
+elif args.project:
+    markdown = repo / "docs/project-report.md"
+    filename = "project-report-zh.pdf"
+else:
+    markdown = repo / "docs/active-inference/README.md"
+    filename = "active-inference-zh.pdf"
 source = markdown.parent
-output = (
-    repo / "paper" / ("project-report-zh.pdf" if project else "active-inference-zh.pdf")
-)
+output = repo / "paper" / filename
 markup = check_output(
     [
         "pandoc",
@@ -59,7 +64,9 @@ for picture in page.xpath(".//img"):
         caption.text = picture.get("alt")
         wrapper.append(caption)
 headings = page.xpath(".//h2")
-if project:
+if args.supplement:
+    new_pages = [h for h in headings if h.text_content().startswith(("2　", "3　", "4　"))]
+elif project:
     new_pages = [h for h in headings if h.text_content().startswith("附录")]
 else:
     for caption in page.xpath(".//figcaption"):
@@ -109,6 +116,10 @@ p:has(+ table) {break-after:avoid;margin-bottom:0}
 h2.new-page ~ p, h2.new-page ~ ul, h2.new-page ~ ol {font-size:9.6pt;line-height:1.5}
 h2.new-page ~ ul li, h2.new-page ~ ol li {margin:1.35mm 0;break-inside:avoid}
 """
+if args.supplement:
+    css += """@page { @top-right {content:'补充实验报告'} }
+    h2.new-page ~ p {font-size:10.6pt;line-height:1.62}
+    """
 title = page.find("h1").text_content()
 document = (
     f'<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><title>{title}</title>'
