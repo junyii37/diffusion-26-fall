@@ -18,18 +18,31 @@ class ResponseTransferTest(unittest.TestCase):
             amp = rng.uniform(90, 2430)
             on, off = round(duration / DT), round(15 / DT)
             current = np.r_[np.full(on, 100 * amp / p[4]), np.zeros(off + 1)]
-            v = hh._integrate(p[0], p[1], current, np.zeros(on + off), DT,
-                              -70., p[2], p[3], 600., -60., 0., -70.)
-            self.assertEqual(np.any(v >= -10.), spike(p, amp, duration))
+            v = hh._integrate(
+                p[0],
+                p[1],
+                current,
+                np.zeros(on + off),
+                DT,
+                -70.0,
+                p[2],
+                p[3],
+                600.0,
+                -60.0,
+                0.0,
+                -70.0,
+            )
+            self.assertEqual(np.any(v >= -10.0), spike(p, amp, duration))
 
     def test_hidden_observations_cannot_change_representation(self):
         from a2.active_data import ART
+
         net = load_encoder()
         order = torch.load(ART / "spectral-policy.pt", weights_only=True)["fixed"][:3]
         x = net.center.numpy()[None].copy()
-        observed = context(net, {"f":x})
+        observed = context(net, {"f": x})
         x[:, np.setdiff1d(np.arange(9), order)] = np.nan
-        np.testing.assert_array_equal(observed, context(net, {"f":x}))
+        np.testing.assert_array_equal(observed, context(net, {"f": x}))
 
 
 if __name__ == "__main__":
