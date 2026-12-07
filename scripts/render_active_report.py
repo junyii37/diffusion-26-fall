@@ -1,24 +1,35 @@
-"""Build the Chinese experiment note or project report with pandoc and WeasyPrint."""
+"""Build the experiment note with WeasyPrint or the project report with XeLaTeX."""
 
 import argparse
 from pathlib import Path
 from subprocess import check_output
 from urllib.parse import urlparse
 
-from lxml import html
-from weasyprint import HTML
-
 repo = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument(
     "--project", action="store_true", help="render the consolidated project report"
 )
-project = parser.parse_args().project
+parser.add_argument("--output", type=Path, help="override the destination PDF path")
+arguments = parser.parse_args()
+project = arguments.project
+if project:
+    from render_project_report import render
+
+    render(
+        repo / "docs/project-report.md",
+        arguments.output or repo / "paper/project-report-zh.pdf",
+    )
+    raise SystemExit(0)
+
+from lxml import html
+from weasyprint import HTML
+
 markdown = repo / (
     "docs/project-report.md" if project else "docs/active-inference/README.md"
 )
 source = markdown.parent
-output = (
+output = arguments.output or (
     repo / "paper" / ("project-report-zh.pdf" if project else "active-inference-zh.pdf")
 )
 markup = check_output(
