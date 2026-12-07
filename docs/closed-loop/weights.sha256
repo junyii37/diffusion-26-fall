@@ -1,0 +1,5 @@
+cc9f6c4f9636da25e5d853ccead90eb6e89f3ae0d229891d4da4a14c273ded5b  artifacts/closed-loop/forward.pt
+67f24021b9073df7a349934478797d69c83ea9dce3fd7c159f97adeeb9d914f4  artifacts/closed-loop/seed-71.pt
+2bf8c40156afcf7cd346d549991bcedc92f58f00bacbfc10e3cc0588365bc6d6  artifacts/closed-loop/seed-83.pt
+a5bb6f0e79938a7f4de5c9934d96c5868fcade2331eb3a1376adf486432d049a  artifacts/closed-loop/seed-97.pt
+1d668748f432a7cef8c990b2a0851c6ebc4c201fa80565922575ebd80a2f3e35  artifacts/cross-current/bank.npz
