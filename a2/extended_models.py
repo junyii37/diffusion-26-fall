@@ -45,7 +45,7 @@ def energy_batch(net, anchor, context, truth, noise, weight):
     return loss
 
 
-def fit_energy(kind, teacher_student, x, z, train, valid, seed):
+def fit_energy(kind, teacher_student, x, z, train, valid, seed, *, max_epochs=80, patience=15):
     torch.manual_seed(seed)
     net = EndpointStudent(x[train], z.size(1)) if kind == "Energy-scratch" else deepcopy(teacher_student)
     weight = WEIGHT if kind == "Energy-anchor" else 0.0
@@ -54,7 +54,7 @@ def fit_energy(kind, teacher_student, x, z, train, valid, seed):
     torch.manual_seed(seed + 1)
     val_noise = torch.randn(len(valid), 32, z.size(1))
     best, state, best_epoch = float("inf"), None, 0
-    for epoch in range(1, 81):
+    for epoch in range(1, max_epochs + 1):
         for ids in train[torch.randperm(len(train))].split(256):
             noise = torch.randn(len(ids), 8, z.size(1))
             optimizer.zero_grad()
@@ -64,7 +64,7 @@ def fit_energy(kind, teacher_student, x, z, train, valid, seed):
             val = float(energy_batch(net, teacher_student, x[valid], z[valid], val_noise, 0.0))
         if val < best:
             best, state, best_epoch = val, deepcopy(net.state_dict()), epoch
-        elif epoch - best_epoch >= 15:
+        elif epoch - best_epoch >= patience:
             break
     if state is None:
         raise ValueError("Nonfinite validation energy")
