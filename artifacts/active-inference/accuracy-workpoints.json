@@ -1,0 +1,86 @@
+{
+  "fixed/diffusion": {
+    "threshold": 0.8300000000000001,
+    "accuracy": 0.8639322916666666,
+    "lcb": 0.8487004213445511,
+    "shots": 3.904296875,
+    "calibrated": false
+  },
+  "fixed/MDN5": {
+    "threshold": 0.69,
+    "accuracy": 0.8170572916666666,
+    "lcb": 0.8000602237769396,
+    "shots": 2.978515625,
+    "calibrated": false
+  },
+  "fixed/bank": {
+    "threshold": 0.72,
+    "accuracy": 0.7415364583333334,
+    "lcb": 0.7225035336078556,
+    "shots": 3.953125,
+    "calibrated": false
+  },
+  "fixed/direct": {
+    "threshold": 0.87,
+    "accuracy": 0.8665364583333334,
+    "lcb": 0.8514174534704657,
+    "shots": 2.978515625,
+    "calibrated": false
+  },
+  "adaptive/diffusion": {
+    "threshold": 0.73,
+    "accuracy": 0.86328125,
+    "lcb": 0.8480214393498732,
+    "shots": 2.889322916666667,
+    "calibrated": false
+  },
+  "adaptive/MDN5": {
+    "threshold": 0.75,
+    "accuracy": 0.8307291666666666,
+    "lcb": 0.814199551251112,
+    "shots": 3.705078125,
+    "calibrated": false
+  },
+  "adaptive/bank": {
+    "threshold": 0.74,
+    "accuracy": 0.744140625,
+    "lcb": 0.7251646151514358,
+    "shots": 4.150390625,
+    "calibrated": false
+  },
+  "adaptive/direct": {
+    "threshold": 0.88,
+    "accuracy": 0.876953125,
+    "lcb": 0.8623040423540445,
+    "shots": 3.0813802083333335,
+    "calibrated": false
+  },
+  "random/diffusion": {
+    "threshold": 0.88,
+    "accuracy": 0.8359375,
+    "lcb": 0.8195955208407442,
+    "shots": 4.569661458333334,
+    "calibrated": false
+  },
+  "random/MDN5": {
+    "threshold": 0.72,
+    "accuracy": 0.79296875,
+    "lcb": 0.7752287518053806,
+    "shots": 3.537109375,
+    "calibrated": false
+  },
+  "random/bank": {
+    "threshold": 0.74,
+    "accuracy": 0.7037760416666666,
+    "lcb": 0.6840090626559789,
+    "shots": 4.362630208333334,
+    "calibrated": false
+  },
+  "random/direct": {
+    "threshold": 0.88,
+    "accuracy": 0.8346354166666666,
+    "lcb": 0.8182460135638476,
+    "shots": 3.5084635416666665,
+    "calibrated": false
+  }
+}
