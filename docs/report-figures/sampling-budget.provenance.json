@@ -1,0 +1,236 @@
+{
+  "source": "docs/sampling-supplement/budgets.csv",
+  "source_sha256": "feed484a167c926d53348c772ffd40532c297c3a8f95e5203ccb87c94a2e943d",
+  "renderer": "scripts/plot_project_results.py",
+  "operation": "Render archived CSV values; no new simulation, timing, training, or statistical fitting.",
+  "panels": {
+    "a": {
+      "x_column": "samples",
+      "x_scale": "log base 2",
+      "y_column": "brier_5"
+    },
+    "b": {
+      "x_column": "total_ms",
+      "x_scale": "linear",
+      "y_column": "brier_5"
+    }
+  },
+  "selection": "Five distribution methods; K = 8, 16, 32, 64, 128. The point-estimate row is not part of a sample-budget curve.",
+  "brier_definition": "Archived pooled mean Brier at 5 ms, 810 pA, over two cohorts of 2,048 cells; averages the scores of disjoint K-sample blocks from each 128-sample archive.",
+  "timing_definition": "Archived single-thread CPU p50 total_ms: cached-feature encoding, generation of K parameter samples, and replay of all K samples at each of the three stimuli. Voltage acquisition and waveform-feature precomputation are excluded.",
+  "uncertainty": "The curves show archived point estimates. Confidence intervals are available in the source CSV but are not drawn.",
+  "styles": [
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "marker": "o",
+      "color": "#b96933",
+      "linestyle": "-"
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "marker": "s",
+      "color": "#6f7782",
+      "linestyle": "--"
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "marker": "^",
+      "color": "#4d8668",
+      "linestyle": "-"
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "marker": "D",
+      "color": "#80709a",
+      "linestyle": "-"
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "marker": "v",
+      "color": "#3e7397",
+      "linestyle": "-"
+    }
+  ],
+  "values": [
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "samples": 8,
+      "brier_5": 0.07541418075561523,
+      "total_ms": 1.2956050000000001
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "samples": 16,
+      "brier_5": 0.07130575180053711,
+      "total_ms": 2.0762755
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "samples": 32,
+      "brier_5": 0.06924223899841309,
+      "total_ms": 3.8447595000000003
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "samples": 64,
+      "brier_5": 0.06814485788345337,
+      "total_ms": 6.968701
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "samples": 128,
+      "brier_5": 0.06761753559112549,
+      "total_ms": 13.526902499999998
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "samples": 8,
+      "brier_5": 0.07622694969177246,
+      "total_ms": 1.2450315
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "samples": 16,
+      "brier_5": 0.07142841815948486,
+      "total_ms": 2.0224755
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "samples": 32,
+      "brier_5": 0.06900268793106079,
+      "total_ms": 3.3298165
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "samples": 64,
+      "brier_5": 0.06781020760536194,
+      "total_ms": 6.491877000000001
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "samples": 128,
+      "brier_5": 0.06720100343227386,
+      "total_ms": 12.1456375
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "samples": 8,
+      "brier_5": 0.07632756233215332,
+      "total_ms": 1.24279
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "samples": 16,
+      "brier_5": 0.0710676908493042,
+      "total_ms": 2.0599805
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "samples": 32,
+      "brier_5": 0.0683860182762146,
+      "total_ms": 3.6977260000000003
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "samples": 64,
+      "brier_5": 0.06704255938529968,
+      "total_ms": 6.9916184999999995
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "samples": 128,
+      "brier_5": 0.06633265316486359,
+      "total_ms": 13.7315145
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "samples": 8,
+      "brier_5": 0.07439351081848145,
+      "total_ms": 1.343187
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "samples": 16,
+      "brier_5": 0.06927621364593506,
+      "total_ms": 2.171475
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "samples": 32,
+      "brier_5": 0.06668597459793091,
+      "total_ms": 3.8566244999999997
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "samples": 64,
+      "brier_5": 0.06536975502967834,
+      "total_ms": 6.954914499999999
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "samples": 128,
+      "brier_5": 0.06471388041973114,
+      "total_ms": 13.731585500000001
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "samples": 8,
+      "brier_5": 0.07315278053283691,
+      "total_ms": 3.462429
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "samples": 16,
+      "brier_5": 0.06869781017303467,
+      "total_ms": 4.37046
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "samples": 32,
+      "brier_5": 0.06652873754501343,
+      "total_ms": 6.075603
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "samples": 64,
+      "brier_5": 0.0653705894947052,
+      "total_ms": 9.688889
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "samples": 128,
+      "brier_5": 0.06481803953647614,
+      "total_ms": 16.706228
+    }
+  ]
+}

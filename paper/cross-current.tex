@@ -36,7 +36,7 @@ for Cross-Stimulus Neural Prediction}\par
 \end{center}
 
 \begin{abstract}
-Several combinations of neuronal parameters can explain the voltage recorded under a small set of stimuli. A distribution over these parameters provides a reusable representation: the same samples can be simulated under a new current to estimate its probability of eliciting a spike. We study a one-step implementation built from a conditional diffusion teacher, endpoint distillation, and energy-score refinement on known simulation parameters. Across 4,096 held-out simulated cells, its Brier score on a prespecified 5 ms pulse is 0.0678, compared with 0.0947 for a point estimate and 0.0656 for a conditional flow. A residual ensemble also reaches 0.0675, locating the predictive benefit in retaining parameter uncertainty. Generating 128 samples from cached waveform features takes 0.44 ms on one CPU thread, compared with 3.46 ms for the flow; including three forward-prediction queries gives 7.92 and 10.82 ms. A five-seed ablation finds similar event-prediction scores when the one-step generator is trained without a teacher. Real recordings expose a different constraint: on 44 cells, the model predicts the high incidence of firing after 50 ms pulses, but predicts 81.9\% of responses to have fired by 5 ms, compared with 4.5\% observed. These experiments establish a fast implementation of reusable probabilistic parameter inference and show why its reliability must be assessed through both firing events and their timing.
+Several combinations of neuronal parameters can explain voltage recorded under a small set of stimuli. A distribution over these parameters provides a reusable representation: the same samples can be simulated under new currents to estimate their probabilities of eliciting a spike. We evaluate a one-step sampler trained by conditional diffusion distillation and energy-score refinement. Across 4,096 held-out simulated cells, its Brier score on a prespecified 5 ms pulse is 0.0678, compared with 0.0947 for a point estimate. A 40-stimulus grid on 1,024 of these cells extends the comparison across current amplitude and pulse duration; the largest absolute gains occur at intermediate firing rates. Residual ensembles and other density models achieve similar gains. Increasing the student's sample count from 32 to 128 improves the primary Brier score by 0.0016 while increasing complete three-query time from 3.84 to 13.53 ms. Direct training without a diffusion teacher gives similar five-parameter prediction scores. Recorded neurons expose a different constraint: after 50 ms pulses, the model predicts 81.9\% of responses to have fired by 5 ms, compared with 4.5\% observed. The study establishes a fast implementation of reusable probabilistic parameter inference, quantifies its sampling budget, and identifies a timing mismatch that endpoint event scores largely conceal.
 \end{abstract}
 
 \section{Introduction}
@@ -47,9 +47,9 @@ A parameter distribution has a practical role in this setting. After observing a
 
 Simulation-based inference (SBI) learns this inverse mapping from pairs of simulated parameters and observations. Neural density estimation has already been used to fit mechanistic models of neural dynamics~\cite{goncalves}. Conditional score modeling and neural posterior score estimation provide diffusion-based posterior samplers~\cite{geffner,sharrock}; ConDiSim (Conditional Diffusion Models for Simulation-Based Inference) includes Hodgkin--Huxley parameter inference among its applications~\cite{condisim}. Fast posterior sampling also has direct precedents: consistency models for posterior estimation (CMPE) learn few-step conditional samplers~\cite{cmpe}. Energy-score training of generative posterior models is established in likelihood-free inference~\cite{pacchiardi}, using proper scoring rules for distributions~\cite{gneiting}.
 
-Our project combines these ingredients in a small, reproducible neuronal prediction study. A conditional diffusion model supplies a 32-step teacher. An endpoint student learns its noise-to-parameter map and is then refined using the parameters that generated the training recordings. This construction lets us examine three questions. First, does retaining a parameter distribution improve predictions for new stimuli? Second, what accuracy and computational cost does the one-step implementation achieve, and what contribution comes from teacher initialization? Third, how do the conclusions change on biological recordings, where the simulator is an approximation to the cell?
+Our project combines these ingredients in a neuronal prediction study. A conditional diffusion model supplies a 32-step teacher. An endpoint student learns its noise-to-parameter map and is then refined using the parameters that generated the training recordings. We evaluate three prespecified pulse queries, extend the frozen sampler to a 40-stimulus grid, and vary the number of samples used for prediction. These experiments address three questions: does retaining a parameter distribution improve predictions for new stimuli; how do sampling budget and teacher initialization affect accuracy and cost; and how do the conclusions change on biological recordings?
 
-The results separate these questions. In simulation, parameter ensembles improve probability estimates over a single parameter vector, and one-step sampling is substantially faster than the tested conditional flow. Residual and mixture models provide competitive probability estimates, while teacher initialization has task-dependent effects. On recorded neurons, event prediction alone can conceal a large error in the timing of the response. The main contribution is this connected evaluation of parameter uncertainty, one-step computation, and cross-stimulus reliability.
+Parameter ensembles improve simulated event probabilities over a single parameter vector, particularly in absolute error at stimuli with intermediate population firing rates. One-step readout is faster than the tested conditional flow, but forward simulation dominates the full prediction cost as the sample count grows. Residual and mixture models remain competitive. Teacher initialization helps in a separate two-conductance benchmark and provides no corresponding gain in the five-parameter task. On recorded neurons, event prediction alone conceals a large timing error. The contribution is this evaluation of parameter uncertainty, computation, and cross-stimulus reliability.
 
 \section{Method}
 \label{sec:method}
@@ -104,7 +104,7 @@ For a new current $I_*$, the simulator generates a voltage response $V(\theta,I_
 \qquad \theta^{(k)}\sim q(\theta\mid E(\mathcal D)).
 \label{eq:predict}
 \end{equation}
-The same $K=64$ parameter vectors are reused for every candidate stimulus. We draw 128 joint samples in total, use all of them for the auxiliary synchrony probability, and take the first 64 intrinsic-parameter vectors for forward prediction.
+The same parameter vectors are reused for every candidate stimulus. The original three-pulse comparison and the stimulus grid use $K=64$. The original experiment draws 128 joint samples for an auxiliary synchrony estimate and takes the first 64 intrinsic-parameter vectors for replay. The budget study evaluates $K\in\{8,16,32,64,128\}$. Its error estimates use blocks of a 128-sample bank, while timed calls generate and replay exactly $K$ vectors.
 
 The simulated query starts from a common resting state with background synaptic input and observation noise switched off. Its outcome is deterministic given the true intrinsic parameters. Consequently, the probability in Eq.~\eqref{eq:predict} represents uncertainty about those parameters after observing the three noisy recordings. No additional recording from the test cell is used for a query. A new stimulus still incurs forward-simulation cost, even though the inverse model and parameter samples are reused.
 
@@ -117,7 +117,9 @@ The simulated query starts from a common resting state with background synaptic 
 
 \textbf{Metrics and replication.} The primary metric is the Brier score, $N^{-1}\sum_i(\widehat p_i-y_i)^2$, with lower values indicating more accurate probabilities. We also report accuracy at a 0.5 threshold, empirical event frequencies by predicted probability, and paired differences between methods. Main comparison tables use the original frozen models evaluated on both confirmation cohorts; a separate teacher ablation retrains five generator seeds. Paired bootstrap intervals resample cells, averaging fixed-seed losses within a cell where applicable. Thus they describe test-population uncertainty conditional on those trained models.
 
-\textbf{Computational measurement.} Batch-one latency is measured on a single CPU thread after 20 warm-up cases, interleaving methods over 128 validation cells. The timed readout starts from cached waveform features and includes neural encoding and parameter generation. The complete prediction interval additionally includes the three sets of forward simulations. Raw voltage-feature extraction, recording acquisition, and offline training are outside both intervals.
+\textbf{Frozen-model extensions.} The sample-budget experiment uses the same two evaluation cohorts and the original seed-71 weights, including a matched scratch-trained student. For each cell, a bank of 128 samples is partitioned into disjoint blocks of size $K$; each block yields its own event probability and loss, and the losses are averaged. The stimulus grid uses 512 randomly selected cells from each existing cohort. Eight amplitudes from 135 to 2,430 pA and five durations from 1 to 20 ms form 40 combinations, including the original three queries. One collection of 64 parameters per cell predicts the whole grid. Protocols fix the budgets, grid, and subset seeds before these supplementary results are computed.
+
+\textbf{Computational measurement.} Batch-one latency is measured on one central processing unit (CPU) thread after 20 warm-up cases, interleaving method--budget pairs over 128 validation cells. Readout starts from cached waveform features and includes neural encoding and generation of $K$ parameter vectors. Complete prediction additionally replays all $K$ vectors under each of the three original pulses. Raw feature extraction, recording acquisition, and offline training are outside both intervals.
 
 \textbf{Biological recordings.} The amplitude-transfer study uses 10 iSteps cells and 180 held-out responses. Each cell supplies three long-step recordings at $+100$, $-100$, and $+300$ pA. The duration-transfer study uses 44 juvenile rat cortical cells from the archive of Reva, R\"ossert and colleagues~\cite{reva}: three long recordings per cell condition predictions for 1,142 responses to 50 ms pulses; 35 cells also supply a positive 3.5 ms pulse. The frozen encoder accepts these measured subsets through its stimulus mask. Predictions are archived before the held-out voltage is read for scoring. Errors are averaged within each cell and then equally across cells. Appendices~\ref{app:amplitude} and~\ref{app:duration} specify the recording protocols. Appendix~\ref{app:reproducibility} links each analysis to its data, weights, results, and reproduction commands.
 
@@ -151,22 +153,35 @@ This improvement concerns the probabilities assigned to outcomes. At a threshold
 
 A matched residual control helps identify the source of this benefit. Keeping the same regression network and adding validation residuals reduces the primary Brier score to 0.0675. The MDN and conditional flow also yield low probability errors, at 0.0651 and 0.0656. These results support representing multiple plausible parameter vectors for the prediction task. They also show that this benefit is available through several conditional sampling models.
 
-We further permute the five coordinates independently within each cell's 64 student samples. The operation preserves every empirical marginal while changing parameter pairings. The primary Brier score becomes 0.0680, close to the original 0.0678. This particular event query is therefore relatively insensitive to the dependence structure removed by the permutation. The joint-distribution checks in Appendix~\ref{app:posterior-two} assess information that this event query may not reveal.
-
-\subsection{One-step generation reduces sampling cost; teacher gains depend on the target}
-
-Figure~\ref{fig:cost} compares prediction error and computational cost. Encoding the cached features and drawing 128 samples takes a median of 0.435 ms, versus 3.458 ms for the conditional flow. The ratio is 7.95. The complete three-query prediction takes 7.918 and 10.821 ms, respectively: a 1.37-fold speed ratio, or a 26.8\% reduction in elapsed time. Forward simulation accounts for much of the remaining computation. Appendix~\ref{app:timing} reports the full timing comparison, including MDN and residual-ensemble costs of 7.752 and 7.772 ms.
+The grid tests whether this benefit extends beyond the three chosen pulses. With weights and parameter samples fixed, the student predicts all 40 amplitude--duration combinations for 1,024 cells. Figure~\ref{fig:grid} shows that its largest absolute improvements occur at intermediate firing rates. Using the prespecified 20\%--80\% empirical firing-rate definition, nine combinations form this transition region: their mean Brier score is 0.0929 for the point estimate and 0.0657 for the student, a paired difference of $-0.0272$ (95\% interval $[-0.0318,-0.0226]$). The residual, MDN, and flow scores in this region are 0.0687, 0.0653, and 0.0638. Thus several ways of retaining parameter uncertainty support the wider stimulus comparison. Appendix~\ref{app:grid} gives the fixed grid, descriptive region definitions, and complete results.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.96\linewidth]{../docs/report-figures/probability-cost.pdf}
-\caption{Prediction error against computational cost in the main simulation task. Both panels use the held-out 5 ms Brier score on the vertical axis. Left: encoding cached waveform features and generating the output. Right: the same readout plus all three forward-prediction queries. Recording acquisition and raw feature extraction are excluded. The point estimate replays one parameter vector per query; ensembles replay 64. The hollow target-specific classifier additionally receives query-response labels during training.}
+\includegraphics[width=0.96\linewidth]{../docs/report-figures/stimulus-grid.pdf}
+\caption{Reusing the same 64 parameter samples across 40 simulated stimuli. Left: firing frequency from the true parameters of 1,024 cells. Right: student-minus-point Brier difference; negative values favor the student. Markers identify combinations with an observed firing rate between 20\% and 80\%. Both panels use the same randomly selected subsets of the original two cohorts.}
+\label{fig:grid}
+\end{figure}
+
+We further permute the five coordinates independently within each cell's 64 student samples. The operation preserves every empirical marginal while changing parameter pairings. The primary Brier score becomes 0.0680, close to the original 0.0678 (Appendix~\ref{app:query-controls}). This event query is relatively insensitive to the dependence structure removed by the permutation. The joint-distribution checks in Appendix~\ref{app:posterior-two} assess information that it may not reveal.
+
+\subsection{Sampling budget, computational cost, and teacher initialization}
+
+Figure~\ref{fig:cost} measures how the number of replayed parameters changes probability error and cost. Increasing the student's sample count from 8 to 32 lowers the primary Brier score from 0.0754 to 0.0692, while complete three-query time rises from 1.30 to 3.84 ms. At 128 samples, the score is 0.0676 and the cost is 13.53 ms: an additional 0.0016 reduction in Brier for about 3.5 times the computation. For independent samples with firing probability $p$, Monte Carlo variance is $p(1-p)/K$, explaining the diminishing contribution of additional draws. Other errors in the inferred parameter distribution remain as $K$ increases.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{../docs/report-figures/sampling-budget.pdf}
+\caption{Sample budget and complete prediction cost for five frozen samplers. Each timed call generates and replays exactly $K\in\{8,16,32,64,128\}$ parameter vectors under all three primary pulses. Brier scores average the losses of disjoint $K$-sample blocks from a 128-sample bank, pooled over 4,096 cells. Timing uses 128 validation cells after warm-up and excludes acquisition and raw feature extraction. Both students use their original seed-71 weights.}
 \label{fig:cost}
 \end{figure}
 
-To isolate teacher initialization, we fix the encoder, generator architecture, simulation pairs, refinement objective, batch ordering, and evaluation noise. We compare distillation followed by refinement with the same generator trained from its matched random initialization, and with a longer training budget for that initialization. Across five training seeds, the mean primary Brier scores are 0.06758, 0.06717, and 0.06726. The distilled-minus-scratch differences are $+0.00023$ (95\% interval $[-0.00119,+0.00166]$) and $+0.00058$ ($[-0.00089,+0.00218]$) in the two cohorts. These cohort-wise contrasts (Appendix~\ref{app:teacher}) show that direct energy-score training of the same architecture attains similar downstream probability accuracy.
+A fast parameter readout does not by itself determine the best complete predictor. At $K=64$, the student and flow readouts take 0.418 and 2.863 ms, but complete prediction takes 6.969 and 9.689 ms. Forward simulation absorbs much of the readout difference. The MDN at $K=32$ reaches a Brier score of 0.0667 in 3.86 ms, compared with the student's 0.0692 in 3.84 ms. The scratch student and residual ensemble also have comparable costs. Appendix~\ref{app:timing} reports every budget and explains why block-averaged scores differ slightly from the single 64-sample collection in Table~\ref{tab:query}.
 
-The posterior benchmark gives complementary evidence. In a separately trained two-conductance task, the endpoint student reproduces the teacher's distribution-level error while reducing the time for 256 draws from 26.47 to 0.26 ms. Subsequent energy refinement improves the score from 0.0254 to 0.0104, compared with 0.0182 for a generator trained from scratch. A classifier distinguishing simulator-generated observation--parameter pairs from model-generated pairs has accuracy 62.3\% for the endpoint student and 52.6\% after refinement, where chance is 50\%. The refined model still overcovers its nominal 90\% intervals. These joint-distribution gains address a different target from the five-parameter event query. Appendices~\ref{app:bimodal} and~\ref{app:higher-dimensional} extend the checks to an exact bimodal reference and additional unknown parameters.
+A supplementary selection rule fixes a primary Brier target of 0.070, chooses each method's fastest qualifying budget on the first cohort, and checks it on the second. All five methods select $K=16$ and exceed the target on the second cohort. This rule therefore identifies no qualifying fastest method; the full results are in Appendix~\ref{app:timing}.
+
+To isolate teacher initialization, we fix the encoder, generator architecture, simulation pairs, refinement objective, batch ordering, and evaluation noise. Across five training seeds, the mean primary Brier scores are 0.06758 for distillation followed by refinement, 0.06717 for matched scratch training, and 0.06726 with a longer scratch budget. The distilled-minus-scratch differences are $+0.00023$ (95\% interval $[-0.00119,+0.00166]$) and $+0.00058$ ($[-0.00089,+0.00218]$) in the two cohorts. Five-parameter energy scores are also slightly lower for scratch training (Appendix~\ref{app:teacher}). Thus this task gives no corresponding advantage from teacher initialization in either prediction error or the parameter-distribution score.
+
+The separately trained two-conductance benchmark gives complementary evidence. Its endpoint student preserves the teacher's energy score while reducing the time for 256 draws from 26.47 to 0.26 ms. Refinement improves the score from 0.0254 to 0.0104, compared with 0.0182 for scratch training. A classifier distinguishing simulator-generated observation--parameter pairs from model-generated pairs falls from 62.3\% accuracy for the endpoint student to 52.6\% after refinement, where chance is 50\%. Nominal 90\% intervals still overcover. Teacher initialization therefore behaves differently across these two inference problems and training settings. Appendices~\ref{app:posterior-two} and~\ref{app:bimodal} report the full distribution checks and an exact bimodal reference.
 
 \subsection{Recorded neurons reveal different errors in events and timing}
 
@@ -194,25 +209,25 @@ Point estimate + residuals & 0.0572 & 0.2473\\
 \label{tab:real-events}
 \end{table}
 
-\textbf{First-spike timing.} The high event incidence motivates a further question: does the inferred cell fire at the right time? We compute first-spike predictions from the same parameter samples and archive them before extracting the corresponding times from held-out voltages. This timing analysis was added after inspecting the endpoint event results.
+\textbf{First-spike timing.} The high event incidence motivates a further question: does the inferred cell fire at the right time? We compute first-spike predictions from the same parameter samples and archive them before extracting the corresponding times from held-out voltages. This timing analysis was added after inspecting the endpoint event results (Appendix~\ref{app:first-spike}).
 
-Figure~\ref{fig:time} shows that the cumulative predicted and observed firing fractions follow different trajectories. On the 50 ms pulses, the student predicts 81.9\% of sweeps to have fired by 5 ms, compared with 4.5\% observed. At 10 ms, the fractions are 95.1\% and 44.1\%. They approach one another only later in the observation window. With non-firing responses censored at the window end, first-spike time has a mean absolute error of 12.34 ms for the student, 12.03 ms for the flow, and 9.95 ms for the residual ensemble. Endpoint event scores alone conceal this systematic early firing. Appendix~\ref{app:response-curves} complements these waveform tests with separately trained count-based models on other recorded-cell cohorts.
+Figure~\ref{fig:time} shows that the cumulative predicted and observed firing fractions follow different trajectories. On the 50 ms pulses, the student predicts 81.9\% of sweeps to have fired by 5 ms, compared with 4.5\% observed. At 10 ms, the fractions are 95.1\% and 44.1\%. They approach one another only later in the observation window. With non-firing times capped at the window end, first-spike time has a mean absolute error of 12.34 ms for the student, 12.03 ms for the flow, and 9.95 ms for the residual ensemble. Endpoint event scores alone conceal this systematic early firing.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.96\linewidth]{../docs/cross-waveform/first-spike.png}
-\caption{Cumulative incidence of the first spike on recorded cells, averaged equally across cells. Left: 50 ms pulses in 44 cells. Right: 3.5 ms pulses in 35 cells. Black is observed; solid orange is the one-step student; dashed orange uses an exploratory current-gain correction fitted to the three observed traces; green is the residual ensemble. Vertical dotted lines indicate pulse offset. The gain analysis followed the timing diagnosis; its protocol and results are given in Appendix~\ref{app:duration}.}
+\caption{Cumulative incidence of the first spike on recorded cells, averaged equally across cells. Left: 50 ms pulses in 44 cells. Right: 3.5 ms pulses in 35 cells. Black is observed; solid orange is the one-step student; dashed orange uses an exploratory current-gain correction fitted to the three observed traces; green is the residual ensemble. Vertical dotted lines indicate pulse offset. The gain analysis followed the timing diagnosis; its protocol and results are given in Appendix~\ref{app:first-spike}.}
 \label{fig:time}
 \end{figure}
 
 \FloatBarrier
 \section{Discussion and conclusion}
 
-A collection inferred from three recordings can be reused under new stimuli, producing more informative probabilities than the binary replay of a point estimate. On the three simulated queries studied here, the one-step student's probability errors lie near those of the tested conditional flow, with a smaller readout cost. Forward simulation limits the reduction in total prediction time, and residual and mixture models have similar costs. Appendix~\ref{app:sequential} examines the complementary contribution of stimulus acquisition and early stopping.
+A parameter collection inferred from three recordings supports multiple new stimulus queries. The original three-pulse comparison and the 40-stimulus grid show that retaining parameter uncertainty improves probability estimates over binary replay of a point estimate, with the largest absolute improvements at intermediate firing rates. Residual ensembles, the MDN, and the flow obtain similar benefits, so the practical choice also depends on their computational costs.
 
-Teacher initialization improves full parameter-distribution scores in the two-conductance benchmark, while direct energy-score training reaches similar event-prediction accuracy in the five-parameter task. This task dependence makes it useful to assess the sampled distribution and its downstream predictions separately.
+The sample-budget experiment makes this tradeoff explicit. One-step generation is inexpensive relative to forward replay, and extra samples give diminishing accuracy gains. A smaller MDN ensemble can match or improve the student's probability error at similar complete cost. Teacher initialization improves distribution scores in the two-conductance benchmark but gives no comparable benefit in the five-parameter task, even under a parameter-distribution metric. These results support reusable probabilistic inference and make the choice of sampler depend on the prediction task and computational budget.
 
-On recorded neurons, simulator fidelity becomes the central constraint. Interpolation performs well across current amplitudes, and short-pulse event scores change little when parameters are reassigned across cells. First-spike times expose a systematic mismatch that final events largely hide. A posterior under a simplified simulator represents parameter uncertainty within that model, while cross-stimulus observations test whether the model captures the cell's response. Joint assessment of event probabilities and timing makes both aspects of reliability visible.
+On recorded neurons, simulator fidelity is a central constraint. Interpolation performs well across current amplitudes, and short-pulse event scores change little when parameters are reassigned across cells. First-spike times expose a systematic mismatch that final events largely hide. A posterior under a simplified simulator represents parameter uncertainty within that model; cross-stimulus observations test whether its dynamics describe the cell. Joint assessment of event probabilities and timing makes both aspects of reliability visible.
 
 \clearpage
 \begin{thebibliography}{10}\small\setlength{\itemsep}{2pt}
@@ -225,7 +240,6 @@ On recorded neurons, simulator fidelity becomes the central constraint. Interpol
 \bibitem{gneiting} T. Gneiting and A. E. Raftery. Strictly proper scoring rules, prediction, and estimation. \emph{Journal of the American Statistical Association}, 102:359--378, 2007. \href{https://doi.org/10.1198/016214506000001437}{Article}.
 \bibitem{reva} M. Reva, C. R\"ossert, et al. A universal workflow for creation, validation, and generalization of detailed neuronal models. \emph{Patterns}, 4:100855, 2023. \href{https://doi.org/10.1016/j.patter.2023.100855}{Article}; \href{https://github.com/BlueBrain/SSCxEModelExamples/tree/f19bf232a4ae6bd1c7499b2d60cfea932cf8c5c5/feature_extraction/input-traces}{fixed data archive}.
 \bibitem{isteps} iSteps electrophysiology archive, revision \texttt{3bf3e38}. \href{https://github.com/garrettscarpa/iSteps/tree/3bf3e38637dd38875b5c94b2b5526053b5cd6f17}{Data}.
-\bibitem{howard} D. Howard et al. An in vitro whole-cell electrophysiology dataset of human cortical neurons. \emph{GigaScience}, 2022. \href{https://doi.org/10.1093/gigascience/giac108}{Article}; \href{https://doi.org/10.48324/dandi.000293/0.220708.1652}{DANDI 000293}.
 \end{thebibliography}
 
 \clearpage
@@ -269,7 +283,7 @@ Encoder training uses binary cross-entropy for the synchrony label, twice the me
 
 Eight masked context views per cell train the posterior models. The NPSE teacher uses a three-layer score network with 64 hidden features, Adam with learning rate $7\times10^{-4}$, batch size 256, and 60 epochs with validation selection. Endpoint distillation uses 4,096 training contexts and 640 validation contexts, eight noise vectors per context, 32 teacher integration steps, and 32 student-training epochs. The student is optimized with Adam at $10^{-3}$. Energy refinement uses all training views, Adam at $5\times10^{-4}$, batch size 256, and an 80-epoch cap with patience 15. Its objective is evaluated in latent normal coordinates. The longer scratch ablation uses a 112-epoch cap and patience 47.
 
-The MDN has five full-covariance Gaussian components in the same latent coordinates. The flow uses a conditional rational-quadratic spline density. Both receive the frozen 64-dimensional context. The residual ensemble uses complete five-dimensional residual vectors from validation cells in latent coordinates, thereby retaining the empirical residual dependencies. The student, MDN, and flow estimate synchrony probability as $(n_{\mathrm{sync}}+0.5)/129$ from 128 draws. The point and residual models use the shared encoder's direct classification head. Event prediction uses the unsmoothed fraction of 64 forward replays.
+The MDN has five full-covariance Gaussian components in the same latent coordinates. The flow uses a conditional rational-quadratic spline density. Both receive the frozen 64-dimensional context. The residual ensemble uses complete five-dimensional residual vectors from validation cells in latent coordinates, thereby retaining the empirical residual dependencies. The student, MDN, and flow estimate synchrony probability as $(n_{\mathrm{sync}}+0.5)/129$ from 128 draws. The point and residual models use the shared encoder's direct classification head. Event prediction uses the unsmoothed fraction of $K$ forward replays; the original main comparison and grid use $K=64$.
 \par{\small\repo{a2/spectral_fit.py}{Encoder and posterior training}; \repo{a2/models.py}{endpoint student}; \repo{a2/extended_models.py}{energy refinement}; \repo{a2/response_transfer.py}{comparators}.}\par
 
 \section{Posterior-distribution benchmarks}
@@ -310,65 +324,137 @@ The refined student's energy-score improvement over the endpoint student is $-0.
 
 In the analytic task, $z\sim\mathcal N(0,I)$ and $x=(s z_1,z_2)+\eta$, where $s\in\{-1,+1\}$ is equiprobable and $\eta\sim\mathcal N(0,0.3^2I)$. The exact posterior has two equally weighted Gaussian components. Across 1,152 test observations, the sliced one-dimensional Wasserstein errors are 0.0682 for the five-component MDN, 0.0730 for the refined student, 0.0969 for the teacher, and 0.1096 for scratch training. Two independent exact samples give 0.0589 at the same finite sample size. Although refinement improves the overall distance, its error in probability assigned to the low-density region between modes is 0.0174, compared with 0.0089 for the teacher and 0.0009 for the MDN. The mixture baseline is well matched to this task's posterior form.
 
-\subsection{Higher-dimensional parameter inference}
-\label{app:higher-dimensional}
+\reponote{docs/extended/README.md}{Full two-conductance and analytic benchmarks, protocols, and per-seed results.}
 
-The seven-dimensional extension jointly infers three conductances and four input rates. The refined student's energy score is 0.2160, compared with 0.2218 for scratch training, 0.2299 for the flow, and 0.2503 for the teacher. Voltage constrains the difference between excitatory and inhibitory rates more tightly than their sum: mean absolute errors fall from prior values of 266 and 274 to 62 and 179 events/s, respectively. Under a new square pulse, spike-count errors are 1.45 spikes for the student, 1.55 for the flow, and 4.04 for the prior; the paired student--flow interval spans zero.
-
-A separate nine-dimensional study uses three current--count pairs to infer membrane parameters and current scaling. Across two stimulus-design populations, the lowest mean energy scores come from a 300-step ConDiSim sampler mixed with locally adjusted simulation retrieval. An initial overall-superiority criterion for the one-step mixture was not met. The one-step and 300-step mixtures take 1.35 and 98.90 ms for 128 draws. These extensions use distinct training sets and observation representations; they provide additional comparisons of distribution quality and sampling cost.
-\reponote{docs/extended/README.md}{Two-dimensional and analytic benchmarks, full tables, and protocols.}
-\reponote{docs/joint-input/README.md}{Seven-dimensional input and conductance inference.}
-\reponote{docs/frontier/README.md}{Nine-dimensional posterior comparisons and independent evaluation.}
-
-\section{Additional simulation results and teacher ablation}
+\section{Simulation controls, sampling budgets, and stimulus grid}
 \label{app:simulation}
+
+\subsection{Original queries and parameter-pairing control}
+\label{app:query-controls}
+
+The original three-query comparison uses the two 2,048-cell cohorts introduced in the background-input study. Their query outcomes are generated without changing the frozen encoder or inverse models. The target-specific classifier alone receives the three new outcomes for the training and validation cells. For the primary 5 ms query, the student-minus-point differences are $-0.03108$ (95\% interval $[-0.03969,-0.02272]$) and $-0.02280$ ($[-0.03082,-0.01496]$). Intervals use 10,000 paired cell bootstrap draws within each cohort.
+
+The coordinate-permutation control independently shuffles each of the five parameter coordinates across a cell's 64 student samples, keeping every empirical marginal unchanged. Pooled Brier scores for the 2, 5, and 10 ms queries become 0.06623, 0.06797, and 0.07235. For the primary query, student-minus-permuted differences are $-0.00080$ (95\% interval $[-0.00202,+0.00044]$) and $+0.00044$ ($[-0.00077,+0.00178]$) in the two cohorts. The control changes sample dependence, while retaining the information contained in each parameter's marginal distribution.
+\reponote{docs/response-transfer/README.md}{Original query protocol, all methods, paired comparisons, and reliability bins.}
 
 \subsection{Teacher initialization across seeds and cohorts}
 \label{app:teacher}
 
 \begin{table}[htbp]
 \centering\small
-\begin{tabular}{lrrr}
+\begin{tabular}{lrrrr}
 \toprule
-Training initialization & Cohort 1, 5 ms & Cohort 2, 5 ms & Mean synchrony accuracy\\
+& \multicolumn{2}{c}{5 ms Brier} & \multicolumn{2}{c}{Parameter energy score}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Initialization & Cohort 1 & Cohort 2 & Cohort 1 & Cohort 2\\
 \midrule
-Distilled, then refined & 0.06497 & 0.07018 & 91.6\%\\
-Random, energy-score training & 0.06474 & 0.06960 & 91.5\%\\
-Random, longer training & 0.06476 & 0.06976 & 91.5\%\\
+Distilled, then refined & 0.06497 & 0.07018 & 0.25805 & 0.25810\\
+Random, energy-score training & 0.06474 & 0.06960 & 0.25767 & 0.25731\\
+Random, longer training & 0.06476 & 0.06976 & 0.25725 & 0.25671\\
 \bottomrule
 \end{tabular}
-\caption{Teacher ablation: Brier scores averaged over five seeds in each 2,048-cell cohort. The synchrony column averages both cohorts. All arms share the encoder, data, generator architecture, and energy-refinement objective.}
+\caption{Five-seed teacher ablation, averaged within each 2,048-cell cohort. Lower is better for both scores. Energy is evaluated on the five prior-quantile parameter coordinates. The three arms share the encoder, data, architecture, and refinement objective.}
 \label{tab:teacher}
 \end{table}
 
-Seeds 71, 83, 97, 107, and 127 are paired across the three training arms. Seed 71 reproduces the original frozen student used for Table~\ref{tab:query}; the other seeds train new teachers and students from the same simulation cells. For each paired run, the scratch generator has the pre-distillation student initialization and the same normalization buffers. Refinement batches, noise, validation rules, and test noise are matched. The teacher gives a lower primary score in two of five seeds in each cohort, with no seed favoring it in both cohorts. The numerical difference between the five-seed mean and the original main-table score reflects the distinct training summaries.
+Seeds 71, 83, 97, 107, and 127 are paired across the three arms. Seed 71 reproduces the frozen student in Table~\ref{tab:query}; the other seeds train new teachers and students from the same simulation cells. Each scratch generator starts from the matched pre-distillation initialization with identical normalization buffers. Refinement batches, noise, validation rules, and evaluation noise are matched. The teacher gives a lower primary Brier score in two of five seeds in each cohort, with no seed favoring it in both cohorts. The energy-score means also provide no warm-initialization advantage in this setting. These five-seed summaries differ from the original single-seed main comparison and from the single-seed sample-budget experiment.
+\reponote{docs/claim-check/teacher.json}{All training seeds, three-query results, paired intervals, and parameter energy scores.}
 
-The class output concerns the background mechanism in the three observed traces. Under the fixed three-observation protocol, the original student and direct classifier attain 91.6\% and 91.2\% accuracy. The new-stimulus query removes that background and evaluates the five intrinsic parameters. Its labels are therefore a separate test of the reusable parameter output.
-
-\subsection{Sampling and complete prediction time}
+\subsection{Sample budget and complete prediction time}
 \label{app:timing}
 
-Table~\ref{tab:timing} includes the single-vector and target-specific predictors. They perform fewer forward operations and answer the same event questions through different representations. The target-specific classifier has the smallest complete cost because it directly predicts the three labels on which it was trained.
+The supplementary protocol freezes the original models and the seed-71 scratch student. For each cell and method, 128 draws form a common sample bank. At budget $K$, consecutive disjoint blocks of $K$ draws produce separate event probabilities. We average their squared errors within the cell before averaging cells or constructing intervals. This estimates the error of a $K$-sample predictor while using all 128 archived draws. At $K=64$, two block losses are averaged, while Table~\ref{tab:query} scores one archived 64-sample prediction per cell. The student's first block reproduces that original prediction; averaging both blocks changes its score from 0.0678 to 0.06814. The residual ensemble uses a new fixed 128-sample bank, whose first block also differs from the original 64-sample draw because the random-index array has a different shape. All budgets use the same two existing cohorts.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+Method & $K=8$ & $K=16$ & $K=32$ & $K=64$ & $K=128$\\
+\midrule
+One-step student & 0.07541 & 0.07131 & 0.06924 & 0.06814 & 0.06762\\
+Scratch student & 0.07623 & 0.07143 & 0.06900 & 0.06781 & 0.06720\\
+Point + residuals & 0.07633 & 0.07107 & 0.06839 & 0.06704 & 0.06633\\
+Mixture density network & 0.07439 & 0.06928 & 0.06669 & 0.06537 & 0.06471\\
+Conditional spline flow & 0.07315 & 0.06870 & 0.06653 & 0.06537 & 0.06482\\
+\bottomrule
+\end{tabular}
+\caption{Block-averaged 5 ms Brier scores over 4,096 cells. The point estimate uses one vector and has a score of 0.09473. The archived table also reports the 2 and 10 ms queries, cohort-specific scores, and cell-bootstrap intervals.}
+\label{tab:budgets}
+\end{table}
+
+Timing interleaves the 25 method--budget pairs and the point-estimate reference over the same 128 validation cells after 20 warm-up cells. Every call generates and replays exactly $K$ samples under all three original pulses. The computation runs on an AMD EPYC 9V74 CPU with PyTorch, Numba, and Basic Linear Algebra Subprograms (BLAS) restricted to one thread. Readout includes encoding cached features; complete time additionally includes forward simulation. Model loading, feature extraction from raw voltage, and data acquisition are excluded. Forward replay stops after a spike, so its cost also depends on the generated parameters.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+Method & $K=8$ & $K=16$ & $K=32$ & $K=64$ & $K=128$\\
+\midrule
+One-step student & 1.30 & 2.08 & 3.84 & 6.97 & 13.53\\
+Scratch student & 1.25 & 2.02 & 3.33 & 6.49 & 12.15\\
+Point + residuals & 1.24 & 2.06 & 3.70 & 6.99 & 13.73\\
+Mixture density network & 1.34 & 2.17 & 3.86 & 6.95 & 13.73\\
+Conditional spline flow & 3.46 & 4.37 & 6.08 & 9.69 & 16.71\\
+\bottomrule
+\end{tabular}
+\caption{Complete three-query median time in ms, including feature encoding, generation, and replay of exactly $K$ samples. Readout medians and 95th-percentile times are retained in the archived table. The point estimate takes 0.420 ms for three single-vector replays.}
+\label{tab:budget-time}
+\end{table}
+
+The original timing archive uses a different workload: student, MDN, and flow generate 128 joint samples, then replay only 64 per query; the residual ensemble generates 64. It is retained with that protocol and is not pooled with the present measurements. The target-specific classifier's original timing is also archived because it directly produces the three trained outputs without parameter replay.
+
+The supplementary selection rule requires a first-cohort primary Brier score at most 0.070, selects the fastest qualifying measured budget for each method, and evaluates that choice in the second cohort. Table~\ref{tab:budget-target} shows that every sampler selects $K=16$ and misses the target on the second cohort. The point estimate has no qualifying first-cohort configuration. The rule was fixed before this budget scan; both cohorts and the original 64-sample performance were already available from the main experiment.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Method & Selected $K$ & Time (ms) & Cohort 1 & Cohort 2\\
+\midrule
+One-step student & 16 & 2.08 & 0.06845 & 0.07416\\
+Scratch student & 16 & 2.02 & 0.06859 & 0.07427\\
+Point + residuals & 16 & 2.06 & 0.06967 & 0.07247\\
+Mixture density network & 16 & 2.17 & 0.06785 & 0.07070\\
+Conditional spline flow & 16 & 4.37 & 0.06694 & 0.07045\\
+\bottomrule
+\end{tabular}
+\caption{Budget selection at a fixed Brier target of 0.070. The last two columns are 5 ms Brier scores; every selected configuration exceeds the target on cohort 2. Qualification uses point estimates of the error.}
+\label{tab:budget-target}
+\end{table}
+
+Inspecting all measured budgets after both cohorts are scored, residual, MDN, and flow predictors meet the target in both cohorts at $K=32$, with complete times of 3.70, 3.86, and 6.08 ms. Scratch training does so at $K=128$ in 12.15 ms. The distilled student's second-cohort score at $K=128$ is 0.07039. This comparison describes the measured budgets after inspecting both cohorts; it is separate from the fixed selection rule above.
+\par{\small\repo{docs/sampling-supplement/protocol.md}{Supplementary protocol}; \repo{docs/sampling-supplement/budgets.csv}{all budgets and timing summaries}; \repo{docs/sampling-supplement/target.csv}{fixed-target comparison}; \repo{docs/response-transfer/timing.json}{original timing workload}.}\par
+
+\subsection{Crossing current amplitude and pulse duration}
+\label{app:grid}
+
+Eight amplitudes (135, 270, 405, 540, 810, 1,080, 1,620, and 2,430 pA) and five durations (1, 2, 5, 10, and 20 ms) form the fixed 40-query grid. Seeds 15431 and 15432 select 512 cells without replacement from each original evaluation cohort. Every method uses the same cells, true parameters, stimuli, event window, and encoded observations. Its first 64 draws are reused across all combinations; point regression supplies one vector. The three original queries are included, and their truths and student/point forecasts match the original archive exactly. The remaining 37 combinations extend the stimulus evaluation on these existing cells.
+
+The pooled true firing rate assigns each combination once to the below-20\%, 20\%--80\%, or above-80\% region. Regions are descriptive summaries of this observed grid. Each combination has equal weight within its region. A stratified paired bootstrap resamples 512 cells within each cohort 2,000 times, retaining all responses from a selected cell together. Region membership remains fixed during resampling, so the intervals describe these particular stimulus sets conditional on the fitted models. Individual grid intervals are descriptive and have no multiple-comparison adjustment.
 
 \begin{table}[htbp]
 \centering\small
 \begin{tabular}{lrrr}
 \toprule
-Method & Readout (ms) & Three queries (ms) & Forward replays\\
+Method & Below 20\% & 20\%--80\% & Above 80\%\\
 \midrule
-One-step student & 0.435 & 7.918 & $3\times64$\\
-Mixture density network & 0.559 & 7.752 & $3\times64$\\
-Conditional spline flow & 3.458 & 10.821 & $3\times64$\\
-Point estimate + residuals & 0.319 & 7.772 & $3\times64$\\
-Point estimate & 0.270 & 0.426 & $3\times1$\\
-Target-specific classifier & 0.316 & 0.316 & 0\\
+Point estimate & 0.0138 & 0.0929 & 0.0197\\
+One-step student & 0.0113 & 0.0657 & 0.0139\\
+Scratch student & 0.0118 & 0.0655 & 0.0133\\
+Point + residuals & 0.0099 & 0.0687 & 0.0144\\
+Mixture density network & 0.0107 & 0.0653 & 0.0136\\
+Conditional spline flow & 0.0103 & 0.0638 & 0.0131\\
 \bottomrule
 \end{tabular}
-\caption{Single-thread CPU median latency from 128 interleaved cases after warm-up. Readout includes encoding cached features. The student, MDN, and flow generate 128 joint samples; the residual method generates 64 parameter samples, and all ensemble query rows replay 64. Raw waveform-feature extraction and acquisition are excluded.}
-\label{tab:timing}
+\caption{Mean Brier scores in the low, intermediate, and high firing-rate regions, containing 22, 9, and 9 combinations. Each cell and each combination within a region have equal weight. The student's relative reductions from point replay are approximately 18\%, 29\%, and 30\%, respectively.}
+\label{tab:grid-regions}
 \end{table}
-\reponote{docs/response-transfer/README.md}{Three-pulse results, per-cell predictions, reliability bins, and timing.}
-\reponote{docs/claim-check/teacher.json}{Five-seed teacher ablation, paired intervals, and joint-parameter scores.}
+
+Student-minus-point mean differences are $-0.0025$, $-0.0272$, and $-0.0059$ in the three regions, with paired 95\% intervals $[-0.0037,-0.0014]$, $[-0.0318,-0.0226]$, and $[-0.0079,-0.0040]$. Thus the intermediate-rate region has the largest absolute improvement; the relative improvement in the high-rate region is similar.
+
+The student's mean error is lower in 22 combinations, identical in 17, and higher by less than $10^{-6}$ in one. At 20 ms and 405 pA, outside the original three queries, the firing rate is 43.9\% and the student-minus-point Brier difference is $-0.0428$. Table~\ref{tab:grid-regions} shows that residual, mixture, and flow models share the gain over point replay. The scratch student's transition-region score is 0.06548, close to 0.06571 for the distilled student. This extension retains one fit per method and does not add training-seed replication.
+\par{\small\repo{docs/sampling-supplement/grid.csv}{All 40 combinations and cohort-specific scores}; \repo{docs/sampling-supplement/grid-errors.png}{complete six-method maps}; \repo{docs/sampling-supplement/regions.csv}{regional summaries and intervals}; \repo{docs/sampling-supplement/README.md}{archived predictions and reproduction instructions}.}\par
+\FloatBarrier
 
 \section{Recorded-cell protocols and extended evaluation}
 \label{app:real}
@@ -394,96 +480,53 @@ Window-mean voltage MAE (mV) & 3.03 & 9.69 & 12.74\\
 
 The protocol's $+200$ pA comparison gives event scores of 0.1000 for interpolation and 0.1120 for the student. A single independently sourced eFEL cell gives 0.0532 and 0.0493 over 15 held-out currents, while its spike-count errors remain lower for interpolation (1.55 versus 9.30 spikes). The matched-layout simulation supplies the same three input levels and a 480 ms $+200$ pA query, with the same current normalization. Its two groups of 256 cells favor the student over interpolation in both event and count error; count errors are 7.10 and 6.74 for the student versus 12.21 and 12.24 for interpolation.
 
-Exploratory current-gain fitting on the three observed iSteps counts reduces the student's count error from 34.68 to 12.47 spikes, while event Brier increases from 0.1207 to 0.2386. Equal blending with interpolation gives 0.0793, with a paired interval spanning zero; choosing blend weights by leaving recording dates out gives 0.1257. These analyses illustrate the dependence of the preferred correction on the prediction target.
-\reponote{docs/claim-check/README.md}{Recorded-current inputs, archived predictions, matching controls, and exploratory corrections.}
+\reponote{docs/claim-check/README.md}{Recorded-current inputs, archived predictions, and matched-layout controls.}
 
-\subsection{Pulse durations, first-spike time, and exploratory correction}
+\subsection{Pulse durations and event incidence}
 \label{app:duration}
 
-The duration archive is fixed at revision \texttt{f19bf232}. All 44 candidate cells satisfy the long-stimulus selection rule; three distinct sweeps approximate $(+b,-b,+3b)$, where $b$ is the first positive current. The observed ratio discrepancies are below 1\%. Features use 50 ms of baseline and 480 ms after onset. When the original protocol has only 20 ms of baseline, the available pre-stimulus samples are repeated to fill the required baseline segment. Voltages receive the source's 14 mV liquid-junction correction. Current density uses the effective area rescaled by $b/360$.
+The duration archive is fixed at revision \texttt{f19bf232}. All 44 candidate cells satisfy the long-stimulus selection rule; three distinct sweeps approximate $(+b,-b,+3b)$, where $b$ is the first positive current. The observed ratio discrepancies are below 1\%. Features use 50 ms of baseline and 480 ms after onset. When the original protocol has only 20 ms of baseline, the available pre-stimulus samples are repeated to fill the required baseline segment. Voltages receive the source's 14 mV liquid-junction correction. Current density uses the effective area rescaled by $b/(360\,\mathrm{pA})$.
 
 All eligible positive 50 ms pulses are retained, giving 18--30 queries per cell and 1,142 total sweeps. The 3.5 ms analysis includes the 35 cells with a positive pulse; eight other cells have negative pulses and one lacks that protocol. The event window ends 4 ms after pulse offset. Scores weight cells equally. Recording dates, 13 in total, provide a second resampling unit; animal identities were not established for this evaluation.
 
 On 50 ms pulses, the student's mean probability is 98.89\%, while the cell-weighted event rate is 94.35\%. Its Brier difference from the flow is $-0.0043$. The 95\% interval is $[-0.0078,-0.0004]$ when resampling dates and $[-0.0104,+0.0007]$ when resampling cells. The two aggregation choices therefore give different uncertainty assessments for the same small mean difference. In the 24 cells containing both outcomes, mean within-cell area under the receiver-operating-characteristic curve is 0.700 for the student and 0.871 for the residual ensemble.
 
-The timing analysis uses a 0.25 ms grid and scores $P(\tau\leq t)$ before the end of the window, then averages over time, sweeps, and cells. Non-firing times are censored at the observation-window endpoint. On 50 ms pulses, the time-averaged Brier scores are 0.2192 for the student, 0.2205 for the flow, and 0.1643 for the residual ensemble. Corresponding first-spike absolute errors are 12.34, 12.03, and 9.95 ms. On 3.5 ms pulses, the errors are 3.41, 3.24, and 2.99 ms. Recounting real events at $-20$ or 0 mV leaves the student's 50 ms endpoint Brier score at 0.0477.
+\subsection{First-spike timing and exploratory correction}
+\label{app:first-spike}
+
+The timing analysis uses a 0.25 ms grid and scores $P(\tau\leq t)$ before the end of the window, then averages over time, sweeps, and cells. Non-firing times are capped at the observation-window endpoint. On 50 ms pulses, the time-averaged Brier scores are 0.2192 for the student, 0.2205 for the flow, and 0.1643 for the residual ensemble. Corresponding first-spike absolute errors are 12.34, 12.03, and 9.95 ms. On 3.5 ms pulses, the errors are 3.41, 3.24, and 2.99 ms. Recounting real events at $-20$ or 0 mV leaves the student's 50 ms endpoint Brier score at 0.0477.
 
 After observing the timing mismatch, we fit a multiplicative current gain using only the first 54 ms of the three observed long recordings. The selected gain minimizes time-integrated Brier over a fixed nine-value grid. The same rule is applied to all parameter samplers. For the student, 50 ms first-spike error falls to 7.90 ms and time-averaged Brier to 0.1204, while endpoint event Brier rises to 0.0890. Corrected MDN and prior-sample first-spike errors are 6.80 and 6.71 ms. The correction changes response timing in several models, and its evaluation is exploratory because its design was informed by this cohort's observed error.
 
-An additional leave-one-date-out analysis uses real short-pulse labels from other dates. Logistic models based on current strength give a 50 ms Brier score of 0.0431; adding the student score gives 0.0400; using current and measured early/full-window counts gives 0.0349. These models have access to real target-protocol labels and answer a different training-data question from the frozen transfer comparison.
-\reponote{docs/cross-waveform/README.md}{Full duration-transfer results, first-spike metrics, sensitivity checks, and calibration.}
+\reponote{docs/cross-waveform/README.md}{Full duration-transfer results, first-spike metrics, and exploratory gain correction.}
 
-\subsection{Response-curve prediction from spike counts}
-\label{app:response-curves}
 
-A separately trained nine-parameter model conditions on three current--count pairs and initializes a parameter search. On its 53-cell Allen primary cohort, diffusion initialization reduces count error relative to uniform initialization at 16 proposals (7.69 versus 11.33 spikes), while nearest-simulation initialization gives 6.70. At 96 proposals, diffusion and uniform initialization give 7.80 and 7.92. Curves retrieved from other observed cells with discrepancy correction give 3.69. A larger, independently specified 24-cell comparison gives 3.73 for a direct response-prediction ensemble and 3.91 for a response-diffusion ensemble.
-
-In the independent human archive~\cite{howard}, 14 one-second recordings from seven subjects supply 71 held-out levels. Reference-curve guidance reduces diffusion-based count error from 7.55 to 6.03 spikes, compared with 4.89 for guided simulation retrieval and 3.80 for a linear predictor. These experiments use different inverse models and observations from the five-parameter waveform study. They provide supporting evidence that fitting a mechanistic parameter representation and predicting a measured response curve are distinct evaluation targets.
-\reponote{docs/cross-current/README.md}{Earlier parameter-search and Allen response-curve studies.}
-\reponote{docs/cross-current/human/README.md}{Independent human recording evaluation and subject-level intervals.}
-
-\section{Sequential stimuli and measurement cost}
-\label{app:sequential}
-
-A separate experiment asks how many observations are needed to classify the background-input mechanism. Each method receives the same first stimulus and can stop when its class confidence crosses a calibrated threshold, with at most five trials. Fixed orders are optimized on development simulations; adaptive policies choose the next current from the observed response. A separate 1,536-cell calibration set selects operating points whose one-sided classification-accuracy bound reaches 90\%. Each simulated acquisition takes 530 ms, and total time adds measured computation.
-
-\begin{table}[htbp]
-\centering\small
-\begin{tabular}{llrrr}
-\toprule
-Readout & Stimulus order & Accuracy & Mean trials & Total time (s)\\
-\midrule
-Direct classifier & Optimized fixed & 91.2\% & 2.25 & 1.20\\
-One-step sampler & Optimized fixed & 91.9\% & 2.34 & 1.25\\
-Direct classifier & Adaptive & 91.8\% & 2.44 & 1.30\\
-One-step sampler & Adaptive & 91.8\% & 2.40 & 1.28\\
-\bottomrule
-\end{tabular}
-\caption{Sequential mechanism classification. All four configurations meet the 90\% lower-bound criterion in both confirmation cohorts. Total time contains simulated acquisition and software computation.}
-\end{table}
-
-The direct classifier with confidence-based stopping saves 0.75 trials relative to always acquiring three, at the same reported 91.2\% mean accuracy. With a fixed 1.65 s budget, optimized fixed-order student and direct readouts achieve 91.6\% and 91.2\%, while random-order student sampling achieves 86.4\%. At calibration targets matched to 90.0\% expected accuracy, two further cohorts give 1.95 trials and 90.1\% accuracy for the direct classifier, versus 1.91 and 89.9\% for the student. Acquisition time dominates the milliseconds spent drawing parameters.
-
-Stimulus preference also depends on what is to be measured. In a separate conductance-input experiment, a fixed negative second current improves synchrony classification from 78.3\% to 91.3\%; a strong sustained positive current gives the lowest conductance energy score. Under an equally weighted conductance/classification objective, adaptive waveform choice improves the loss over the optimized fixed waveform by 2.1\% and 6.2\% in two groups, with only the second paired interval below zero. A three-current response-curve study gives errors of 3.16 spikes for rolling adaptive planning and 3.13 for the optimized fixed design on an independent simulated cohort.
-
-Software replay on four recorded voltage traces uses only the pre-stimulus baseline and the first 0.5 ms after onset. Adding this 0.5 ms observation prefix to measured computation and local socket communication gives median delays of 0.94 and 0.95 ms in two sets of 1,000 runs. The proportions below 1 ms are 80.1\% and 71.2\%. Acquisition-hardware overhead was not measured.
-\reponote{docs/active-inference/README.md}{Sequential classification, stopping rules, and timing.}
-\reponote{docs/waveform-design/README.md}{Waveform choice under different measurement objectives.}
-\reponote{docs/closed-loop/README.md}{Fixed and adaptive current selection with matched prediction objectives.}
 
 \section{Reproducibility index}
 \label{app:reproducibility}
 
-The repository stores frozen weights, protocols, per-cell predictions, source manifests, and machine-readable results. Main training uses the pinned dependencies in \texttt{requirements.txt}, including Python 3.12, PyTorch 2.9.1, and \texttt{sbi} 0.26.1. Historical experiments have distinct data and model configurations. The following index identifies the materials supporting each part of this report.
+The repository stores frozen weights, protocols, per-cell predictions, source manifests, and machine-readable results. Main training uses the pinned dependencies in \texttt{requirements.txt}, including Python 3.12, PyTorch 2.9.1, and \texttt{sbi} 0.26.1.
 
 \begin{center}\small
 \begin{tabular}{p{0.25\linewidth}p{0.66\linewidth}}
 \toprule
 Report component & Repository materials\\
 \midrule
-Main simulation queries & \repo{docs/response-transfer/protocol.md}{Protocol}; \repo{docs/response-transfer/test.json}{cohort 1}; \repo{docs/response-transfer/repeat.json}{cohort 2}; \repo{docs/response-transfer/timing.json}{timing}.\\
+Main simulation queries & \repo{docs/response-transfer/protocol.md}{Protocol}; \repo{docs/response-transfer/test.json}{cohort 1}; \repo{docs/response-transfer/repeat.json}{cohort 2}; \repo{docs/response-transfer/timing.json}{original timing workload}.\\
 Teacher ablation & \repo{docs/claim-check/teacher.json}{Five-seed results}; \repo{a2/claim_teacher.py}{paired training and evaluation}.\\
 Two-parameter checks & \repo{docs/extended/hh.csv}{Full comparison}; \repo{docs/extended/analytic.csv}{analytic reference}; \repo{docs/extended/results.json}{seed-level results}.\\
 Real current amplitudes & \repo{docs/claim-check/real-scores.json}{Event and count scores}; \repo{docs/claim-check/voltage-scores.json}{voltage scores}; \repo{docs/claim-check/matched.json}{matched-layout simulation}.\\
-Real pulse durations & \repo{docs/cross-waveform/protocol.md}{Protocol}; \repo{docs/cross-waveform/scores.json}{event scores}; \repo{docs/cross-waveform/time-scores.json}{time scores}; \repo{docs/cross-waveform/gain-scores.json}{exploratory gain correction}.\\
-Sequential measurements & \repo{docs/active-inference/spectral-protocol.md}{Protocol}; \repo{docs/active-inference/operating-points.csv}{operating points}; \repo{docs/active-inference/matched-90.json}{matched-accuracy comparison}.\\
+Real pulse events & \repo{docs/cross-waveform/protocol.md}{Protocol}; \repo{docs/cross-waveform/scores.json}{event scores}.\\
+Real first-spike timing & \repo{docs/cross-waveform/time-scores.json}{Time scores}; \repo{docs/cross-waveform/gain-scores.json}{exploratory gain correction}.\\
+Sample budgets and stimulus grid & \repo{docs/sampling-supplement/protocol.md}{Protocol}; \repo{docs/sampling-supplement/budgets.csv}{budget curves}; \repo{docs/sampling-supplement/target.csv}{fixed target}; \repo{docs/sampling-supplement/grid.csv}{full grid}; \repo{docs/sampling-supplement/regions.csv}{regions}.\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-After installing the repository dependencies and obtaining the corresponding cached data or generating it from the documented simulation commands, the main evaluations can be replayed with:
+The supplementary tables and figures can be rebuilt directly from the archived per-cell counts after installing the repository dependencies:
 \begin{quote}\small\ttfamily
 export OPENBLAS\_NUM\_THREADS=1 OMP\_NUM\_THREADS=1 MKL\_NUM\_THREADS=1\\
-python -m a2.spectral\_data valid spectral-test spectral-repeat\\
-python -m a2.response\_transfer test\\
-python -m a2.response\_transfer repeat\\
-python -m a2.response\_transfer\_timing\\
-python -m a2.claim\_teacher score\\
-python -m a2.cross\_wave\_predict\\
-python -m a2.cross\_wave\_score\\
-python -m a2.cross\_wave\_time predict\\
-python -m a2.cross\_wave\_time score
+python -m a2.sampling\_summary
 \end{quote}
 
-The real-prediction commands use published observation packages and frozen model weights. Reconstructing the observation packages and scoring against raw records accesses the fixed public data sources and checks their hashes. Reproduction commands and source versions for each extension remain alongside that extension's results. Report compilation does not rerun training or change the archived experimental outputs.
 \end{document}

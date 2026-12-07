@@ -99,7 +99,9 @@ def prepare_document(document, source):
             elif title == "参考文献":
                 paginated.append({"t": "RawBlock", "c": ["latex", "\\clearpage"]})
             elif block["c"][0] == 1 and title[:1].isdigit():
-                paginated.append({"t": "RawBlock", "c": ["latex", "\\Needspace{12\\baselineskip}"]})
+                paginated.append({"t": "RawBlock", "c": ["latex", "\\FloatBarrier\n\\Needspace{12\\baselineskip}"]})
+            elif block["c"][0] == 2 and not appendix_started:
+                paginated.append({"t": "RawBlock", "c": ["latex", "\\FloatBarrier"]})
         next_is_table = index + 1 < len(blocks) and blocks[index + 1].get("t") == "Table"
         is_caption = block.get("t") == "Para" and plain_text(block).startswith("表")
         preceding_caption = (

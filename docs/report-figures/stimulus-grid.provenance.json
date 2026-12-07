@@ -1,0 +1,388 @@
+{
+  "source": "docs/sampling-supplement/grid.csv",
+  "source_sha256": "466ebb28871657d70417ae3e5d213706bda3e5e6d53ade15d45d52ff27b8acae",
+  "renderer": "scripts/plot_project_results.py",
+  "operation": "Render archived CSV values; no new simulation, timing, training, or statistical fitting.",
+  "selection": "All 40 rows with method=diffusion; no stimulus combinations omitted.",
+  "panels": {
+    "a": {
+      "value_column": "rate",
+      "color_limits": [
+        0,
+        1
+      ],
+      "display_rounding": "Nearest whole percent"
+    },
+    "b": {
+      "value_column": "delta_vs_point",
+      "color_limits": [
+        -0.045,
+        0.045
+      ],
+      "display_rounding": "Three decimal places; values below 0.0005 in magnitude display as 0.000"
+    }
+  },
+  "grid_axes": {
+    "x": [
+      135.0,
+      270.0,
+      405.0,
+      540.0,
+      810.0,
+      1080.0,
+      1620.0,
+      2430.0
+    ],
+    "x_unit": "pA",
+    "y": [
+      1.0,
+      2.0,
+      5.0,
+      10.0,
+      20.0
+    ],
+    "y_unit": "ms",
+    "spacing": "Equal categorical spacing; numeric differences are not to scale."
+  },
+  "rate_definition": "Empirical firing incidence from archived simulator truth, pooled over 512 cells from each of two cohorts.",
+  "difference_definition": "Archived Brier of the distilled-and-refined student minus Brier of the point-estimate regressor, using K=64 samples for the student.",
+  "outline_rule": "0.2 <= rate <= 0.8, applied to empirical simulator-truth incidence in each stimulus combination.",
+  "region_aggregation": "Unweighted arithmetic mean of delta_vs_point across the stimulus combinations in each incidence region, computed directly from grid.csv.",
+  "regions": {
+    "low_incidence": {
+      "stimulus_combinations": 22,
+      "mean_delta_vs_point": -0.0025440020994706588
+    },
+    "transition": {
+      "stimulus_combinations": 9,
+      "mean_delta_vs_point": -0.027168088489108615
+    },
+    "high_incidence": {
+      "stimulus_combinations": 9,
+      "mean_delta_vs_point": -0.005875984827677409
+    }
+  },
+  "uncertainty": "Per-combination confidence intervals remain in the source CSV; the heatmap and outlined cells do not encode significance.",
+  "values": [
+    {
+      "method": "diffusion",
+      "duration_ms": 1.0,
+      "current_pA": 135.0,
+      "rate": 0.0,
+      "brier": 0.0,
+      "delta_vs_point": 0.0
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 1.0,
+      "current_pA": 270.0,
+      "rate": 0.0,
+      "brier": 0.0,
+      "delta_vs_point": 0.0
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 1.0,
+      "current_pA": 405.0,
+      "rate": 0.0,
+      "brier": 0.0,
+      "delta_vs_point": 0.0
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 1.0,
+      "current_pA": 540.0,
+      "rate": 0.0,
+      "brier": 0.0,
+      "delta_vs_point": 0.0
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 1.0,
+      "current_pA": 810.0,
+      "rate": 0.0,
+      "brier": 0.0,
+      "delta_vs_point": 0.0
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 1.0,
+      "current_pA": 1080.0,
+      "rate": 0.0,
+      "brier": 0.0,
+      "delta_vs_point": 0.0
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 1.0,
+      "current_pA": 1620.0,
+      "rate": 0.009765625,
+      "brier": 0.00746607780456543,
+      "delta_vs_point": -0.0032761096954345703
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 1.0,
+      "current_pA": 2430.0,
+      "rate": 0.193359375,
+      "brier": 0.06179404258728027,
+      "delta_vs_point": -0.008518457412719727
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 2.0,
+      "current_pA": 135.0,
+      "rate": 0.0,
+      "brier": 0.0,
+      "delta_vs_point": 0.0
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 2.0,
+      "current_pA": 270.0,
+      "rate": 0.0,
+      "brier": 0.0,
+      "delta_vs_point": 0.0
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 2.0,
+      "current_pA": 405.0,
+      "rate": 0.0,
+      "brier": 0.0,
+      "delta_vs_point": 0.0
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 2.0,
+      "current_pA": 540.0,
+      "rate": 0.0,
+      "brier": 0.0,
+      "delta_vs_point": 0.0
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 2.0,
+      "current_pA": 810.0,
+      "rate": 0.0068359375,
+      "brier": 0.005326271057128906,
+      "delta_vs_point": -0.0005331039428710938
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 2.0,
+      "current_pA": 1080.0,
+      "rate": 0.080078125,
+      "brier": 0.03610396385192871,
+      "delta_vs_point": -0.007841348648071289
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 2.0,
+      "current_pA": 1620.0,
+      "rate": 0.376953125,
+      "brier": 0.05451202392578125,
+      "delta_vs_point": -0.01189422607421875
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 2.0,
+      "current_pA": 2430.0,
+      "rate": 0.779296875,
+      "brier": 0.08158469200134277,
+      "delta_vs_point": -0.03462624549865723
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 5.0,
+      "current_pA": 135.0,
+      "rate": 0.0,
+      "brier": 0.0,
+      "delta_vs_point": 0.0
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 5.0,
+      "current_pA": 270.0,
+      "rate": 0.0,
+      "brier": 0.0,
+      "delta_vs_point": 0.0
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 5.0,
+      "current_pA": 405.0,
+      "rate": 0.0185546875,
+      "brier": 0.011151552200317383,
+      "delta_vs_point": -0.002520322799682617
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 5.0,
+      "current_pA": 540.0,
+      "rate": 0.107421875,
+      "brier": 0.04511404037475586,
+      "delta_vs_point": -0.01055002212524414
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 5.0,
+      "current_pA": 810.0,
+      "rate": 0.4169921875,
+      "brier": 0.060153961181640625,
+      "delta_vs_point": -0.021877288818359375
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 5.0,
+      "current_pA": 1080.0,
+      "rate": 0.6650390625,
+      "brier": 0.07234644889831543,
+      "delta_vs_point": -0.02628636360168457
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 5.0,
+      "current_pA": 1620.0,
+      "rate": 0.97265625,
+      "brier": 0.019988059997558594,
+      "delta_vs_point": -0.005402565002441406
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 5.0,
+      "current_pA": 2430.0,
+      "rate": 1.0,
+      "brier": 0.0,
+      "delta_vs_point": 0.0
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 10.0,
+      "current_pA": 135.0,
+      "rate": 0.0,
+      "brier": 0.0,
+      "delta_vs_point": 0.0
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 10.0,
+      "current_pA": 270.0,
+      "rate": 0.037109375,
+      "brier": 0.019942760467529297,
+      "delta_vs_point": -0.006424427032470703
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 10.0,
+      "current_pA": 405.0,
+      "rate": 0.208984375,
+      "brier": 0.052770376205444336,
+      "delta_vs_point": -0.017542123794555664
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 10.0,
+      "current_pA": 540.0,
+      "rate": 0.44140625,
+      "brier": 0.060455322265625,
+      "delta_vs_point": -0.025482177734375
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 10.0,
+      "current_pA": 810.0,
+      "rate": 0.7548828125,
+      "brier": 0.0706794261932373,
+      "delta_vs_point": -0.037719011306762695
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 10.0,
+      "current_pA": 1080.0,
+      "rate": 0.9443359375,
+      "brier": 0.03724408149719238,
+      "delta_vs_point": -0.011584043502807617
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 10.0,
+      "current_pA": 1620.0,
+      "rate": 1.0,
+      "brier": 4.76837158203125e-07,
+      "delta_vs_point": 4.76837158203125e-07
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 10.0,
+      "current_pA": 2430.0,
+      "rate": 1.0,
+      "brier": 0.0,
+      "delta_vs_point": 0.0
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 20.0,
+      "current_pA": 135.0,
+      "rate": 0.005859375,
+      "brier": 0.004126787185668945,
+      "delta_vs_point": -0.0017325878143310547
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 20.0,
+      "current_pA": 270.0,
+      "rate": 0.1572265625,
+      "brier": 0.0567173957824707,
+      "delta_vs_point": -0.014571666717529297
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 20.0,
+      "current_pA": 405.0,
+      "rate": 0.439453125,
+      "brier": 0.0724639892578125,
+      "delta_vs_point": -0.0427703857421875
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 20.0,
+      "current_pA": 540.0,
+      "rate": 0.626953125,
+      "brier": 0.06645846366882324,
+      "delta_vs_point": -0.026314973831176758
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 20.0,
+      "current_pA": 810.0,
+      "rate": 0.8837890625,
+      "brier": 0.054486751556396484,
+      "delta_vs_point": -0.033403873443603516
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 20.0,
+      "current_pA": 1080.0,
+      "rate": 0.984375,
+      "brier": 0.013131141662597656,
+      "delta_vs_point": -0.0024938583374023438
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 20.0,
+      "current_pA": 1620.0,
+      "rate": 1.0,
+      "brier": 0.0,
+      "delta_vs_point": 0.0
+    },
+    {
+      "method": "diffusion",
+      "duration_ms": 20.0,
+      "current_pA": 2430.0,
+      "rate": 1.0,
+      "brier": 0.0,
+      "delta_vs_point": 0.0
+    }
+  ]
+}
