@@ -1,0 +1,62 @@
+{
+  "one-step/eig-fast": {
+    "n": 384,
+    "median_ms": 0.7099199999999999,
+    "p95_ms": 0.8143048999999999,
+    "fraction_under_one_ms": 0.9895833333333334
+  },
+  "one-step/horizon": {
+    "n": 384,
+    "median_ms": 0.9541599999999999,
+    "p95_ms": 1.09164545,
+    "fraction_under_one_ms": 0.7239583333333334
+  },
+  "one-step/eig": {
+    "n": 384,
+    "median_ms": 1.01153,
+    "p95_ms": 1.1325354499999998,
+    "fraction_under_one_ms": 0.4296875
+  },
+  "one-step/risk": {
+    "n": 384,
+    "median_ms": 0.772353,
+    "p95_ms": 0.8992779499999999,
+    "fraction_under_one_ms": 0.9739583333333334
+  },
+  "flow/eig": {
+    "n": 384,
+    "median_ms": 8.083751499999998,
+    "p95_ms": 8.737389449999998,
+    "fraction_under_one_ms": 0.0
+  },
+  "flow/risk": {
+    "n": 384,
+    "median_ms": 7.818148,
+    "p95_ms": 8.38253755,
+    "fraction_under_one_ms": 0.0
+  },
+  "bank/eig": {
+    "n": 384,
+    "median_ms": 0.8708714999999999,
+    "p95_ms": 1.0024524,
+    "fraction_under_one_ms": 0.9479166666666666
+  },
+  "bank/risk": {
+    "n": 384,
+    "median_ms": 0.6390705,
+    "p95_ms": 0.7327142999999998,
+    "fraction_under_one_ms": 0.9947916666666666
+  },
+  "one-step/fixed": {
+    "n": 384,
+    "median_ms": 0.125625,
+    "p95_ms": 0.1780471999999999,
+    "fraction_under_one_ms": 1.0
+  },
+  "one-step/threshold": {
+    "n": 384,
+    "median_ms": 0.137527,
+    "p95_ms": 0.19802134999999998,
+    "fraction_under_one_ms": 1.0
+  }
+}
