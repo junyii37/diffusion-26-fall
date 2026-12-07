@@ -10,7 +10,8 @@ from .closed_loop_synapse import trace_features
 from .joint_input_data import PRE, WIDTH,physical
 from .waveform_data import CURRENTS, measure_voltage
 
-FRESH={"spectral-cal":(1536,9651721),"spectral-test":(2048,9651743),"spectral-repeat":(2048,9651773)}
+FRESH={"spectral-cal":(1536,9651721),"spectral-test":(2048,9651743),"spectral-repeat":(2048,9651773),
+       "match-test":(2048,9816143),"match-repeat":(2048,9816157)}
 
 
 def multiscale(v):
