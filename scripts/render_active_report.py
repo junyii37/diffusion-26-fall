@@ -1,5 +1,6 @@
-"""Build the Chinese PDF from the published experiment note (pandoc, lxml and WeasyPrint)."""
+"""Build the Chinese experiment note or project report with pandoc and WeasyPrint."""
 
+import argparse
 from pathlib import Path
 from subprocess import check_output
 from urllib.parse import urlparse
@@ -8,8 +9,18 @@ from lxml import html
 from weasyprint import HTML
 
 repo = Path(__file__).resolve().parents[1]
-source = repo / "docs/active-inference"
-output = repo / "paper/active-inference-zh.pdf"
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument(
+    "--project", action="store_true", help="render the consolidated project report"
+)
+project = parser.parse_args().project
+markdown = repo / (
+    "docs/project-report.md" if project else "docs/active-inference/README.md"
+)
+source = markdown.parent
+output = (
+    repo / "paper" / ("project-report-zh.pdf" if project else "active-inference-zh.pdf")
+)
 markup = check_output(
     [
         "pandoc",
@@ -19,7 +30,7 @@ markup = check_output(
         "html5",
         "--wrap=none",
         "--no-highlight",
-        str(source / "README.md"),
+        str(markdown),
     ],
     text=True,
 )
@@ -37,12 +48,32 @@ for link in page.xpath(".//a[@href]"):
         f"https://github.com/junyii37/diffusion-26-fall/{kind}/main/{path.relative_to(repo)}",
     )
 for picture in page.xpath(".//img"):
-    picture.set("src", (source / picture.get("src")).resolve().as_uri())
-for caption in page.xpath(".//figcaption"):
-    caption.drop_tree()
-for h in page.xpath(".//h2"):
-    if h.text_content().startswith(("固定总时间", "面积精度", "原任务", "扩散教师贡献", "真实细胞换成短脉冲")):
-        h.set("class", "new-page")
+    path = (source / picture.get("src")).resolve()
+    if not path.is_file():
+        raise FileNotFoundError(path)
+    picture.set("src", path.as_uri())
+    if project:
+        wrapper = picture.getparent()
+        wrapper.tag = "figure"
+        caption = html.Element("figcaption")
+        caption.text = picture.get("alt")
+        wrapper.append(caption)
+headings = page.xpath(".//h2")
+if project:
+    new_pages = headings[1:]
+else:
+    for caption in page.xpath(".//figcaption"):
+        caption.drop_tree()
+    section_titles = (
+        "固定总时间",
+        "面积精度",
+        "原任务",
+        "扩散教师贡献",
+        "真实细胞换成短脉冲",
+    )
+    new_pages = [h for h in headings if h.text_content().startswith(section_titles)]
+for heading in new_pages:
+    heading.set("class", "new-page")
 css = """
 @page {size:A4;margin:16mm 18mm;@bottom-right {content:counter(page);font:9pt 'Noto Sans CJK SC';color:#52616a}}
 body {font:10.3pt/1.60 'Noto Serif CJK SC',serif;color:#19282f;margin:0}
@@ -56,8 +87,26 @@ th{font-weight:600;border-bottom:.6pt solid #829099}tbody tr+tr td{border-top:.3
 tr{break-inside:avoid}pre{white-space:pre-wrap;background:#f3f5f6;padding:2mm}code{font:8.3pt 'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace}
 .new-page{break-before:page;margin-top:0}
 """
+if project:
+    css += """
+@page { margin:19mm 19mm 16mm;
+  @top-left {content:'扩散模型课程项目  /  A2';font:8pt 'Noto Sans CJK SC';color:#3e5a5c}
+  @top-right {content:'项目总报告';font:8pt 'Noto Sans CJK SC';color:#3e5a5c} }
+@page:first { @top-left {content:none} @top-right {content:none} }
+h1 {font-size:23pt;line-height:1.35;color:#152c30;margin-bottom:2mm}
+h1+p {font:10pt 'Noto Sans CJK SC';color:#3e6667;margin-bottom:7mm}
+h1+p em {font-style:normal}
+body {font-size:10.6pt;line-height:1.66}
+h2 {font-size:16pt;color:#18363b;margin-bottom:4mm}
+p {margin:2.8mm 0}
+li {margin:1.8mm 0} ol,ul {padding-left:1.5em}
+figure {break-inside:avoid;margin:4mm 0}
+figcaption {font:8.4pt/1.45 'Noto Sans CJK SC';color:#495d62;margin-top:1.2mm}
+th {background:#edf3f2} table {margin:3.5mm 0}
+"""
+title = page.find("h1").text_content()
 document = (
-    '<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><title>三针电压能判断什么，还能预测什么？</title>'
+    f'<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><title>{title}</title>'
     + "<style>"
     + css
     + "</style><body>"
