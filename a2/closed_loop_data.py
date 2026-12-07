@@ -9,9 +9,9 @@ import numpy as np
 from .cross_current_sim import GRID, curve
 
 
-def generate(path):
-    rng = np.random.default_rng(2480321)
-    units = rng.random((512, 9))
+def generate(path, seed=2480321, size=512):
+    rng = np.random.default_rng(seed)
+    units = rng.random((size, 9))
     seeds = rng.integers(2**32, size=(len(units), 12), dtype=np.uint32)
     with ProcessPoolExecutor(max_workers=2) as pool:
         ys = np.stack(list(pool.map(curve, units, [GRID[1:]] * len(units), seeds, chunksize=8)))
@@ -47,4 +47,7 @@ class Reveal:
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--out", type=Path, default=Path("runs/closed-loop/fresh.npz"))
-    generate(cli.parse_args().out)
+    cli.add_argument("--seed", type=int, default=2480321)
+    cli.add_argument("--size", type=int, default=512)
+    args = cli.parse_args()
+    generate(args.out, args.seed, args.size)

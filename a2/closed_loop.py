@@ -1,6 +1,8 @@
 """Sequential current selection. The controller has no access to unqueried outcomes."""
 
 import argparse
+from functools import lru_cache
+from itertools import combinations
 import json
 
 import numpy as np
@@ -8,6 +10,7 @@ import torch
 from scipy.special import ndtr, xlogy
 
 from .closed_loop_fit import ART, context, group_split, load
+from .cross_current_sim import count_spikes
 from .frontier_inverse import bank
 
 DRAWS = 128
@@ -67,6 +70,38 @@ def information(curves):
     return (-xlogy(mixed, mixed).sum(-1)) - (-xlogy(p, p).sum(-1)).mean(0)
 
 
+@lru_cache(maxsize=1)
+def categorical_table():
+    grid = np.arange(10001) / 1000
+    cdf = ndtr((BINS - grid[:, None]) / NOISE)
+    p = np.diff(cdf, axis=-1, prepend=0.0, append=1.0)
+    return p, -xlogy(p, p).sum(-1)
+
+
+def fast_information(curves):
+    pos = np.log1p(curves) * 1000
+    if pos.max() >= 10000:
+        return information(curves)
+    k = pos.astype(int)
+    frac = pos - k
+    probs, entropy = categorical_table()
+    mixed = (probs[k] + frac[:, :, None] * (probs[k + 1] - probs[k])).mean(0)
+    conditional = (entropy[k] + frac * (entropy[k + 1] - entropy[k])).mean(0)
+    return -xlogy(mixed, mixed).sum(-1) - conditional
+
+
+def plan_two(x, pool, targets, profiles, first):
+    """Choose the final pair jointly, then order it by expected two-shot error."""
+
+    def loss(ids):
+        s = np.sort(ids)
+        pred = interpolate(x[s], profiles[:, s], x[targets])
+        return np.abs(profiles[:, targets] - pred).mean()
+
+    pair = min(combinations([i for i in pool if i != first], 2), key=lambda v: loss([first, *v]))
+    return [first, *sorted(pair, key=lambda j: loss([first, j]))]
+
+
 def conditional_curves(x, curves, seen, y):
     return np.maximum(curves + interpolate(x[seen], y - curves[:, seen], x), 0.0)
 
@@ -118,8 +153,14 @@ class Controller:
         if policy in ("fixed", "threshold"):
             return heuristic(policy, x, pool, seen, y)
         avail = np.setdiff1d(pool, seen)
-        if policy == "eig":
-            return int(avail[np.argmax(information(curves[:, avail]))])
+        if policy in ("eig", "eig-fast"):
+            utility = information if policy == "eig" else fast_information
+            return int(avail[np.argmax(utility(curves[:, avail]))])
+        if policy == "horizon":
+            if len(seen) == 1:
+                profile = conditional_curves(x, curves, seen, y)
+                return int(plan_two(x, pool, targets, profile, seen[0])[1])
+            policy = "risk"
         if policy == "risk":
             return int(avail[np.argmin(expected_error(x, curves, seen, y, avail, targets))])
         raise ValueError(policy)
@@ -156,10 +197,33 @@ def suggest(amps, history, targets, controller, method="one-step", policy="eig",
     seen = np.searchsorted(full, keys)
     y = np.array([history[a] for a in keys])
     curves = None
-    if policy in ("risk", "eig"):
+    if policy in ("risk", "eig", "eig-fast", "horizon"):
         _, curves = controller.posterior(method, x, seen, y, seed)
     j = controller.choose(policy, x, pool, np.searchsorted(full, targets), seen, y, curves)
     return float(full[j])
+
+
+def next_after_trace(
+    amps,
+    past_counts,
+    last_amp,
+    waveform_mV,
+    dt_ms,
+    targets,
+    controller,
+    method="one-step",
+    policy="eig",
+    seed=1301,
+):
+    """Complete compute path from buffered step recording to the next pA command."""
+    if not np.isfinite(dt_ms) or dt_ms <= 0 or last_amp in past_counts:
+        raise ValueError("Expected a new current and positive sample spacing")
+    wave = np.asarray(waveform_mV, dtype=float)
+    if wave.ndim != 1 or len(wave) < 2 or not np.isfinite(wave).all():
+        raise ValueError("Invalid voltage recording")
+    history = dict(past_counts)
+    history[last_amp] = int(count_spikes(wave, dt_ms))
+    return suggest(amps, history, targets, controller, method, policy, seed)
 
 
 if __name__ == "__main__":
@@ -168,7 +232,7 @@ if __name__ == "__main__":
     cli.add_argument("--history", default={}, type=json.loads)
     cli.add_argument("--targets", type=json.loads)
     cli.add_argument("--method", choices=METHODS, default="one-step")
-    cli.add_argument("--policy", choices=POLICIES, default="eig")
+    cli.add_argument("--policy", choices=(*POLICIES, "eig-fast", "horizon"), default="eig")
     a = cli.parse_args()
     torch.set_num_threads(1)
     result = suggest(
