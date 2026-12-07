@@ -1,0 +1,21 @@
+{
+  "revision": "5e7a86282adb9d4603b5546ac5d8dad59aec7cc0",
+  "specimens": {
+    "473601979": {
+      "ephys_01.pkl": "ed8f9fc612d1b596bce88b2a78ccafee6e0aca19",
+      "reconstruction.swc": "e7b4291057d61fd4bb23d13c11c7e2104d900420"
+    },
+    "480353286": {
+      "ephys_01.pkl": "1fb9c14a5bd0a3ea16ab5d8821adaed650c4ba5f",
+      "reconstruction.swc": "614230db10c262397a56b4cc535bf9ce2a6c7ef8"
+    },
+    "485574832": {
+      "ephys_01.pkl": "86012c00097936e9b9926db57af1ccb2256cba79",
+      "reconstruction.swc": "0cc20519221cb000d28c440880c58d6e49b41601"
+    },
+    "488683425": {
+      "ephys_01.pkl": "452dcc9ad857806a688d0ab2c3b9833471e019ef",
+      "reconstruction.swc": "f7c402fe9b4bfb478d0b8f21a29d38f989c54c24"
+    }
+  }
+}

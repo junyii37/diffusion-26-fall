@@ -1,0 +1,14 @@
+{
+  "diffusion-pool": {
+    "one-step": 0.07243432201991265,
+    "MDN5": 0.5134158158864592,
+    "spline-flow": 0.0,
+    "adjusted-MDN": 0.0,
+    "adjusted-student": 0.41414986209362814
+  },
+  "non-diffusion-pool": {
+    "MDN5": 0.7122983650220589,
+    "spline-flow": 0.0,
+    "adjusted-MDN": 0.2877016349779412
+  }
+}

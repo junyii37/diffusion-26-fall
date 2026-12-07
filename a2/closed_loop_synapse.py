@@ -19,7 +19,7 @@ DOC = Path("docs/closed-loop")
 
 
 @njit(cache=True)
-def voltage_with_current(cell, ge, gi, current, noise):
+def voltage_with_current(cell, ge, gi, current, noise, g_m=0.07):
     # Exponential membrane update with total conductance held fixed over each integration step.
     v = -70.0
     m, h, n, p = hh._rates(v, -60.0, 600.0)[:4]
@@ -27,7 +27,7 @@ def voltage_with_current(cell, ge, gi, current, noise):
     out[0] = v
     for i in range(len(ge)):
         sodium = cell[0] * m**3 * h
-        pot = cell[1] * n**4 + 0.07 * p
+        pot = cell[1] * n**4 + g_m * p
         total = sodium + pot + cell[2] + ge[i] + gi[i]
         # Reversal potentials (mV) are 0 for excitation and -80 for inhibition.
         steady = (
