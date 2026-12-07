@@ -19,7 +19,7 @@ DOC = Path("docs/closed-loop")
 
 
 @njit(cache=True)
-def voltage(cell, ge, gi, bias, noise):
+def voltage_with_current(cell, ge, gi, current, noise):
     # Exponential membrane update with total conductance held fixed over each integration step.
     v = -70.0
     m, h, n, p = hh._rates(v, -60.0, 600.0)[:4]
@@ -30,13 +30,12 @@ def voltage(cell, ge, gi, bias, noise):
         pot = cell[1] * n**4 + 0.07 * p
         total = sodium + pot + cell[2] + ge[i] + gi[i]
         # Reversal potentials (mV) are 0 for excitation and -80 for inhibition.
-        injection = bias if i >= N0 else 0.0
         steady = (
             53 * sodium
             - 107 * pot
             - 70 * cell[2]
             - 80 * gi[i]
-            + injection
+            + current[i]
             + 0.1 * noise[i] / np.sqrt(DT)
         ) / total
         v = steady + (v - steady) * np.exp(-DT * total)
@@ -47,6 +46,13 @@ def voltage(cell, ge, gi, bias, noise):
         n = n0 + (n - n0) * np.exp(-DT * rn)
         p = p0 + (p - p0) * np.exp(-DT * rp)
     return out
+
+
+@njit(cache=True)
+def voltage(cell, ge, gi, bias, noise):
+    current = np.full(len(ge), float(bias))
+    current[:N0] = 0.0
+    return voltage_with_current(cell, ge, gi, current, noise)
 
 
 def trace_features(v):
