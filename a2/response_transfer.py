@@ -30,12 +30,12 @@ DT = 0.05
 
 
 @njit(cache=True)
-def spike(p, current, duration):
+def spike(p, current, duration, tail_ms=15.0):
     v = -70.0
     m, h, n, s = hh._rates(v, -60.0, 600.0)[:4]
     steps = round(duration / DT)
     stimulus = 100 * current / p[4]
-    for j in range(steps + round(15 / DT)):
+    for j in range(steps + round(tail_ms / DT)):
         gna = p[0] * m**3 * h
         gk = p[1] * n**4 + p[3] * s
         total = gna + gk + p[2]

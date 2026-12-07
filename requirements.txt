@@ -10,3 +10,4 @@ pandas==2.3.3
 pyabf==2.3.8
 catboost==1.2.8
 h5py==3.16.0
+igor2==0.5.16
