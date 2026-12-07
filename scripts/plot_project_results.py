@@ -47,7 +47,7 @@ def main():
         })
     OUTPUT.mkdir(parents=True, exist_ok=True)
     with (OUTPUT / "probability-cost.csv").open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=[k for k in rows[0] if k != "marker"])
+        writer = csv.DictWriter(handle, fieldnames=[k for k in rows[0] if k != "marker"], lineterminator="\n")
         writer.writeheader()
         writer.writerows({k: v for k, v in row.items() if k != "marker"} for row in rows)
 
