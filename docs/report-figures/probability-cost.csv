@@ -1,0 +1,7 @@
+method,label,brier_5ms,encoding_readout_ms,readout_three_queries_ms
+point,Point estimate,0.0947265625,0.270428,0.426393
+point-residual,Point + residuals,0.06750994920730591,0.318945,7.771778
+diffusion,One-step student,0.06778526306152344,0.435151,7.9176275
+mdn,Mixture density network,0.06514447927474976,0.5593345,7.752309
+flow,Conditional spline flow,0.0655984878540039,3.458239,10.82062
+target-trained,Target-trained classifier*,0.05657242797315121,0.3161355,0.316411

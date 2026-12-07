@@ -1,31 +1,34 @@
-"""Build the Chinese experiment note or project report with pandoc and WeasyPrint."""
+"""Render the Chinese experiment reports with WeasyPrint or the main report with XeLaTeX."""
 
 import argparse
 from pathlib import Path
 from subprocess import check_output
 from urllib.parse import urlparse
 
-from lxml import html
-from weasyprint import HTML
-
 repo = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 mode = parser.add_mutually_exclusive_group()
 mode.add_argument("--project", action="store_true", help="render the consolidated project report")
 mode.add_argument("--supplement", action="store_true", help="render the sample-budget supplement")
+parser.add_argument("--output", type=Path, help="override the destination PDF path")
 args = parser.parse_args()
-project = args.project or args.supplement
+if args.project:
+    from render_project_report import render
+
+    render(repo / "docs/project-report.md", args.output or repo / "paper/project-report-zh.pdf")
+    raise SystemExit(0)
+
+from lxml import html
+from weasyprint import HTML
+
 if args.supplement:
     markdown = repo / "docs/sampling-supplement/README.md"
     filename = "sampling-supplement-zh.pdf"
-elif args.project:
-    markdown = repo / "docs/project-report.md"
-    filename = "project-report-zh.pdf"
 else:
     markdown = repo / "docs/active-inference/README.md"
     filename = "active-inference-zh.pdf"
 source = markdown.parent
-output = repo / "paper" / filename
+output = args.output or repo / "paper" / filename
 markup = check_output(
     [
         "pandoc",
@@ -57,7 +60,7 @@ for picture in page.xpath(".//img"):
     if not path.is_file():
         raise FileNotFoundError(path)
     picture.set("src", path.as_uri())
-    if project:
+    if args.supplement:
         wrapper = picture.getparent()
         wrapper.tag = "figure"
         caption = html.Element("figcaption")
@@ -66,8 +69,6 @@ for picture in page.xpath(".//img"):
 headings = page.xpath(".//h2")
 if args.supplement:
     new_pages = [h for h in headings if h.text_content().startswith(("2　", "3　", "4　"))]
-elif project:
-    new_pages = [h for h in headings if h.text_content().startswith("附录")]
 else:
     for caption in page.xpath(".//figcaption"):
         caption.drop_tree()
@@ -94,7 +95,7 @@ th{font-weight:600;border-bottom:.6pt solid #829099}tbody tr+tr td{border-top:.3
 tr{break-inside:avoid}pre{white-space:pre-wrap;background:#f3f5f6;padding:2mm}code{font:8.3pt 'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace}
 .new-page{break-before:page;margin-top:0}
 """
-if project:
+if args.supplement:
     css += """
 @page { margin:19mm 19mm 16mm;
   @top-left {content:'扩散模型课程项目  /  A2';font:8pt 'Noto Sans CJK SC';color:#3e5a5c}
