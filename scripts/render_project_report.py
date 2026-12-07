@@ -93,7 +93,7 @@ def prepare_document(document, source):
         if block.get("t") == "Header":
             title = plain_text(block["c"][2])
             if title.startswith("附录"):
-                command = "\\Needspace{10\\baselineskip}" if appendix_started else "\\clearpage"
+                command = "\\FloatBarrier\n\\Needspace{10\\baselineskip}" if appendix_started else "\\clearpage"
                 paginated.append({"t": "RawBlock", "c": ["latex", command]})
                 appendix_started = True
             elif title == "参考文献":

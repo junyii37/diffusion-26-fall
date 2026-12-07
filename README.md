@@ -31,7 +31,7 @@
 正文图直接读取归档 CSV/JSON，无需重新训练或仿真。中文 PDF 需要 Python、NumPy、Matplotlib、Pandoc、XeLaTeX 和 Noto CJK 字体。
 
 ```bash
-python scripts/plot_project_results.py --figures sampling-budget stimulus-grid
+python scripts/plot_project_results.py --figures sampling-budget stimulus-grid stimulus-grid-methods
 python scripts/render_active_report.py --project
 ```
 

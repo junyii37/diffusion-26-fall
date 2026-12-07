@@ -153,7 +153,7 @@ This improvement concerns the probabilities assigned to outcomes. At a threshold
 
 A matched residual control helps identify the source of this benefit. Keeping the same regression network and adding validation residuals reduces the primary Brier score to 0.0675. The MDN and conditional flow also yield low probability errors, at 0.0651 and 0.0656. These results support representing multiple plausible parameter vectors for the prediction task. They also show that this benefit is available through several conditional sampling models.
 
-The grid tests whether this benefit extends beyond the three chosen pulses. With weights and parameter samples fixed, the student predicts all 40 amplitude--duration combinations for 1,024 cells. Figure~\ref{fig:grid} shows that its largest absolute improvements occur at intermediate firing rates. Using the prespecified 20\%--80\% empirical firing-rate definition, nine combinations form this transition region: their mean Brier score is 0.0929 for the point estimate and 0.0657 for the student, a paired difference of $-0.0272$ (95\% interval $[-0.0318,-0.0226]$). The residual, MDN, and flow scores in this region are 0.0687, 0.0653, and 0.0638. Thus several ways of retaining parameter uncertainty support the wider stimulus comparison. Appendix~\ref{app:grid} gives the fixed grid, descriptive region definitions, and complete results.
+The grid tests whether this benefit extends beyond the three chosen pulses. With weights and parameter samples fixed, the student predicts all 40 amplitude--duration combinations for 1,024 cells. Figure~\ref{fig:grid} shows that its largest absolute improvements occur at intermediate firing rates. Using the prespecified 20\%--80\% empirical firing-rate definition, nine combinations form this transition region: their mean Brier score is 0.0929 for the point estimate and 0.0657 for the student, a paired difference of $-0.0272$ (95\% interval $[-0.0318,-0.0226]$). The residual, MDN, and flow scores in this region are 0.0687, 0.0653, and 0.0638. Thus several ways of retaining parameter uncertainty support the wider stimulus comparison. Figure~\ref{fig:grid-methods} in Appendix~\ref{app:grid} compares all six methods over the full grid.
 
 \begin{figure}[htbp]
 \centering
@@ -269,7 +269,7 @@ $A$ & Uniform $[8{,}000,24{,}000]$ & $\mu$m$^2$\\
 \label{tab:priors}
 \end{table}
 
-The available observation menu contains an initial $+360$ pA trial and eight further waveforms. The latter combine magnitudes of 360 or 1,080 pA with the two-window sign patterns $(+,+)$, $(-,-)$, $(+,-)$, and $(-,+)$. Main simulation queries use the first three trials of the development-selected fixed order. Biological recordings supply a different available subset, corresponding to $(+b,-b,+3b)$ long steps. The stimulus-mask encoder was trained on variable subsets and is held fixed in both evaluations.
+The available observation menu contains an initial $+360$ pA trial and eight further waveforms. The latter combine magnitudes of 360 or 1,080 pA with the two-window sign patterns $(+,+)$, $(-,-)$, $(+,-)$, and $(-,+)$. The main simulation observations are 480 ms steps at $+360$, $-1{,}080$, and $-360$ pA, in the development-selected fixed order. Biological recordings supply a different available subset, corresponding to $(+b,-b,+3b)$ long steps. The stimulus-mask encoder was trained on variable subsets and is held fixed in both evaluations.
 
 The physical conversion used for a query is $I_{\mathrm{density}}=100I_{\mathrm{pA}}/A_{\mu\mathrm{m}^2}$ in $\mu$A/cm$^2$. Query replay starts at $-70$ mV with equilibrated gates and excludes background input and measurement noise. The simulation event detector records an upward threshold crossing at $-10$ mV, through 15 ms after the new pulse. Biological windows are specified separately in Appendix~\ref{app:real}.
 \par{\small\repo{a2/active_data.py}{Parameter priors and datasets}; \repo{a2/waveform_data.py}{observed trials}; \repo{a2/response_transfer.py}{query replay}.}\par
@@ -322,7 +322,7 @@ The refined student's energy-score improvement over the endpoint student is $-0.
 \subsection{An exact bimodal reference}
 \label{app:bimodal}
 
-In the analytic task, $z\sim\mathcal N(0,I)$ and $x=(s z_1,z_2)+\eta$, where $s\in\{-1,+1\}$ is equiprobable and $\eta\sim\mathcal N(0,0.3^2I)$. The exact posterior has two equally weighted Gaussian components. Across 1,152 test observations, the sliced one-dimensional Wasserstein errors are 0.0682 for the five-component MDN, 0.0730 for the refined student, 0.0969 for the teacher, and 0.1096 for scratch training. Two independent exact samples give 0.0589 at the same finite sample size. Although refinement improves the overall distance, its error in probability assigned to the low-density region between modes is 0.0174, compared with 0.0089 for the teacher and 0.0009 for the MDN. The mixture baseline is well matched to this task's posterior form.
+In the analytic task, $z\sim\mathcal N(0,I)$ and $x=(s z_1,z_2)+\eta$, where $s\in\{-1,+1\}$ is equiprobable and $\eta\sim\mathcal N(0,0.3^2I)$. The exact posterior has two equally weighted Gaussian components. Across 1,152 test observations, the sliced one-dimensional Wasserstein errors are 0.0682 for the five-component MDN, 0.0730 for the refined student, 0.0969 for the teacher, and 0.1096 for scratch training. Two independent exact samples give 0.0589 at the same finite sample size. For separated observations with $|x_1|>1.25$, we measure the mean absolute error between the sampled probability of the central band $|z_1|<0.35$ and its analytic probability. Although refinement improves the overall distance, this between-mode probability error is 0.0174, compared with 0.0089 for the teacher and 0.0009 for the MDN. The mixture baseline is well matched to this task's posterior form.
 
 \reponote{docs/extended/README.md}{Full two-conductance and analytic benchmarks, protocols, and per-seed results.}
 
@@ -452,8 +452,15 @@ Conditional spline flow & 0.0103 & 0.0638 & 0.0131\\
 
 Student-minus-point mean differences are $-0.0025$, $-0.0272$, and $-0.0059$ in the three regions, with paired 95\% intervals $[-0.0037,-0.0014]$, $[-0.0318,-0.0226]$, and $[-0.0079,-0.0040]$. Thus the intermediate-rate region has the largest absolute improvement; the relative improvement in the high-rate region is similar.
 
-The student's mean error is lower in 22 combinations, identical in 17, and higher by less than $10^{-6}$ in one. At 20 ms and 405 pA, outside the original three queries, the firing rate is 43.9\% and the student-minus-point Brier difference is $-0.0428$. Table~\ref{tab:grid-regions} shows that residual, mixture, and flow models share the gain over point replay. The scratch student's transition-region score is 0.06548, close to 0.06571 for the distilled student. This extension retains one fit per method and does not add training-seed replication.
-\par{\small\repo{docs/sampling-supplement/grid.csv}{All 40 combinations and cohort-specific scores}; \repo{docs/sampling-supplement/grid-errors.png}{complete six-method maps}; \repo{docs/sampling-supplement/regions.csv}{regional summaries and intervals}; \repo{docs/sampling-supplement/README.md}{archived predictions and reproduction instructions}.}\par
+The student's mean error is lower in 22 combinations, identical in 17, and higher by less than $10^{-6}$ in one. At 20 ms and 405 pA, outside the original three queries, the firing rate is 43.9\% and the student-minus-point Brier difference is $-0.0428$. Table~\ref{tab:grid-regions} summarizes the regional gains, while Figure~\ref{fig:grid-methods} shows how they extend across amplitudes and durations for all six methods. The scratch student's transition-region score is 0.06548, close to 0.06571 for the distilled student. This extension retains one fit per method and does not add training-seed replication.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{../docs/report-figures/stimulus-grid-methods.pdf}
+\caption{Brier scores for all six methods across the 40 current--duration combinations. The same 1,024 cells are used in every panel, and all panels share one color scale. Each distributional predictor reuses 64 parameter samples for all stimuli; the point estimate replays one vector. Axis positions indicate the tested discrete levels. The largest errors occur near the transition between low and high population firing rates.}
+\label{fig:grid-methods}
+\end{figure}
+
+\par{\small\repo{docs/sampling-supplement/grid.csv}{All 40 combinations and cohort-specific scores}; \repo{docs/sampling-supplement/regions.csv}{regional summaries and intervals}; \repo{docs/sampling-supplement/README.md}{archived predictions and reproduction instructions}.}\par
 \FloatBarrier
 
 \section{Recorded-cell protocols and extended evaluation}
@@ -518,7 +525,7 @@ Two-parameter checks & \repo{docs/extended/hh.csv}{Full comparison}; \repo{docs/
 Real current amplitudes & \repo{docs/claim-check/real-scores.json}{Event and count scores}; \repo{docs/claim-check/voltage-scores.json}{voltage scores}; \repo{docs/claim-check/matched.json}{matched-layout simulation}.\\
 Real pulse events & \repo{docs/cross-waveform/protocol.md}{Protocol}; \repo{docs/cross-waveform/scores.json}{event scores}.\\
 Real first-spike timing & \repo{docs/cross-waveform/time-scores.json}{Time scores}; \repo{docs/cross-waveform/gain-scores.json}{exploratory gain correction}.\\
-Sample budgets and stimulus grid & \repo{docs/sampling-supplement/protocol.md}{Protocol}; \repo{docs/sampling-supplement/budgets.csv}{budget curves}; \repo{docs/sampling-supplement/target.csv}{fixed target}; \repo{docs/sampling-supplement/grid.csv}{full grid}; \repo{docs/sampling-supplement/regions.csv}{regions}.\\
+Sample budgets and stimulus grid & \repo{docs/sampling-supplement/protocol.md}{Protocol}; \repo{docs/sampling-supplement/budgets.csv}{budget data}; \repo{docs/sampling-supplement/target.csv}{fixed target}; \repo{docs/sampling-supplement/grid.csv}{full grid}; \repo{docs/sampling-supplement/regions.csv}{regions}.\\
 \bottomrule
 \end{tabular}
 \end{center}

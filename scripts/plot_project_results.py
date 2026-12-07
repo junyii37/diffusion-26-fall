@@ -5,7 +5,7 @@ Run from any directory: python scripts/plot_project_results.py
 To render only the supplementary figures used in the main report:
     python scripts/plot_project_results.py --figures sampling-budget stimulus-grid
 
-The two new figures read only CSV files and require no model checkpoints or
+The stimulus and budget figures read only CSV files and require no model checkpoints or
 PyTorch. Their provenance JSON files record source hashes, selected columns,
 aggregation rules, and the full-precision values displayed by each figure.
 """
@@ -366,16 +366,97 @@ def plot_stimulus_grid():
     save_figure(fig, "stimulus-grid")
 
 
+def plot_stimulus_grid_methods():
+    source_path = SUPPLEMENT / "grid.csv"
+    source_rows = read_csv(source_path)
+    method_order = [(key, label) for key, label, _, _, _ in BUDGET_METHODS] + [("point", "Point estimate")]
+    durations = sorted({float(row["duration_ms"]) for row in source_rows})
+    currents = sorted({float(row["current_pA"]) for row in source_rows})
+    if len(durations) != 5 or len(currents) != 8:
+        raise ValueError("Expected five durations and eight current amplitudes")
+    expected_pairs = {(duration, current) for duration in durations for current in currents}
+    matrices, rows = {}, []
+    for key, label in method_order:
+        selected = [{
+            "method": key,
+            "label": label,
+            "duration_ms": float(row["duration_ms"]),
+            "current_pA": float(row["current_pA"]),
+            "brier": float(row["brier"]),
+        } for row in source_rows if row["method"] == key]
+        by_pair = {(row["duration_ms"], row["current_pA"]): row for row in selected}
+        if len(selected) != 40 or len(by_pair) != 40 or set(by_pair) != expected_pairs:
+            raise ValueError(f"Expected exactly one row for each of 40 stimulus combinations: {key}")
+        matrix = np.asarray([[by_pair[(duration, current)]["brier"]
+                              for current in currents] for duration in durations])
+        if not np.isfinite(matrix).all() or np.any((matrix < 0) | (matrix > 0.12)):
+            raise ValueError(f"Nonfinite or out-of-range Brier score for the fixed color scale: {key}")
+        matrices[key] = matrix
+        rows.extend(selected)
+
+    fig, axes = plt.subplots(2, 3, figsize=(8.7, 5.3), sharex=True, sharey=True)
+    fig.subplots_adjust(left=0.078, right=0.985, bottom=0.35, top=0.92, wspace=0.13, hspace=0.33)
+    cmap = LinearSegmentedColormap.from_list("method_brier", ("#f4f6f8", "#3e7397", "#153b57"))
+    norm = Normalize(0, 0.12)
+    image = None
+    for index, (ax, (key, label)) in enumerate(zip(axes.flat, method_order)):
+        image = ax.imshow(matrices[key], origin="lower", cmap=cmap, norm=norm, aspect="auto")
+        ax.set_title(f"({chr(ord('a') + index)}) {label}", loc="left", fontsize=11, pad=8)
+        ax.set_xticks(range(len(currents)), [f"{value:g}" for value in currents],
+                      fontsize=9, rotation=45, ha="right", rotation_mode="anchor")
+        ax.set_yticks(range(len(durations)), [f"{value:g}" for value in durations], fontsize=10)
+        ax.tick_params(axis="both", length=0, pad=5)
+        for spine in ax.spines.values():
+            spine.set_visible(False)
+        ax.set_xticks(np.arange(-0.5, len(currents), 1), minor=True)
+        ax.set_yticks(np.arange(-0.5, len(durations), 1), minor=True)
+        ax.grid(which="minor", color="white", linewidth=0.65)
+        ax.tick_params(which="minor", bottom=False, left=False)
+
+    fig.text(0.53, 0.225, "Current (pA; discrete levels)", ha="center", fontsize=10.5)
+    fig.text(0.015, 0.62, "Duration (ms; discrete levels)", va="center", rotation=90, fontsize=10.5)
+    colorbar_ax = fig.add_axes((0.285, 0.16, 0.45, 0.022))
+    colorbar = fig.colorbar(image, cax=colorbar_ax, orientation="horizontal")
+    colorbar.set_ticks((0, 0.04, 0.08, 0.12))
+    colorbar.set_label("Brier score (lower is better)", fontsize=10, labelpad=5)
+    colorbar.ax.tick_params(labelsize=9, length=3)
+    colorbar.outline.set_visible(False)
+    fig.text(0.078, 0.042,
+             "1,024 simulated cells; five distribution methods: K = 64; point estimate: K = 1.",
+             color="#60666e", fontsize=9)
+    fig.text(0.078, 0.01,
+             "All panels share the same color scale. Axis positions are categorical, not proportional to numeric spacing.",
+             color="#60666e", fontsize=8.5)
+
+    write_provenance("stimulus-grid-methods", source_path, {
+        "selection": "All six methods and all 40 stimulus combinations per method (240 archived rows); no combinations omitted.",
+        "value_column": "brier",
+        "value_definition": "Archived mean Brier score for each method and stimulus, pooled over 512 simulated cells from each of two cohorts.",
+        "panel_order": [{"panel": chr(ord('a') + index), "method": key, "label": label,
+                         "parameter_samples": 1 if key == "point" else 64}
+                        for index, (key, label) in enumerate(method_order)],
+        "grid_axes": {"x": currents, "x_unit": "pA", "y": durations, "y_unit": "ms",
+                      "spacing": "Equal categorical spacing; numeric differences are not to scale."},
+        "color_scale": {"shared_across_all_panels": True, "limits": [0, 0.12],
+                        "interpretation": "Darker colors denote larger Brier scores; lower scores are better."},
+        "aggregation": "No new aggregation: each heatmap cell directly uses its archived CSV brier value.",
+        "values": rows,
+    })
+    save_figure(fig, "stimulus-grid-methods")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--figures", nargs="+", choices=("probability-cost", "sampling-budget", "stimulus-grid"),
-                        default=("probability-cost", "sampling-budget", "stimulus-grid"))
+    parser.add_argument("--figures", nargs="+",
+                        choices=("probability-cost", "sampling-budget", "stimulus-grid", "stimulus-grid-methods"),
+                        default=("probability-cost", "sampling-budget", "stimulus-grid", "stimulus-grid-methods"))
     args = parser.parse_args()
     OUTPUT.mkdir(parents=True, exist_ok=True)
     configure_style()
     renderers = {"probability-cost": plot_probability_cost,
                  "sampling-budget": plot_sampling_budget,
-                 "stimulus-grid": plot_stimulus_grid}
+                 "stimulus-grid": plot_stimulus_grid,
+                 "stimulus-grid-methods": plot_stimulus_grid_methods}
     for name in args.figures:
         renderers[name]()
 

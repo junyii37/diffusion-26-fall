@@ -1,0 +1,1760 @@
+{
+  "source": "docs/sampling-supplement/grid.csv",
+  "source_sha256": "466ebb28871657d70417ae3e5d213706bda3e5e6d53ade15d45d52ff27b8acae",
+  "renderer": "scripts/plot_project_results.py",
+  "operation": "Render archived CSV values; no new simulation, timing, training, or statistical fitting.",
+  "selection": "All six methods and all 40 stimulus combinations per method (240 archived rows); no combinations omitted.",
+  "value_column": "brier",
+  "value_definition": "Archived mean Brier score for each method and stimulus, pooled over 512 simulated cells from each of two cohorts.",
+  "panel_order": [
+    {
+      "panel": "a",
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "parameter_samples": 64
+    },
+    {
+      "panel": "b",
+      "method": "scratch",
+      "label": "From scratch",
+      "parameter_samples": 64
+    },
+    {
+      "panel": "c",
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "parameter_samples": 64
+    },
+    {
+      "panel": "d",
+      "method": "mdn",
+      "label": "MDN",
+      "parameter_samples": 64
+    },
+    {
+      "panel": "e",
+      "method": "flow",
+      "label": "Spline flow",
+      "parameter_samples": 64
+    },
+    {
+      "panel": "f",
+      "method": "point",
+      "label": "Point estimate",
+      "parameter_samples": 1
+    }
+  ],
+  "grid_axes": {
+    "x": [
+      135.0,
+      270.0,
+      405.0,
+      540.0,
+      810.0,
+      1080.0,
+      1620.0,
+      2430.0
+    ],
+    "x_unit": "pA",
+    "y": [
+      1.0,
+      2.0,
+      5.0,
+      10.0,
+      20.0
+    ],
+    "y_unit": "ms",
+    "spacing": "Equal categorical spacing; numeric differences are not to scale."
+  },
+  "color_scale": {
+    "shared_across_all_panels": true,
+    "limits": [
+      0,
+      0.12
+    ],
+    "interpretation": "Darker colors denote larger Brier scores; lower scores are better."
+  },
+  "aggregation": "No new aggregation: each heatmap cell directly uses its archived CSV brier value.",
+  "values": [
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 1.0,
+      "current_pA": 135.0,
+      "brier": 0.0
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 1.0,
+      "current_pA": 270.0,
+      "brier": 0.0
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 1.0,
+      "current_pA": 405.0,
+      "brier": 0.0
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 1.0,
+      "current_pA": 540.0,
+      "brier": 0.0
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 1.0,
+      "current_pA": 810.0,
+      "brier": 0.0
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 1.0,
+      "current_pA": 1080.0,
+      "brier": 0.0
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 1.0,
+      "current_pA": 1620.0,
+      "brier": 0.00746607780456543
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 1.0,
+      "current_pA": 2430.0,
+      "brier": 0.06179404258728027
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 2.0,
+      "current_pA": 135.0,
+      "brier": 0.0
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 2.0,
+      "current_pA": 270.0,
+      "brier": 0.0
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 2.0,
+      "current_pA": 405.0,
+      "brier": 0.0
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 2.0,
+      "current_pA": 540.0,
+      "brier": 0.0
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 2.0,
+      "current_pA": 810.0,
+      "brier": 0.005326271057128906
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 2.0,
+      "current_pA": 1080.0,
+      "brier": 0.03610396385192871
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 2.0,
+      "current_pA": 1620.0,
+      "brier": 0.05451202392578125
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 2.0,
+      "current_pA": 2430.0,
+      "brier": 0.08158469200134277
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 5.0,
+      "current_pA": 135.0,
+      "brier": 0.0
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 5.0,
+      "current_pA": 270.0,
+      "brier": 0.0
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 5.0,
+      "current_pA": 405.0,
+      "brier": 0.011151552200317383
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 5.0,
+      "current_pA": 540.0,
+      "brier": 0.04511404037475586
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 5.0,
+      "current_pA": 810.0,
+      "brier": 0.060153961181640625
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 5.0,
+      "current_pA": 1080.0,
+      "brier": 0.07234644889831543
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 5.0,
+      "current_pA": 1620.0,
+      "brier": 0.019988059997558594
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 5.0,
+      "current_pA": 2430.0,
+      "brier": 0.0
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 10.0,
+      "current_pA": 135.0,
+      "brier": 0.0
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 10.0,
+      "current_pA": 270.0,
+      "brier": 0.019942760467529297
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 10.0,
+      "current_pA": 405.0,
+      "brier": 0.052770376205444336
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 10.0,
+      "current_pA": 540.0,
+      "brier": 0.060455322265625
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 10.0,
+      "current_pA": 810.0,
+      "brier": 0.0706794261932373
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 10.0,
+      "current_pA": 1080.0,
+      "brier": 0.03724408149719238
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 10.0,
+      "current_pA": 1620.0,
+      "brier": 4.76837158203125e-07
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 10.0,
+      "current_pA": 2430.0,
+      "brier": 0.0
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 20.0,
+      "current_pA": 135.0,
+      "brier": 0.004126787185668945
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 20.0,
+      "current_pA": 270.0,
+      "brier": 0.0567173957824707
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 20.0,
+      "current_pA": 405.0,
+      "brier": 0.0724639892578125
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 20.0,
+      "current_pA": 540.0,
+      "brier": 0.06645846366882324
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 20.0,
+      "current_pA": 810.0,
+      "brier": 0.054486751556396484
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 20.0,
+      "current_pA": 1080.0,
+      "brier": 0.013131141662597656
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 20.0,
+      "current_pA": 1620.0,
+      "brier": 0.0
+    },
+    {
+      "method": "diffusion",
+      "label": "Distilled + refined",
+      "duration_ms": 20.0,
+      "current_pA": 2430.0,
+      "brier": 0.0
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 1.0,
+      "current_pA": 135.0,
+      "brier": 0.0
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 1.0,
+      "current_pA": 270.0,
+      "brier": 0.0
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 1.0,
+      "current_pA": 405.0,
+      "brier": 0.0
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 1.0,
+      "current_pA": 540.0,
+      "brier": 0.0
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 1.0,
+      "current_pA": 810.0,
+      "brier": 0.0
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 1.0,
+      "current_pA": 1080.0,
+      "brier": 0.0
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 1.0,
+      "current_pA": 1620.0,
+      "brier": 0.006738424301147461
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 1.0,
+      "current_pA": 2430.0,
+      "brier": 0.06462216377258301
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 2.0,
+      "current_pA": 135.0,
+      "brier": 0.0
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 2.0,
+      "current_pA": 270.0,
+      "brier": 0.0
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 2.0,
+      "current_pA": 405.0,
+      "brier": 0.0
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 2.0,
+      "current_pA": 540.0,
+      "brier": 0.0
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 2.0,
+      "current_pA": 810.0,
+      "brier": 0.004727602005004883
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 2.0,
+      "current_pA": 1080.0,
+      "brier": 0.0386354923248291
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 2.0,
+      "current_pA": 1620.0,
+      "brier": 0.053815364837646484
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 2.0,
+      "current_pA": 2430.0,
+      "brier": 0.08034515380859375
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 5.0,
+      "current_pA": 135.0,
+      "brier": 0.0
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 5.0,
+      "current_pA": 270.0,
+      "brier": 0.0
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 5.0,
+      "current_pA": 405.0,
+      "brier": 0.011430978775024414
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 5.0,
+      "current_pA": 540.0,
+      "brier": 0.04942440986633301
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 5.0,
+      "current_pA": 810.0,
+      "brier": 0.059658050537109375
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 5.0,
+      "current_pA": 1080.0,
+      "brier": 0.07249736785888672
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 5.0,
+      "current_pA": 1620.0,
+      "brier": 0.0193331241607666
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 5.0,
+      "current_pA": 2430.0,
+      "brier": 0.0
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 10.0,
+      "current_pA": 135.0,
+      "brier": 0.0
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 10.0,
+      "current_pA": 270.0,
+      "brier": 0.020077228546142578
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 10.0,
+      "current_pA": 405.0,
+      "brier": 0.0560908317565918
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 10.0,
+      "current_pA": 540.0,
+      "brier": 0.06016278266906738
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 10.0,
+      "current_pA": 810.0,
+      "brier": 0.06832695007324219
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 10.0,
+      "current_pA": 1080.0,
+      "brier": 0.035685062408447266
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 10.0,
+      "current_pA": 1620.0,
+      "brier": 0.0
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 10.0,
+      "current_pA": 2430.0,
+      "brier": 0.0
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 20.0,
+      "current_pA": 135.0,
+      "brier": 0.0039691925048828125
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 20.0,
+      "current_pA": 270.0,
+      "brier": 0.05946946144104004
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 20.0,
+      "current_pA": 405.0,
+      "brier": 0.07283568382263184
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 20.0,
+      "current_pA": 540.0,
+      "brier": 0.06561946868896484
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 20.0,
+      "current_pA": 810.0,
+      "brier": 0.05137205123901367
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 20.0,
+      "current_pA": 1080.0,
+      "brier": 0.013277053833007812
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 20.0,
+      "current_pA": 1620.0,
+      "brier": 0.0
+    },
+    {
+      "method": "scratch",
+      "label": "From scratch",
+      "duration_ms": 20.0,
+      "current_pA": 2430.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 1.0,
+      "current_pA": 135.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 1.0,
+      "current_pA": 270.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 1.0,
+      "current_pA": 405.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 1.0,
+      "current_pA": 540.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 1.0,
+      "current_pA": 810.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 1.0,
+      "current_pA": 1080.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 1.0,
+      "current_pA": 1620.0,
+      "brier": 0.00722193717956543
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 1.0,
+      "current_pA": 2430.0,
+      "brier": 0.05094575881958008
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 2.0,
+      "current_pA": 135.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 2.0,
+      "current_pA": 270.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 2.0,
+      "current_pA": 405.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 2.0,
+      "current_pA": 540.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 2.0,
+      "current_pA": 810.0,
+      "brier": 0.005337715148925781
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 2.0,
+      "current_pA": 1080.0,
+      "brier": 0.03167104721069336
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 2.0,
+      "current_pA": 1620.0,
+      "brier": 0.054163455963134766
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 2.0,
+      "current_pA": 2430.0,
+      "brier": 0.0820014476776123
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 5.0,
+      "current_pA": 135.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 5.0,
+      "current_pA": 270.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 5.0,
+      "current_pA": 405.0,
+      "brier": 0.009860992431640625
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 5.0,
+      "current_pA": 540.0,
+      "brier": 0.03562498092651367
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 5.0,
+      "current_pA": 810.0,
+      "brier": 0.06113243103027344
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 5.0,
+      "current_pA": 1080.0,
+      "brier": 0.0775136947631836
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 5.0,
+      "current_pA": 1620.0,
+      "brier": 0.02062249183654785
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 5.0,
+      "current_pA": 2430.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 10.0,
+      "current_pA": 135.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 10.0,
+      "current_pA": 270.0,
+      "brier": 0.017382383346557617
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 10.0,
+      "current_pA": 405.0,
+      "brier": 0.050545454025268555
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 10.0,
+      "current_pA": 540.0,
+      "brier": 0.06676506996154785
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 10.0,
+      "current_pA": 810.0,
+      "brier": 0.07298755645751953
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 10.0,
+      "current_pA": 1080.0,
+      "brier": 0.036530494689941406
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 10.0,
+      "current_pA": 1620.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 10.0,
+      "current_pA": 2430.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 20.0,
+      "current_pA": 135.0,
+      "brier": 0.004208564758300781
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 20.0,
+      "current_pA": 270.0,
+      "brier": 0.05570387840270996
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 20.0,
+      "current_pA": 405.0,
+      "brier": 0.0823965072631836
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 20.0,
+      "current_pA": 540.0,
+      "brier": 0.07080984115600586
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 20.0,
+      "current_pA": 810.0,
+      "brier": 0.05852866172790527
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 20.0,
+      "current_pA": 1080.0,
+      "brier": 0.014214515686035156
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 20.0,
+      "current_pA": 1620.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point-residual",
+      "label": "Residual ensemble",
+      "duration_ms": 20.0,
+      "current_pA": 2430.0,
+      "brier": 0.0
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 1.0,
+      "current_pA": 135.0,
+      "brier": 0.0
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 1.0,
+      "current_pA": 270.0,
+      "brier": 0.0
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 1.0,
+      "current_pA": 405.0,
+      "brier": 0.0
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 1.0,
+      "current_pA": 540.0,
+      "brier": 0.0
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 1.0,
+      "current_pA": 810.0,
+      "brier": 0.0
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 1.0,
+      "current_pA": 1080.0,
+      "brier": 0.0
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 1.0,
+      "current_pA": 1620.0,
+      "brier": 0.006804227828979492
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 1.0,
+      "current_pA": 2430.0,
+      "brier": 0.05414104461669922
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 2.0,
+      "current_pA": 135.0,
+      "brier": 0.0
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 2.0,
+      "current_pA": 270.0,
+      "brier": 0.0
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 2.0,
+      "current_pA": 405.0,
+      "brier": 0.0
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 2.0,
+      "current_pA": 540.0,
+      "brier": 0.0
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 2.0,
+      "current_pA": 810.0,
+      "brier": 0.005006313323974609
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 2.0,
+      "current_pA": 1080.0,
+      "brier": 0.034400224685668945
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 2.0,
+      "current_pA": 1620.0,
+      "brier": 0.05308055877685547
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 2.0,
+      "current_pA": 2430.0,
+      "brier": 0.08081722259521484
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 5.0,
+      "current_pA": 135.0,
+      "brier": 0.0
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 5.0,
+      "current_pA": 270.0,
+      "brier": 0.0
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 5.0,
+      "current_pA": 405.0,
+      "brier": 0.010147809982299805
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 5.0,
+      "current_pA": 540.0,
+      "brier": 0.04171133041381836
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 5.0,
+      "current_pA": 810.0,
+      "brier": 0.05937314033508301
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 5.0,
+      "current_pA": 1080.0,
+      "brier": 0.07107329368591309
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 5.0,
+      "current_pA": 1620.0,
+      "brier": 0.018345355987548828
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 5.0,
+      "current_pA": 2430.0,
+      "brier": 0.0
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 10.0,
+      "current_pA": 135.0,
+      "brier": 0.0
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 10.0,
+      "current_pA": 270.0,
+      "brier": 0.019447803497314453
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 10.0,
+      "current_pA": 405.0,
+      "brier": 0.05203819274902344
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 10.0,
+      "current_pA": 540.0,
+      "brier": 0.06098055839538574
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 10.0,
+      "current_pA": 810.0,
+      "brier": 0.0696115493774414
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 10.0,
+      "current_pA": 1080.0,
+      "brier": 0.03591322898864746
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 10.0,
+      "current_pA": 1620.0,
+      "brier": 0.0
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 10.0,
+      "current_pA": 2430.0,
+      "brier": 0.0
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 20.0,
+      "current_pA": 135.0,
+      "brier": 0.004296302795410156
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 20.0,
+      "current_pA": 270.0,
+      "brier": 0.0587003231048584
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 20.0,
+      "current_pA": 405.0,
+      "brier": 0.07388830184936523
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 20.0,
+      "current_pA": 540.0,
+      "brier": 0.06719756126403809
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 20.0,
+      "current_pA": 810.0,
+      "brier": 0.05524444580078125
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 20.0,
+      "current_pA": 1080.0,
+      "brier": 0.01297307014465332
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 20.0,
+      "current_pA": 1620.0,
+      "brier": 0.0
+    },
+    {
+      "method": "mdn",
+      "label": "MDN",
+      "duration_ms": 20.0,
+      "current_pA": 2430.0,
+      "brier": 0.0
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 1.0,
+      "current_pA": 135.0,
+      "brier": 0.0
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 1.0,
+      "current_pA": 270.0,
+      "brier": 0.0
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 1.0,
+      "current_pA": 405.0,
+      "brier": 0.0
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 1.0,
+      "current_pA": 540.0,
+      "brier": 0.0
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 1.0,
+      "current_pA": 810.0,
+      "brier": 0.0
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 1.0,
+      "current_pA": 1080.0,
+      "brier": 0.0
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 1.0,
+      "current_pA": 1620.0,
+      "brier": 0.006333351135253906
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 1.0,
+      "current_pA": 2430.0,
+      "brier": 0.05434989929199219
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 2.0,
+      "current_pA": 135.0,
+      "brier": 0.0
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 2.0,
+      "current_pA": 270.0,
+      "brier": 0.0
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 2.0,
+      "current_pA": 405.0,
+      "brier": 0.0
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 2.0,
+      "current_pA": 540.0,
+      "brier": 0.0
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 2.0,
+      "current_pA": 810.0,
+      "brier": 0.0047948360443115234
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 2.0,
+      "current_pA": 1080.0,
+      "brier": 0.03274965286254883
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 2.0,
+      "current_pA": 1620.0,
+      "brier": 0.05116081237792969
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 2.0,
+      "current_pA": 2430.0,
+      "brier": 0.07937455177307129
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 5.0,
+      "current_pA": 135.0,
+      "brier": 0.0
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 5.0,
+      "current_pA": 270.0,
+      "brier": 0.0
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 5.0,
+      "current_pA": 405.0,
+      "brier": 0.010408163070678711
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 5.0,
+      "current_pA": 540.0,
+      "brier": 0.04002094268798828
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 5.0,
+      "current_pA": 810.0,
+      "brier": 0.05940437316894531
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 5.0,
+      "current_pA": 1080.0,
+      "brier": 0.06978321075439453
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 5.0,
+      "current_pA": 1620.0,
+      "brier": 0.018491744995117188
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 5.0,
+      "current_pA": 2430.0,
+      "brier": 0.0
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 10.0,
+      "current_pA": 135.0,
+      "brier": 0.0
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 10.0,
+      "current_pA": 270.0,
+      "brier": 0.01703667640686035
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 10.0,
+      "current_pA": 405.0,
+      "brier": 0.05110907554626465
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 10.0,
+      "current_pA": 540.0,
+      "brier": 0.05948138236999512
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 10.0,
+      "current_pA": 810.0,
+      "brier": 0.06750702857971191
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 10.0,
+      "current_pA": 1080.0,
+      "brier": 0.03424811363220215
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 10.0,
+      "current_pA": 1620.0,
+      "brier": 0.0
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 10.0,
+      "current_pA": 2430.0,
+      "brier": 0.0
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 20.0,
+      "current_pA": 135.0,
+      "brier": 0.004189491271972656
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 20.0,
+      "current_pA": 270.0,
+      "brier": 0.05730414390563965
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 20.0,
+      "current_pA": 405.0,
+      "brier": 0.07184171676635742
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 20.0,
+      "current_pA": 540.0,
+      "brier": 0.06490778923034668
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 20.0,
+      "current_pA": 810.0,
+      "brier": 0.05232977867126465
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 20.0,
+      "current_pA": 1080.0,
+      "brier": 0.012935400009155273
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 20.0,
+      "current_pA": 1620.0,
+      "brier": 0.0
+    },
+    {
+      "method": "flow",
+      "label": "Spline flow",
+      "duration_ms": 20.0,
+      "current_pA": 2430.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 1.0,
+      "current_pA": 135.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 1.0,
+      "current_pA": 270.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 1.0,
+      "current_pA": 405.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 1.0,
+      "current_pA": 540.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 1.0,
+      "current_pA": 810.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 1.0,
+      "current_pA": 1080.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 1.0,
+      "current_pA": 1620.0,
+      "brier": 0.0107421875
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 1.0,
+      "current_pA": 2430.0,
+      "brier": 0.0703125
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 2.0,
+      "current_pA": 135.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 2.0,
+      "current_pA": 270.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 2.0,
+      "current_pA": 405.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 2.0,
+      "current_pA": 540.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 2.0,
+      "current_pA": 810.0,
+      "brier": 0.005859375
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 2.0,
+      "current_pA": 1080.0,
+      "brier": 0.0439453125
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 2.0,
+      "current_pA": 1620.0,
+      "brier": 0.06640625
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 2.0,
+      "current_pA": 2430.0,
+      "brier": 0.1162109375
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 5.0,
+      "current_pA": 135.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 5.0,
+      "current_pA": 270.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 5.0,
+      "current_pA": 405.0,
+      "brier": 0.013671875
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 5.0,
+      "current_pA": 540.0,
+      "brier": 0.0556640625
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 5.0,
+      "current_pA": 810.0,
+      "brier": 0.08203125
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 5.0,
+      "current_pA": 1080.0,
+      "brier": 0.0986328125
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 5.0,
+      "current_pA": 1620.0,
+      "brier": 0.025390625
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 5.0,
+      "current_pA": 2430.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 10.0,
+      "current_pA": 135.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 10.0,
+      "current_pA": 270.0,
+      "brier": 0.0263671875
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 10.0,
+      "current_pA": 405.0,
+      "brier": 0.0703125
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 10.0,
+      "current_pA": 540.0,
+      "brier": 0.0859375
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 10.0,
+      "current_pA": 810.0,
+      "brier": 0.1083984375
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 10.0,
+      "current_pA": 1080.0,
+      "brier": 0.048828125
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 10.0,
+      "current_pA": 1620.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 10.0,
+      "current_pA": 2430.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 20.0,
+      "current_pA": 135.0,
+      "brier": 0.005859375
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 20.0,
+      "current_pA": 270.0,
+      "brier": 0.0712890625
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 20.0,
+      "current_pA": 405.0,
+      "brier": 0.115234375
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 20.0,
+      "current_pA": 540.0,
+      "brier": 0.0927734375
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 20.0,
+      "current_pA": 810.0,
+      "brier": 0.087890625
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 20.0,
+      "current_pA": 1080.0,
+      "brier": 0.015625
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 20.0,
+      "current_pA": 1620.0,
+      "brier": 0.0
+    },
+    {
+      "method": "point",
+      "label": "Point estimate",
+      "duration_ms": 20.0,
+      "current_pA": 2430.0,
+      "brier": 0.0
+    }
+  ]
+}
