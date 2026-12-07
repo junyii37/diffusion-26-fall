@@ -1,0 +1,170 @@
+{
+  "5/fixed/direct": {
+    "threshold": 0.89,
+    "accuracy": 0.9140625,
+    "lcb": 0.9013773375972985,
+    "shots": 2.2421875,
+    "eligible": true
+  },
+  "5/fixed/diffusion": {
+    "threshold": 0.8200000000000001,
+    "accuracy": 0.91796875,
+    "lcb": 0.9055229537151896,
+    "shots": 2.338541666666667,
+    "eligible": true
+  },
+  "5/fixed/additive": {
+    "threshold": 0.97,
+    "accuracy": 0.8756510416666666,
+    "lcb": 0.8609415403207502,
+    "shots": 3.5618489583333335,
+    "eligible": false
+  },
+  "5/fixed/gaussian": {
+    "threshold": 0.98,
+    "accuracy": 0.7037760416666666,
+    "lcb": 0.6840090626559789,
+    "shots": 2.882161458333333,
+    "eligible": false
+  },
+  "5/adaptive/direct": {
+    "threshold": 0.9199999999999999,
+    "accuracy": 0.9147135416666666,
+    "lcb": 0.9020677606166186,
+    "shots": 2.44140625,
+    "eligible": true
+  },
+  "5/adaptive/diffusion": {
+    "threshold": 0.8300000000000001,
+    "accuracy": 0.9140625,
+    "lcb": 0.9013773375972985,
+    "shots": 2.403645833333333,
+    "eligible": true
+  },
+  "5/adaptive/additive": {
+    "threshold": 0.97,
+    "accuracy": 0.8736979166666666,
+    "lcb": 0.8588987080761536,
+    "shots": 3.564453125,
+    "eligible": false
+  },
+  "5/adaptive/gaussian": {
+    "threshold": 0.95,
+    "accuracy": 0.70703125,
+    "lcb": 0.6873211042480424,
+    "shots": 2.400390625,
+    "eligible": false
+  },
+  "5/random/direct": {
+    "threshold": 0.9968377223398316,
+    "accuracy": 0.9029947916666666,
+    "lcb": 0.8896692388502492,
+    "shots": 4.293619791666666,
+    "eligible": false
+  },
+  "5/random/diffusion": {
+    "threshold": 0.98,
+    "accuracy": 0.9108072916666666,
+    "lcb": 0.8979281866660063,
+    "shots": 4.975260416666666,
+    "eligible": false
+  },
+  "5/random/additive": {
+    "threshold": 0.95,
+    "accuracy": 0.8561197916666666,
+    "lcb": 0.8405596981230707,
+    "shots": 3.373046875,
+    "eligible": false
+  },
+  "5/random/gaussian": {
+    "threshold": 0.95,
+    "accuracy": 0.69140625,
+    "lcb": 0.6714338396599759,
+    "shots": 2.501953125,
+    "eligible": false
+  },
+  "9/fixed/direct": {
+    "threshold": 0.8500000000000001,
+    "accuracy": 0.9147135416666666,
+    "lcb": 0.9020677606166186,
+    "shots": 2.1640625,
+    "eligible": true
+  },
+  "9/fixed/diffusion": {
+    "threshold": 0.78,
+    "accuracy": 0.9173177083333334,
+    "lcb": 0.9048314974656796,
+    "shots": 2.220703125,
+    "eligible": true
+  },
+  "9/fixed/additive": {
+    "threshold": 0.9199999999999999,
+    "accuracy": 0.8834635416666666,
+    "lcb": 0.8691241757555894,
+    "shots": 3.4680989583333335,
+    "eligible": false
+  },
+  "9/fixed/gaussian": {
+    "threshold": 0.98,
+    "accuracy": 0.7096354166666666,
+    "lcb": 0.689971584028759,
+    "shots": 3.3893229166666665,
+    "eligible": false
+  },
+  "9/adaptive/direct": {
+    "threshold": 0.87,
+    "accuracy": 0.9166666666666666,
+    "lcb": 0.9041402522414849,
+    "shots": 2.294270833333333,
+    "eligible": true
+  },
+  "9/adaptive/diffusion": {
+    "threshold": 0.79,
+    "accuracy": 0.9140625,
+    "lcb": 0.9013773375972985,
+    "shots": 2.238932291666667,
+    "eligible": true
+  },
+  "9/adaptive/additive": {
+    "threshold": 0.9199999999999999,
+    "accuracy": 0.884765625,
+    "lcb": 0.8704897778015096,
+    "shots": 3.4557291666666665,
+    "eligible": false
+  },
+  "9/adaptive/gaussian": {
+    "threshold": 0.95,
+    "accuracy": 0.7083333333333334,
+    "lcb": 0.6886462496539583,
+    "shots": 2.668619791666667,
+    "eligible": false
+  },
+  "9/random/direct": {
+    "threshold": 0.88,
+    "accuracy": 0.9140625,
+    "lcb": 0.9013773375972985,
+    "shots": 2.923177083333333,
+    "eligible": true
+  },
+  "9/random/diffusion": {
+    "threshold": 0.8200000000000001,
+    "accuracy": 0.9192708333333334,
+    "lcb": 0.9069065084355735,
+    "shots": 3.140625,
+    "eligible": true
+  },
+  "9/random/additive": {
+    "threshold": 0.97,
+    "accuracy": 0.8834635416666666,
+    "lcb": 0.8691241757555894,
+    "shots": 4.637369791666666,
+    "eligible": false
+  },
+  "9/random/gaussian": {
+    "threshold": 0.98,
+    "accuracy": 0.6998697916666666,
+    "lcb": 0.6800361498483033,
+    "shots": 3.59765625,
+    "eligible": false
+  }
+}
