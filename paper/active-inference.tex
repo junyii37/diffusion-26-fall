@@ -52,3 +52,31 @@ Amortized adaptive design draws on \href{https://arxiv.org/abs/2103.02438}{Foste
 \includegraphics[width=0.98\linewidth]{../docs/claim-check/fourth-sweep.png}
 \end{center}
 \captext{All ten iSteps recordings at the designated $+200$ pA fourth injection. Each point averages a 20 ms window of voltage. The black curve is the measured response, orange is frozen one-step diffusion, and green is the interpolation of the three observed responses. Each panel is one cell.}
+
+
+\clearpage
+\section{Cross-duration prediction in recorded rat cortical cells}
+We tested three long current-clamp recordings per cell as the only observed voltages. All 44 cells in the pinned \href{https://doi.org/10.1016/j.patter.2023.100855}{Reva, Rossert et al.} SSCx archive had compatible long-current inputs and held-out 50 ms current steps. We sealed predictions before retrieving the short-pulse voltage channels. Each of 1,142 queries was conditional on the same three long traces from its cell. The primary event was an upward crossing of $-10$ mV during the pulse or within 4 ms after offset. Scores averaged over queries within each cell and then over cells. We also clustered paired resampling by the 13 acquisition dates.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Frozen method & 50 ms Brier & 3.5 ms Brier & 50 ms latency MAE (ms)\\
+\midrule
+One-step diffusion & 0.0477 & 0.2571 & 12.34\\
+Another cell's diffusion samples & 0.0490 & 0.2571 & 11.63\\
+Prior samples & 0.0501 & 0.2432 & 10.04\\
+Conditional flow & 0.0520 & 0.2571 & 12.03\\
+Mixture density network & 0.0537 & 0.2514 & 10.54\\
+Direct regression with residuals & 0.0572 & 0.2473 & 9.95\\
+\bottomrule
+\end{tabular}
+\end{center}
+At 50 ms, 1,077 sweeps fired and 65 were silent. At a probability threshold of 0.5, diffusion identified every firing sweep and five silent sweeps. Its mean assigned probability was 98.9\% against a cell-weighted firing rate of 94.4\%. Its Brier difference against flow was $-0.0043$ with date-clustered interval $[-0.0078,-0.0004]$ and cell-bootstrap interval $[-0.0104,0.0007]$. The advantage against the residual control or swapped-cell posterior was inconclusive. For 35 cells with a separate positive 3.5 ms pulse, all received probability one from diffusion and 26 actually fired.
+
+\begin{center}
+\includegraphics[width=.92\linewidth]{../docs/cross-waveform/first-spike.png}
+\end{center}
+\captext{Observed and predicted cumulative incidence of first spikes, with cells weighted equally. The orange dashed curve adjusts current gain using just the three long traces. Dotted vertical lines mark pulse offsets.}
+
+An exploratory timing check found that at 5 ms from onset of the longer short pulse, diffusion predicted that 81.9\% had fired, compared with 4.5\% observed. Fitting one current gain per cell using the three observed latencies reduced censored latency MAE from 12.34 to 7.90 ms but increased event Brier from 0.0477 to 0.0890. The same correction also helped other samplers. With short-pulse labels from other dates, a logistic model using current and observed long-sweep counts reached 0.0349. \href{https://github.com/junyii37/diffusion-26-fall/tree/main/docs/cross-waveform}{Sealed forecasts, held-out responses, calibration and all scoring code.}

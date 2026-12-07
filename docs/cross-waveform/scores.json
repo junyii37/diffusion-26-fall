@@ -1,0 +1,7183 @@
+{
+ "forecast_sha256": "baeddc209e578a8376b2c4891c74939192bc838b3b238a608d371c99867babff",
+ "families": {
+  "APWaveform": {
+   "cells": 44,
+   "dates": 13,
+   "queries": 1142,
+   "positive": 1077,
+   "mixed_cells": 24,
+   "cell_ids": [
+    "C060109A1-SR-C1",
+    "C060109A2-SR-C1",
+    "C060109A3-SR-C1",
+    "C060110A2-SR-C1",
+    "C060110A3-SR-C1",
+    "C060110A5-SR-C1",
+    "C060112A1-SR-C1",
+    "C060112A3-SR-C1",
+    "C060112A4-SR-C1",
+    "C060112A6-SR-C1",
+    "C060112A7-SR-C1",
+    "C060114A2-SR-C1",
+    "C060114A4-SR-C1",
+    "C060114A5-SR-C1",
+    "C060114A6-SR-C1",
+    "C060114A7-SR-C1",
+    "C060116A1-SR-C1",
+    "C060116A3-SR-C1",
+    "C060116A4-SR-C1",
+    "C060116A5-SR-C1",
+    "C060116A6-SR-C1",
+    "C060116A7-SR-C1",
+    "C060202A1-SR-C1",
+    "C060202A2-SR-C1",
+    "C060202A4-SR-C1",
+    "C060202A5-SR-C1",
+    "C060202A6-SR-C1",
+    "C060209A3-SR-C1",
+    "C061121A1-SR-C1",
+    "C061128A1-SR-C1",
+    "C061128A3-SR-C1",
+    "C061128A4-SR-C1",
+    "C061128A5-SR-C1",
+    "C061128B1-SR-C1",
+    "C061128B2-SR-C1",
+    "C061129A1-SR-C1",
+    "C061129A3-SR-C1",
+    "C061208A2-SR-C1",
+    "C061208A3-SR-C1",
+    "C061208B1-SR-C1",
+    "C061208B2-SR-C1",
+    "C070109A4-C1",
+    "C080501A5-SR-C1",
+    "C080501B2-SR-C1"
+   ],
+   "per_cell": {
+    "constant-half": [
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.5,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.5,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.8518518518518519,
+      "mean_probability": 0.5,
+      "rate": 0.8518518518518519,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.5,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.5,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.5,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.5,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.5,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.9629629629629629,
+      "mean_probability": 0.5,
+      "rate": 0.9629629629629629,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.5,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.92,
+      "mean_probability": 0.5,
+      "rate": 0.92,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.9,
+      "mean_probability": 0.5,
+      "rate": 0.9,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.9,
+      "mean_probability": 0.5,
+      "rate": 0.9,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.9666666666666667,
+      "mean_probability": 0.5,
+      "rate": 0.9666666666666667,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.9,
+      "mean_probability": 0.5,
+      "rate": 0.9,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.9,
+      "mean_probability": 0.5,
+      "rate": 0.9,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.9,
+      "mean_probability": 0.5,
+      "rate": 0.9,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.92,
+      "mean_probability": 0.5,
+      "rate": 0.92,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.875,
+      "mean_probability": 0.5,
+      "rate": 0.875,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.8333333333333334,
+      "mean_probability": 0.5,
+      "rate": 0.8333333333333334,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.8636363636363636,
+      "mean_probability": 0.5,
+      "rate": 0.8636363636363636,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.88,
+      "mean_probability": 0.5,
+      "rate": 0.88,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.8947368421052632,
+      "mean_probability": 0.5,
+      "rate": 0.8947368421052632,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.9333333333333333,
+      "mean_probability": 0.5,
+      "rate": 0.9333333333333333,
+      "auc": 0.5
+     }
+    ],
+    "diffusion": [
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.001736111111111111,
+      "accuracy": 1.0,
+      "mean_probability": 0.9861111111111112,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.031280517578125,
+      "accuracy": 1.0,
+      "mean_probability": 0.935546875,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.00010850694444444444,
+      "accuracy": 1.0,
+      "mean_probability": 0.9965277777777778,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.088134765625,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.9878472222222222,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.08955439814814815,
+      "accuracy": 0.8518518518518519,
+      "mean_probability": 0.9652777777777778,
+      "rate": 0.8518518518518519,
+      "auc": 0.875
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.054931640625,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.9670138888888888,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.018337673611111112,
+      "accuracy": 1.0,
+      "mean_probability": 0.9548611111111112,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.024992766203703703,
+      "accuracy": 0.9629629629629629,
+      "mean_probability": 0.9548611111111112,
+      "rate": 0.9629629629629629,
+      "auc": 0.9615384615384616
+     },
+     {
+      "brier": 0.016954210069444444,
+      "accuracy": 1.0,
+      "mean_probability": 0.9322916666666666,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.00048828125,
+      "accuracy": 1.0,
+      "mean_probability": 0.92625,
+      "rate": 0.92,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.1,
+      "accuracy": 0.9,
+      "mean_probability": 1.0,
+      "rate": 0.9,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.1,
+      "accuracy": 0.9,
+      "mean_probability": 1.0,
+      "rate": 0.9,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0226806640625,
+      "accuracy": 0.9666666666666667,
+      "mean_probability": 0.9734375,
+      "rate": 0.9666666666666667,
+      "auc": 0.9655172413793103
+     },
+     {
+      "brier": 0.090869140625,
+      "accuracy": 0.9,
+      "mean_probability": 0.99375,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.1,
+      "accuracy": 0.9,
+      "mean_probability": 1.0,
+      "rate": 0.9,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.026611328125,
+      "accuracy": 0.9,
+      "mean_probability": 0.95,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.08,
+      "accuracy": 0.92,
+      "mean_probability": 1.0,
+      "rate": 0.92,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.125,
+      "accuracy": 0.875,
+      "mean_probability": 1.0,
+      "rate": 0.875,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.14164225260416666,
+      "accuracy": 0.8333333333333334,
+      "mean_probability": 0.9869791666666666,
+      "rate": 0.8333333333333334,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.13636363636363635,
+      "accuracy": 0.8636363636363636,
+      "mean_probability": 1.0,
+      "rate": 0.8636363636363636,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.12,
+      "accuracy": 0.88,
+      "mean_probability": 1.0,
+      "rate": 0.88,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.10526315789473684,
+      "accuracy": 0.8947368421052632,
+      "mean_probability": 1.0,
+      "rate": 0.8947368421052632,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.06666666666666667,
+      "accuracy": 0.9333333333333333,
+      "mean_probability": 1.0,
+      "rate": 0.9333333333333333,
+      "auc": 0.5
+     }
+    ],
+    "flow": [
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.14470305266203703,
+      "accuracy": 0.8518518518518519,
+      "mean_probability": 0.9982638888888888,
+      "rate": 0.8518518518518519,
+      "auc": 0.875
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.107666015625,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.9982638888888888,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.00043402777777777775,
+      "accuracy": 1.0,
+      "mean_probability": 0.9930555555555556,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.037037037037037035,
+      "accuracy": 0.9629629629629629,
+      "mean_probability": 1.0,
+      "rate": 0.9629629629629629,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.10093858506944445,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.9947916666666666,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.00029296875,
+      "accuracy": 1.0,
+      "mean_probability": 0.92,
+      "rate": 0.92,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0968994140625,
+      "accuracy": 0.9,
+      "mean_probability": 0.9984375,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.1,
+      "accuracy": 0.9,
+      "mean_probability": 1.0,
+      "rate": 0.9,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.03231608072916667,
+      "accuracy": 0.9666666666666667,
+      "mean_probability": 0.9984375,
+      "rate": 0.9666666666666667,
+      "auc": 0.9655172413793103
+     },
+     {
+      "brier": 0.1,
+      "accuracy": 0.9,
+      "mean_probability": 1.0,
+      "rate": 0.9,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.1,
+      "accuracy": 0.9,
+      "mean_probability": 1.0,
+      "rate": 0.9,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0041259765625,
+      "accuracy": 1.0,
+      "mean_probability": 0.9203125,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.08,
+      "accuracy": 0.92,
+      "mean_probability": 1.0,
+      "rate": 0.92,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.125,
+      "accuracy": 0.875,
+      "mean_probability": 1.0,
+      "rate": 0.875,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.16666666666666666,
+      "accuracy": 0.8333333333333334,
+      "mean_probability": 1.0,
+      "rate": 0.8333333333333334,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.1321688565340909,
+      "accuracy": 0.8636363636363636,
+      "mean_probability": 0.9957386363636364,
+      "rate": 0.8636363636363636,
+      "auc": 0.9210526315789473
+     },
+     {
+      "brier": 0.12,
+      "accuracy": 0.88,
+      "mean_probability": 1.0,
+      "rate": 0.88,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.10526315789473684,
+      "accuracy": 0.8947368421052632,
+      "mean_probability": 1.0,
+      "rate": 0.8947368421052632,
+      "auc": 0.5
+     },
+     {
+      "brier": 2.44140625e-05,
+      "accuracy": 1.0,
+      "mean_probability": 0.9984375,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.06666666666666667,
+      "accuracy": 0.9333333333333333,
+      "mean_probability": 1.0,
+      "rate": 0.9333333333333333,
+      "auc": 0.5
+     }
+    ],
+    "long-event": [
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.3833015711330082e-08,
+      "accuracy": 1.0,
+      "mean_probability": 0.9999598395018818,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 4.88635580113541e-07,
+      "accuracy": 1.0,
+      "mean_probability": 0.9997675036160066,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.11097943338848414,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.9999341399315457,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.8888888888888888,
+      "accuracy": 0.1111111111111111,
+      "mean_probability": 0.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.14789202863119025,
+      "accuracy": 0.8518518518518519,
+      "mean_probability": 0.9998718638194979,
+      "rate": 0.8518518518518519,
+      "auc": 0.875
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.11051870582644362,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.9997033943417476,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.11078996967170844,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.9998393124942138,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.8888888888888888,
+      "accuracy": 0.1111111111111111,
+      "mean_probability": 0.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 1.7891920997811237e-08,
+      "accuracy": 1.0,
+      "mean_probability": 0.9999560142268158,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.11108975534036329,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.9999893205749495,
+      "rate": 0.8888888888888888,
+      "auc": 0.6666666666666667
+     },
+     {
+      "brier": 0.037008934696375666,
+      "accuracy": 0.9629629629629629,
+      "mean_probability": 0.9999672508007158,
+      "rate": 0.9629629629629629,
+      "auc": 0.9615384615384616
+     },
+     {
+      "brier": 0.11106320108388842,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.9999760422609785,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.1019298102439431,
+      "accuracy": 0.76,
+      "mean_probability": 0.7354986452354407,
+      "rate": 0.92,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0277912185005313,
+      "accuracy": 1.0,
+      "mean_probability": 0.9330915647177804,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.099272623029508,
+      "accuracy": 0.9,
+      "mean_probability": 0.9996356330091508,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.033256216362307287,
+      "accuracy": 0.9666666666666667,
+      "mean_probability": 0.9998690386302428,
+      "rate": 0.9666666666666667,
+      "auc": 0.9310344827586207
+     },
+     {
+      "brier": 0.09993110918898118,
+      "accuracy": 0.9,
+      "mean_probability": 0.9999655476928704,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.09836142480846573,
+      "accuracy": 0.9,
+      "mean_probability": 0.9991772958632602,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.019071972227759904,
+      "accuracy": 1.0,
+      "mean_probability": 0.9465136094510841,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0998179117670317,
+      "accuracy": 0.9,
+      "mean_probability": 0.9999089101117039,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.92,
+      "accuracy": 0.08,
+      "mean_probability": 0.0,
+      "rate": 0.92,
+      "auc": 0.5
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.875,
+      "accuracy": 0.125,
+      "mean_probability": 0.0,
+      "rate": 0.875,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.16648284464142446,
+      "accuracy": 0.8333333333333334,
+      "mean_probability": 0.999908063414154,
+      "rate": 0.8333333333333334,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.13636363636363635,
+      "accuracy": 0.8636363636363636,
+      "mean_probability": 1.0,
+      "rate": 0.8636363636363636,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.88,
+      "accuracy": 0.12,
+      "mean_probability": 0.0,
+      "rate": 0.88,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.8947368421052632,
+      "accuracy": 0.10526315789473684,
+      "mean_probability": 0.0,
+      "rate": 0.8947368421052632,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.02781296162306325,
+      "accuracy": 0.9,
+      "mean_probability": 0.9333855778381179,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.06650894212183117,
+      "accuracy": 0.9333333333333333,
+      "mean_probability": 0.999888268278999,
+      "rate": 0.9333333333333333,
+      "auc": 0.9821428571428572
+     }
+    ],
+    "mdn": [
+     {
+      "brier": 0.025349934895833332,
+      "accuracy": 1.0,
+      "mean_probability": 0.9283854166666666,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.033203125,
+      "accuracy": 1.0,
+      "mean_probability": 0.90234375,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.001983642578125,
+      "accuracy": 1.0,
+      "mean_probability": 0.982421875,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.010498046875,
+      "accuracy": 1.0,
+      "mean_probability": 0.9565972222222222,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.053032769097222224,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.8802083333333334,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0576171875,
+      "accuracy": 0.875,
+      "mean_probability": 0.8828125,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.06898328993055555,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.859375,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.03176540798611111,
+      "accuracy": 1.0,
+      "mean_probability": 0.8177083333333334,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.10515227141203703,
+      "accuracy": 0.8148148148148148,
+      "mean_probability": 0.6880787037037037,
+      "rate": 0.8518518518518519,
+      "auc": 0.9891304347826086
+     },
+     {
+      "brier": 0.107666015625,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.9982638888888888,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.107666015625,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.9982638888888888,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.0234375,
+      "accuracy": 1.0,
+      "mean_probability": 0.8506944444444444,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.1166720920138889,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.8072916666666666,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.1570728443287037,
+      "accuracy": 0.8148148148148148,
+      "mean_probability": 0.734375,
+      "rate": 0.9629629629629629,
+      "auc": 0.9615384615384616
+     },
+     {
+      "brier": 0.021809895833333332,
+      "accuracy": 1.0,
+      "mean_probability": 0.8854166666666666,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.061513671875,
+      "accuracy": 0.92,
+      "mean_probability": 0.984375,
+      "rate": 0.92,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.03793733016304348,
+      "accuracy": 0.9130434782608695,
+      "mean_probability": 0.9266304347826086,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0739501953125,
+      "accuracy": 0.9,
+      "mean_probability": 0.9828125,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.1,
+      "accuracy": 0.9,
+      "mean_probability": 1.0,
+      "rate": 0.9,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.04796549479166667,
+      "accuracy": 0.9333333333333333,
+      "mean_probability": 0.88125,
+      "rate": 0.9666666666666667,
+      "auc": 0.9655172413793103
+     },
+     {
+      "brier": 0.0432373046875,
+      "accuracy": 0.9,
+      "mean_probability": 0.8140625,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.09384765625,
+      "accuracy": 0.9,
+      "mean_probability": 0.996875,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.000146484375,
+      "accuracy": 1.0,
+      "mean_probability": 0.9953125,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0583984375,
+      "accuracy": 0.9,
+      "mean_probability": 0.7791666666666667,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.08,
+      "accuracy": 0.92,
+      "mean_probability": 1.0,
+      "rate": 0.92,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.125,
+      "accuracy": 0.875,
+      "mean_probability": 1.0,
+      "rate": 0.875,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.037353515625,
+      "accuracy": 1.0,
+      "mean_probability": 0.7916666666666666,
+      "rate": 0.8333333333333334,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.045842950994318184,
+      "accuracy": 0.8636363636363636,
+      "mean_probability": 0.9126420454545454,
+      "rate": 0.8636363636363636,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.12,
+      "accuracy": 0.88,
+      "mean_probability": 1.0,
+      "rate": 0.88,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.10526315789473684,
+      "accuracy": 0.8947368421052632,
+      "mean_probability": 1.0,
+      "rate": 0.8947368421052632,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.011962890625,
+      "accuracy": 1.0,
+      "mean_probability": 0.95625,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.06460774739583333,
+      "accuracy": 0.9333333333333333,
+      "mean_probability": 0.9984375,
+      "rate": 0.9333333333333333,
+      "auc": 0.9821428571428572
+     }
+    ],
+    "point": [
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.125,
+      "accuracy": 0.875,
+      "mean_probability": 0.875,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.8888888888888888,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.8888888888888888,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.75,
+      "mean_probability": 0.75,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.8888888888888888,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.7777777777777778,
+      "rate": 0.8888888888888888,
+      "auc": 0.9375
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.18518518518518517,
+      "accuracy": 0.8148148148148148,
+      "mean_probability": 0.6666666666666666,
+      "rate": 0.8518518518518519,
+      "auc": 0.8913043478260869
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 0.8888888888888888,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.7777777777777778,
+      "rate": 0.8888888888888888,
+      "auc": 0.9375
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.3333333333333333,
+      "accuracy": 0.6666666666666666,
+      "mean_probability": 0.6666666666666666,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 0.8888888888888888,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.07407407407407407,
+      "accuracy": 0.9259259259259259,
+      "mean_probability": 0.8888888888888888,
+      "rate": 0.9629629629629629,
+      "auc": 0.9615384615384616
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.7777777777777778,
+      "rate": 0.8888888888888888,
+      "auc": 0.9375
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 0.92,
+      "rate": 0.92,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.1,
+      "accuracy": 0.9,
+      "mean_probability": 0.8,
+      "rate": 0.9,
+      "auc": 0.9444444444444444
+     },
+     {
+      "brier": 0.1,
+      "accuracy": 0.9,
+      "mean_probability": 1.0,
+      "rate": 0.9,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.16666666666666666,
+      "accuracy": 0.8333333333333334,
+      "mean_probability": 0.8,
+      "rate": 0.9666666666666667,
+      "auc": 0.9137931034482758
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 0.9,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.1,
+      "accuracy": 0.9,
+      "mean_probability": 1.0,
+      "rate": 0.9,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.3,
+      "accuracy": 0.7,
+      "mean_probability": 0.6,
+      "rate": 0.9,
+      "auc": 0.8333333333333333
+     },
+     {
+      "brier": 0.08,
+      "accuracy": 0.92,
+      "mean_probability": 1.0,
+      "rate": 0.92,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.125,
+      "accuracy": 0.875,
+      "mean_probability": 1.0,
+      "rate": 0.875,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 0.8333333333333334,
+      "rate": 0.8333333333333334,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 0.8636363636363636,
+      "rate": 0.8636363636363636,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.12,
+      "accuracy": 0.88,
+      "mean_probability": 1.0,
+      "rate": 0.88,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.10526315789473684,
+      "accuracy": 0.8947368421052632,
+      "mean_probability": 1.0,
+      "rate": 0.8947368421052632,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.06666666666666667,
+      "accuracy": 0.9333333333333333,
+      "mean_probability": 1.0,
+      "rate": 0.9333333333333333,
+      "auc": 0.5
+     }
+    ],
+    "point-residual": [
+     {
+      "brier": 3.0517578125e-05,
+      "accuracy": 1.0,
+      "mean_probability": 0.998046875,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0010986328125,
+      "accuracy": 1.0,
+      "mean_probability": 0.98828125,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.05914306640625,
+      "accuracy": 0.875,
+      "mean_probability": 0.875,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0006103515625,
+      "accuracy": 1.0,
+      "mean_probability": 0.984375,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.1083713107638889,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.8802083333333334,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.03488498263888889,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.9166666666666666,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.158233642578125,
+      "accuracy": 0.75,
+      "mean_probability": 0.810546875,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.08802625868055555,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.8697916666666666,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.029215494791666668,
+      "accuracy": 1.0,
+      "mean_probability": 0.8420138888888888,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.08818901909722222,
+      "accuracy": 0.8148148148148148,
+      "mean_probability": 0.7065972222222222,
+      "rate": 0.8518518518518519,
+      "auc": 0.9891304347826086
+     },
+     {
+      "brier": 0.04128689236111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.9548611111111112,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.07335069444444445,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.9791666666666666,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.11419451678240741,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.7251157407407407,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.2444118923611111,
+      "accuracy": 0.7777777777777778,
+      "mean_probability": 0.7118055555555556,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.030390986689814815,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.9415509259259259,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.09403030960648148,
+      "accuracy": 0.9259259259259259,
+      "mean_probability": 0.8315972222222222,
+      "rate": 0.9629629629629629,
+      "auc": 0.9615384615384616
+     },
+     {
+      "brier": 0.0739474826388889,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.7847222222222222,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.00107421875,
+      "accuracy": 1.0,
+      "mean_probability": 0.91,
+      "rate": 0.92,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.0005519701086956521,
+      "accuracy": 1.0,
+      "mean_probability": 0.9918478260869565,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.021240234375,
+      "accuracy": 1.0,
+      "mean_probability": 0.871875,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.0603271484375,
+      "accuracy": 0.9,
+      "mean_probability": 0.9744791666666667,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.13887532552083334,
+      "accuracy": 0.8333333333333334,
+      "mean_probability": 0.7953125,
+      "rate": 0.9666666666666667,
+      "auc": 0.9655172413793103
+     },
+     {
+      "brier": 0.0101318359375,
+      "accuracy": 1.0,
+      "mean_probability": 0.9140625,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.073876953125,
+      "accuracy": 0.9,
+      "mean_probability": 0.984375,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.00194091796875,
+      "accuracy": 1.0,
+      "mean_probability": 0.97890625,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.2358642578125,
+      "accuracy": 0.7,
+      "mean_probability": 0.5953125,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.08,
+      "accuracy": 0.92,
+      "mean_probability": 1.0,
+      "rate": 0.92,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.125,
+      "accuracy": 0.875,
+      "mean_probability": 1.0,
+      "rate": 0.875,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.0257568359375,
+      "accuracy": 1.0,
+      "mean_probability": 0.7942708333333334,
+      "rate": 0.8333333333333334,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.008322975852272728,
+      "accuracy": 1.0,
+      "mean_probability": 0.8423295454545454,
+      "rate": 0.8636363636363636,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.12,
+      "accuracy": 0.88,
+      "mean_probability": 1.0,
+      "rate": 0.88,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.10526315789473684,
+      "accuracy": 0.8947368421052632,
+      "mean_probability": 1.0,
+      "rate": 0.8947368421052632,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.0093017578125,
+      "accuracy": 1.0,
+      "mean_probability": 0.9609375,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.035994466145833334,
+      "accuracy": 0.9333333333333333,
+      "mean_probability": 0.9671875,
+      "rate": 0.9333333333333333,
+      "auc": 0.9821428571428572
+     }
+    ],
+    "prior": [
+     {
+      "brier": 0.014068603515625,
+      "accuracy": 1.0,
+      "mean_probability": 0.919921875,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.014719645182291666,
+      "accuracy": 1.0,
+      "mean_probability": 0.9173177083333334,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0054931640625,
+      "accuracy": 1.0,
+      "mean_probability": 0.95703125,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.028130425347222224,
+      "accuracy": 1.0,
+      "mean_probability": 0.8871527777777778,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.028130425347222224,
+      "accuracy": 1.0,
+      "mean_probability": 0.8871527777777778,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.080474853515625,
+      "accuracy": 0.875,
+      "mean_probability": 0.794921875,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.07240125868055555,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.8142361111111112,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.04391818576388889,
+      "accuracy": 1.0,
+      "mean_probability": 0.8165509259259259,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.053801359953703706,
+      "accuracy": 0.9629629629629629,
+      "mean_probability": 0.8148148148148148,
+      "rate": 0.8518518518518519,
+      "auc": 0.9891304347826086
+     },
+     {
+      "brier": 0.1042751736111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.9965277777777778,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.1042751736111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.9965277777777778,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.044623480902777776,
+      "accuracy": 1.0,
+      "mean_probability": 0.8142361111111112,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.071533203125,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.8177083333333334,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.1042751736111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.9965277777777778,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.06227394386574074,
+      "accuracy": 0.9259259259259259,
+      "mean_probability": 0.8177083333333334,
+      "rate": 0.9629629629629629,
+      "auc": 0.9615384615384616
+     },
+     {
+      "brier": 0.043755425347222224,
+      "accuracy": 1.0,
+      "mean_probability": 0.8177083333333334,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.037685546875,
+      "accuracy": 0.92,
+      "mean_probability": 0.889375,
+      "rate": 0.92,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.059793223505434784,
+      "accuracy": 0.9130434782608695,
+      "mean_probability": 0.8226902173913043,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0689697265625,
+      "accuracy": 0.9,
+      "mean_probability": 0.9765625,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.09384765625,
+      "accuracy": 0.9,
+      "mean_probability": 0.996875,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.05682779947916667,
+      "accuracy": 0.9333333333333333,
+      "mean_probability": 0.8328125,
+      "rate": 0.9666666666666667,
+      "auc": 0.9655172413793103
+     },
+     {
+      "brier": 0.0395263671875,
+      "accuracy": 1.0,
+      "mean_probability": 0.8348958333333333,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.0908447265625,
+      "accuracy": 0.9,
+      "mean_probability": 0.9953125,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.00238037109375,
+      "accuracy": 1.0,
+      "mean_probability": 0.97890625,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0393798828125,
+      "accuracy": 1.0,
+      "mean_probability": 0.8359375,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.08,
+      "accuracy": 0.92,
+      "mean_probability": 1.0,
+      "rate": 0.92,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.125,
+      "accuracy": 0.875,
+      "mean_probability": 1.0,
+      "rate": 0.875,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.0655517578125,
+      "accuracy": 1.0,
+      "mean_probability": 0.7317708333333334,
+      "rate": 0.8333333333333334,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.05665172230113636,
+      "accuracy": 0.8636363636363636,
+      "mean_probability": 0.8544034090909091,
+      "rate": 0.8636363636363636,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.12,
+      "accuracy": 0.88,
+      "mean_probability": 1.0,
+      "rate": 0.88,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.10526315789473684,
+      "accuracy": 0.8947368421052632,
+      "mean_probability": 1.0,
+      "rate": 0.8947368421052632,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.0035319010416666667,
+      "accuracy": 1.0,
+      "mean_probability": 0.9760416666666667,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.06259765625,
+      "accuracy": 0.9333333333333333,
+      "mean_probability": 0.996875,
+      "rate": 0.9333333333333333,
+      "auc": 0.9821428571428572
+     }
+    ],
+    "shuffled-diffusion": [
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0032823350694444445,
+      "accuracy": 1.0,
+      "mean_probability": 0.9809027777777778,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.033945719401041664,
+      "accuracy": 0.875,
+      "mean_probability": 0.9329427083333334,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.00010850694444444444,
+      "accuracy": 1.0,
+      "mean_probability": 0.9965277777777778,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0820583767361111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.984375,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.08955439814814815,
+      "accuracy": 0.8518518518518519,
+      "mean_probability": 0.9652777777777778,
+      "rate": 0.8518518518518519,
+      "auc": 0.875
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.054931640625,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.9670138888888888,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.021267361111111112,
+      "accuracy": 1.0,
+      "mean_probability": 0.9513888888888888,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.025490089699074073,
+      "accuracy": 0.9629629629629629,
+      "mean_probability": 0.9496527777777778,
+      "rate": 0.9629629629629629,
+      "auc": 0.9615384615384616
+     },
+     {
+      "brier": 0.015625,
+      "accuracy": 1.0,
+      "mean_probability": 0.9305555555555556,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.0003125,
+      "accuracy": 1.0,
+      "mean_probability": 0.925,
+      "rate": 0.92,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.1,
+      "accuracy": 0.9,
+      "mean_probability": 1.0,
+      "rate": 0.9,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.1,
+      "accuracy": 0.9,
+      "mean_probability": 1.0,
+      "rate": 0.9,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.022224934895833333,
+      "accuracy": 0.9666666666666667,
+      "mean_probability": 0.9671875,
+      "rate": 0.9666666666666667,
+      "auc": 0.9655172413793103
+     },
+     {
+      "brier": 0.090869140625,
+      "accuracy": 0.9,
+      "mean_probability": 0.99375,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.1,
+      "accuracy": 0.9,
+      "mean_probability": 1.0,
+      "rate": 0.9,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0328369140625,
+      "accuracy": 0.9,
+      "mean_probability": 0.9453125,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.08,
+      "accuracy": 0.92,
+      "mean_probability": 1.0,
+      "rate": 0.92,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.125,
+      "accuracy": 0.875,
+      "mean_probability": 1.0,
+      "rate": 0.875,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.14164225260416666,
+      "accuracy": 0.8333333333333334,
+      "mean_probability": 0.9869791666666666,
+      "rate": 0.8333333333333334,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.13636363636363635,
+      "accuracy": 0.8636363636363636,
+      "mean_probability": 1.0,
+      "rate": 0.8636363636363636,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.12,
+      "accuracy": 0.88,
+      "mean_probability": 1.0,
+      "rate": 0.88,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.10526315789473684,
+      "accuracy": 0.8947368421052632,
+      "mean_probability": 1.0,
+      "rate": 0.8947368421052632,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.06666666666666667,
+      "accuracy": 0.9333333333333333,
+      "mean_probability": 1.0,
+      "rate": 0.9333333333333333,
+      "auc": 0.5
+     }
+    ],
+    "swapped-cell": [
+     {
+      "brier": 3.0517578125e-05,
+      "accuracy": 1.0,
+      "mean_probability": 0.998046875,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 2.712673611111111e-05,
+      "accuracy": 1.0,
+      "mean_probability": 0.9982638888888888,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.001736111111111111,
+      "accuracy": 1.0,
+      "mean_probability": 0.9861111111111112,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0001220703125,
+      "accuracy": 1.0,
+      "mean_probability": 0.99609375,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.032045717592592594,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.9386574074074074,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.1042751736111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.9965277777777778,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.02711769386574074,
+      "accuracy": 0.9629629629629629,
+      "mean_probability": 0.8385416666666666,
+      "rate": 0.8518518518518519,
+      "auc": 0.9891304347826086
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.022243923611111112,
+      "accuracy": 1.0,
+      "mean_probability": 0.9270833333333334,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.03333875868055555,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.9357638888888888,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.038655598958333336,
+      "accuracy": 0.9259259259259259,
+      "mean_probability": 0.921875,
+      "rate": 0.9629629629629629,
+      "auc": 0.9615384615384616
+     },
+     {
+      "brier": 0.043511284722222224,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.9548611111111112,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.06798828125,
+      "accuracy": 0.92,
+      "mean_probability": 0.99375,
+      "rate": 0.92,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.11007557744565218,
+      "accuracy": 0.8260869565217391,
+      "mean_probability": 0.8682065217391305,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.1,
+      "accuracy": 0.9,
+      "mean_probability": 1.0,
+      "rate": 0.9,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.1,
+      "accuracy": 0.9,
+      "mean_probability": 1.0,
+      "rate": 0.9,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.03390299479166667,
+      "accuracy": 0.9333333333333333,
+      "mean_probability": 0.928125,
+      "rate": 0.9666666666666667,
+      "auc": 0.9655172413793103
+     },
+     {
+      "brier": 0.0539306640625,
+      "accuracy": 0.9,
+      "mean_probability": 0.9734375,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.1,
+      "accuracy": 0.9,
+      "mean_probability": 1.0,
+      "rate": 0.9,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.007177734375,
+      "accuracy": 1.0,
+      "mean_probability": 0.9671875,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.07119140625,
+      "accuracy": 0.9,
+      "mean_probability": 0.815625,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.08,
+      "accuracy": 0.92,
+      "mean_probability": 1.0,
+      "rate": 0.92,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.125,
+      "accuracy": 0.875,
+      "mean_probability": 1.0,
+      "rate": 0.875,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.019612630208333332,
+      "accuracy": 1.0,
+      "mean_probability": 0.8333333333333334,
+      "rate": 0.8333333333333334,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.13636363636363635,
+      "accuracy": 0.8636363636363636,
+      "mean_probability": 1.0,
+      "rate": 0.8636363636363636,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.12,
+      "accuracy": 0.88,
+      "mean_probability": 1.0,
+      "rate": 0.88,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.10526315789473684,
+      "accuracy": 0.8947368421052632,
+      "mean_probability": 1.0,
+      "rate": 0.8947368421052632,
+      "auc": 0.5
+     },
+     {
+      "brier": 9.765625e-05,
+      "accuracy": 1.0,
+      "mean_probability": 0.996875,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.06666666666666667,
+      "accuracy": 0.9333333333333333,
+      "mean_probability": 1.0,
+      "rate": 0.9333333333333333,
+      "auc": 0.5
+     }
+    ],
+    "window-event": [
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.043828637507777685,
+      "accuracy": 0.9166666666666666,
+      "mean_probability": 0.8873423844808151,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.3833015711330082e-08,
+      "accuracy": 1.0,
+      "mean_probability": 0.9999598395018818,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 4.88635580113541e-07,
+      "accuracy": 1.0,
+      "mean_probability": 0.9997675036160066,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.17026868546674787,
+      "accuracy": 0.6666666666666666,
+      "mean_probability": 0.6103807937505992,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.8888888888888888,
+      "accuracy": 0.1111111111111111,
+      "mean_probability": 0.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.14558366505260764,
+      "accuracy": 0.7037037037037037,
+      "mean_probability": 0.6103239501550743,
+      "rate": 0.8518518518518519,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.1111111111111111,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 1.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.11051870582644362,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.9997033943417476,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.1704725007134645,
+      "accuracy": 0.6666666666666666,
+      "mean_probability": 0.6103078121151847,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.8888888888888888,
+      "accuracy": 0.1111111111111111,
+      "mean_probability": 0.0,
+      "rate": 0.8888888888888888,
+      "auc": 0.5
+     },
+     {
+      "brier": 1.7891920997811237e-08,
+      "accuracy": 1.0,
+      "mean_probability": 0.9999560142268158,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.11108975534036329,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.9999893205749495,
+      "rate": 0.8888888888888888,
+      "auc": 0.6666666666666667
+     },
+     {
+      "brier": 0.037008934696375666,
+      "accuracy": 0.9629629629629629,
+      "mean_probability": 0.9999672508007158,
+      "rate": 0.9629629629629629,
+      "auc": 0.9615384615384616
+     },
+     {
+      "brier": 0.11106320108388842,
+      "accuracy": 0.8888888888888888,
+      "mean_probability": 0.9999760422609785,
+      "rate": 0.8888888888888888,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.1019298102439431,
+      "accuracy": 0.76,
+      "mean_probability": 0.7354986452354407,
+      "rate": 0.92,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0277912185005313,
+      "accuracy": 1.0,
+      "mean_probability": 0.9330915647177804,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.099272623029508,
+      "accuracy": 0.9,
+      "mean_probability": 0.9996356330091508,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.033256216362307287,
+      "accuracy": 0.9666666666666667,
+      "mean_probability": 0.9998690386302428,
+      "rate": 0.9666666666666667,
+      "auc": 0.9310344827586207
+     },
+     {
+      "brier": 0.15307233360445868,
+      "accuracy": 0.7,
+      "mean_probability": 0.6496275357324149,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.9,
+      "accuracy": 0.1,
+      "mean_probability": 0.0,
+      "rate": 0.9,
+      "auc": 0.5
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.019071972227759904,
+      "accuracy": 1.0,
+      "mean_probability": 0.9465136094510841,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0998179117670317,
+      "accuracy": 0.9,
+      "mean_probability": 0.9999089101117039,
+      "rate": 0.9,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.92,
+      "accuracy": 0.08,
+      "mean_probability": 0.0,
+      "rate": 0.92,
+      "auc": 0.5
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.875,
+      "accuracy": 0.125,
+      "mean_probability": 0.0,
+      "rate": 0.875,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.2537728283506741,
+      "accuracy": 0.6111111111111112,
+      "mean_probability": 0.4253069274336122,
+      "rate": 0.8333333333333334,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.11643086651639076,
+      "accuracy": 0.7272727272727273,
+      "mean_probability": 0.6583506472768081,
+      "rate": 0.8636363636363636,
+      "auc": 1.0
+     },
+     {
+      "brier": 0.88,
+      "accuracy": 0.12,
+      "mean_probability": 0.0,
+      "rate": 0.88,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.8947368421052632,
+      "accuracy": 0.10526315789473684,
+      "mean_probability": 0.0,
+      "rate": 0.8947368421052632,
+      "auc": 0.5
+     },
+     {
+      "brier": 0.02781296162306325,
+      "accuracy": 0.9,
+      "mean_probability": 0.9333855778381179,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.9333333333333333,
+      "accuracy": 0.06666666666666667,
+      "mean_probability": 0.0,
+      "rate": 0.9333333333333333,
+      "auc": 0.5
+     }
+    ]
+   },
+   "methods": {
+    "constant-half": {
+     "brier": 0.25,
+     "accuracy": 0.943468919659111,
+     "rate": 0.943468919659111,
+     "mean_probability": 0.5,
+     "within_cell_auc": 0.5,
+     "reliability": [
+      {
+       "bin": 5,
+       "n": 1142,
+       "mean_p": 0.5,
+       "rate": 0.943468919659111
+      }
+     ],
+     "diff_minus_cell": [
+      -0.20233701652128755,
+      -0.217003853839195,
+      -0.186794467923137
+     ],
+     "diff_minus_date": [
+      -0.20233701652128755,
+      -0.22377841936356113,
+      -0.17849114653248255
+     ]
+    },
+    "diffusion": {
+     "brier": 0.0476629834787125,
+     "accuracy": 0.9478123540025453,
+     "rate": 0.943468919659111,
+     "mean_probability": 0.988880800189394,
+     "within_cell_auc": 0.7000856542882405,
+     "reliability": [
+      {
+       "bin": 0,
+       "n": 2,
+       "mean_p": 0.078125,
+       "rate": 0.0
+      },
+      {
+       "bin": 3,
+       "n": 3,
+       "mean_p": 0.390625,
+       "rate": 0.0
+      },
+      {
+       "bin": 5,
+       "n": 9,
+       "mean_p": 0.5356404958677685,
+       "rate": 0.7024793388429752
+      },
+      {
+       "bin": 6,
+       "n": 6,
+       "mean_p": 0.65625,
+       "rate": 0.3333333333333333
+      },
+      {
+       "bin": 7,
+       "n": 6,
+       "mean_p": 0.7179276315789475,
+       "rate": 0.31578947368421056
+      },
+      {
+       "bin": 8,
+       "n": 6,
+       "mean_p": 0.8828124999999999,
+       "rate": 0.5
+      },
+      {
+       "bin": 9,
+       "n": 1110,
+       "mean_p": 0.9993056321443865,
+       "rate": 0.9581347731788645
+      }
+     ],
+     "diff_minus_cell": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "diff_minus_date": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "flow": {
+     "brier": 0.05197430879015434,
+     "accuracy": 0.9475598287500201,
+     "rate": 0.943468919659111,
+     "mean_probability": 0.9958122417355372,
+     "within_cell_auc": 0.6567320780399274,
+     "reliability": [
+      {
+       "bin": 0,
+       "n": 2,
+       "mean_p": 0.046875,
+       "rate": 0.0
+      },
+      {
+       "bin": 2,
+       "n": 3,
+       "mean_p": 0.203125,
+       "rate": 0.0
+      },
+      {
+       "bin": 9,
+       "n": 1137,
+       "mean_p": 0.99935363159205,
+       "rate": 0.9473444195572998
+      }
+     ],
+     "diff_minus_cell": [
+      -0.004311325311441834,
+      -0.010379925772506671,
+      0.0006540190221192741
+     ],
+     "diff_minus_date": [
+      -0.004311325311441834,
+      -0.007761918213141798,
+      -0.0003966793423139111
+     ]
+    },
+    "long-event": {
+     "brier": 0.3448765670652638,
+     "accuracy": 0.6513091642098819,
+     "rate": 0.943468919659111,
+     "mean_probability": 0.671495609904799,
+     "within_cell_auc": 0.8090159361711086,
+     "reliability": [
+      {
+       "bin": 0,
+       "n": 352,
+       "mean_p": 0.000564109916809696,
+       "rate": 0.9479768906166932
+      },
+      {
+       "bin": 2,
+       "n": 3,
+       "mean_p": 0.2990543787027375,
+       "rate": 1.0
+      },
+      {
+       "bin": 4,
+       "n": 9,
+       "mean_p": 0.49933781451064835,
+       "rate": 0.6875
+      },
+      {
+       "bin": 6,
+       "n": 6,
+       "mean_p": 0.6681098559305225,
+       "rate": 1.0
+      },
+      {
+       "bin": 8,
+       "n": 9,
+       "mean_p": 0.8577576325773927,
+       "rate": 1.0
+      },
+      {
+       "bin": 9,
+       "n": 763,
+       "mean_p": 0.9999071456756226,
+       "rate": 0.9427178208763533
+      }
+     ],
+     "diff_minus_cell": [
+      -0.2972135835865512,
+      -0.4275170316635651,
+      -0.1774183683075398
+     ],
+     "diff_minus_date": [
+      -0.2972135835865512,
+      -0.47208155952278485,
+      -0.14748879737899695
+     ]
+    },
+    "mdn": {
+     "brier": 0.05368795930735777,
+     "accuracy": 0.9374732748047705,
+     "rate": 0.943468919659111,
+     "mean_probability": 0.9361753978042113,
+     "within_cell_auc": 0.8290970414518015,
+     "reliability": [
+      {
+       "bin": 0,
+       "n": 9,
+       "mean_p": 0.051185344827586216,
+       "rate": 0.2298850574712644
+      },
+      {
+       "bin": 1,
+       "n": 12,
+       "mean_p": 0.14903846153846156,
+       "rate": 0.4273504273504274
+      },
+      {
+       "bin": 2,
+       "n": 15,
+       "mean_p": 0.26533564814814814,
+       "rate": 0.48148148148148145
+      },
+      {
+       "bin": 3,
+       "n": 17,
+       "mean_p": 0.36152734886767735,
+       "rate": 0.8278120905858132
+      },
+      {
+       "bin": 4,
+       "n": 3,
+       "mean_p": 0.421875,
+       "rate": 1.0
+      },
+      {
+       "bin": 5,
+       "n": 18,
+       "mean_p": 0.5507401315789475,
+       "rate": 0.8105263157894738
+      },
+      {
+       "bin": 6,
+       "n": 15,
+       "mean_p": 0.6535966981132075,
+       "rate": 1.0
+      },
+      {
+       "bin": 7,
+       "n": 36,
+       "mean_p": 0.7499455195258019,
+       "rate": 1.0
+      },
+      {
+       "bin": 8,
+       "n": 37,
+       "mean_p": 0.86894917895812,
+       "rate": 0.8761456661861895
+      },
+      {
+       "bin": 9,
+       "n": 980,
+       "mean_p": 0.9954140407986025,
+       "rate": 0.9668737659167206
+      }
+     ],
+     "diff_minus_cell": [
+      -0.0060249758286452714,
+      -0.017827891682228716,
+      0.005600061430104664
+     ],
+     "diff_minus_date": [
+      -0.0060249758286452714,
+      -0.023199749645835165,
+      0.010825019568534579
+     ]
+    },
+    "point": {
+     "brier": 0.0734361155413787,
+     "accuracy": 0.9265638844586213,
+     "rate": 0.943468919659111,
+     "mean_probability": 0.916862947658402,
+     "within_cell_auc": 0.7648714037746084,
+     "reliability": [
+      {
+       "bin": 0,
+       "n": 98,
+       "mean_p": 0.0,
+       "rate": 0.601669681112998
+      },
+      {
+       "bin": 9,
+       "n": 1044,
+       "mean_p": 1.0,
+       "rate": 0.974461753711244
+      }
+     ],
+     "diff_minus_cell": [
+      -0.025773132062666196,
+      -0.054416831360703986,
+      0.0002605272076492547
+     ],
+     "diff_minus_date": [
+      -0.025773132062666196,
+      -0.05032939704955227,
+      0.0037830567316281577
+     ]
+    },
+    "point-residual": {
+     "brier": 0.057162734765791486,
+     "accuracy": 0.9288366117313483,
+     "rate": 0.943468919659111,
+     "mean_probability": 0.9177555305400845,
+     "within_cell_auc": 0.8707637081184681,
+     "reliability": [
+      {
+       "bin": 0,
+       "n": 41,
+       "mean_p": 0.01629323168464113,
+       "rate": 0.6092723441180116
+      },
+      {
+       "bin": 1,
+       "n": 21,
+       "mean_p": 0.15122169249106077,
+       "rate": 0.4676201827572507
+      },
+      {
+       "bin": 2,
+       "n": 6,
+       "mean_p": 0.25,
+       "rate": 0.0
+      },
+      {
+       "bin": 3,
+       "n": 6,
+       "mean_p": 0.3836805555555556,
+       "rate": 1.0
+      },
+      {
+       "bin": 4,
+       "n": 9,
+       "mean_p": 0.47437500000000005,
+       "rate": 1.0
+      },
+      {
+       "bin": 5,
+       "n": 15,
+       "mean_p": 0.5406037414965986,
+       "rate": 0.7959183673469388
+      },
+      {
+       "bin": 6,
+       "n": 15,
+       "mean_p": 0.6435708898944194,
+       "rate": 0.8190045248868778
+      },
+      {
+       "bin": 7,
+       "n": 18,
+       "mean_p": 0.7520609662576688,
+       "rate": 0.7469325153374233
+      },
+      {
+       "bin": 8,
+       "n": 24,
+       "mean_p": 0.8587853773584906,
+       "rate": 0.7610062893081762
+      },
+      {
+       "bin": 9,
+       "n": 987,
+       "mean_p": 0.9947164898655996,
+       "rate": 0.9829130409420148
+      }
+     ],
+     "diff_minus_cell": [
+      -0.00949975128707899,
+      -0.03133331051490385,
+      0.01094215726556063
+     ],
+     "diff_minus_date": [
+      -0.00949975128707899,
+      -0.027607556069350465,
+      0.012876171499787292
+     ]
+    },
+    "prior": {
+     "brier": 0.050141436665757315,
+     "accuracy": 0.9504362377677334,
+     "rate": 0.943468919659111,
+     "mean_probability": 0.927011426590926,
+     "within_cell_auc": 0.8707637081184681,
+     "reliability": [
+      {
+       "bin": 3,
+       "n": 38,
+       "mean_p": 0.37593291317688027,
+       "rate": 0.3947535727119439
+      },
+      {
+       "bin": 5,
+       "n": 5,
+       "mean_p": 0.546875,
+       "rate": 0.0
+      },
+      {
+       "bin": 6,
+       "n": 44,
+       "mean_p": 0.625,
+       "rate": 0.977936062546466
+      },
+      {
+       "bin": 7,
+       "n": 57,
+       "mean_p": 0.7482024928979162,
+       "rate": 1.0
+      },
+      {
+       "bin": 8,
+       "n": 129,
+       "mean_p": 0.8506692613549024,
+       "rate": 0.980225157039349
+      },
+      {
+       "bin": 9,
+       "n": 869,
+       "mean_p": 0.9922428109136765,
+       "rate": 0.9624590943399121
+      }
+     ],
+     "diff_minus_cell": [
+      -0.0024784531870448135,
+      -0.011162515120072799,
+      0.006755361537740688
+     ],
+     "diff_minus_date": [
+      -0.0024784531870448135,
+      -0.014100322703003761,
+      0.009905385534747747
+     ]
+    },
+    "shuffled-diffusion": {
+     "brier": 0.04779541332732887,
+     "accuracy": 0.9449714449116361,
+     "rate": 0.943468919659111,
+     "mean_probability": 0.988110598169192,
+     "within_cell_auc": 0.7000856542882405,
+     "reliability": [
+      {
+       "bin": 0,
+       "n": 2,
+       "mean_p": 0.0625,
+       "rate": 0.0
+      },
+      {
+       "bin": 3,
+       "n": 3,
+       "mean_p": 0.375,
+       "rate": 0.0
+      },
+      {
+       "bin": 4,
+       "n": 3,
+       "mean_p": 0.47916666666666663,
+       "rate": 1.0
+      },
+      {
+       "bin": 5,
+       "n": 6,
+       "mean_p": 0.5625000000000001,
+       "rate": 0.5263157894736843
+      },
+      {
+       "bin": 6,
+       "n": 9,
+       "mean_p": 0.6718750000000001,
+       "rate": 0.43678160919540227
+      },
+      {
+       "bin": 7,
+       "n": 3,
+       "mean_p": 0.703125,
+       "rate": 0.0
+      },
+      {
+       "bin": 8,
+       "n": 9,
+       "mean_p": 0.8582974137931035,
+       "rate": 0.6551724137931034
+      },
+      {
+       "bin": 9,
+       "n": 1107,
+       "mean_p": 0.9991373746602334,
+       "rate": 0.9580367676798097
+      }
+     ],
+     "diff_minus_cell": [
+      -0.00013242984861637185,
+      -0.0005756348889283459,
+      0.00030669739591553596
+     ],
+     "diff_minus_date": [
+      -0.00013242984861637185,
+      -0.00045186181331527837,
+      0.00017265998359595826
+     ]
+    },
+    "swapped-cell": {
+     "brier": 0.048998407679392314,
+     "accuracy": 0.9417049026777026,
+     "rate": 0.943468919659111,
+     "mean_probability": 0.9742810378467649,
+     "within_cell_auc": 0.7048410890708491,
+     "reliability": [
+      {
+       "bin": 0,
+       "n": 8,
+       "mean_p": 0.029122771474878448,
+       "rate": 0.29173419773095627
+      },
+      {
+       "bin": 1,
+       "n": 3,
+       "mean_p": 0.15625,
+       "rate": 1.0
+      },
+      {
+       "bin": 2,
+       "n": 3,
+       "mean_p": 0.25,
+       "rate": 0.0
+      },
+      {
+       "bin": 3,
+       "n": 6,
+       "mean_p": 0.3199013157894738,
+       "rate": 0.6666666666666666
+      },
+      {
+       "bin": 4,
+       "n": 11,
+       "mean_p": 0.458213601532567,
+       "rate": 0.7356321839080459
+      },
+      {
+       "bin": 5,
+       "n": 3,
+       "mean_p": 0.5625,
+       "rate": 0.6666666666666666
+      },
+      {
+       "bin": 6,
+       "n": 3,
+       "mean_p": 0.6250000000000001,
+       "rate": 0.0
+      },
+      {
+       "bin": 7,
+       "n": 9,
+       "mean_p": 0.7637499999999997,
+       "rate": 0.7599999999999998
+      },
+      {
+       "bin": 8,
+       "n": 3,
+       "mean_p": 0.8749999999999999,
+       "rate": 1.0
+      },
+      {
+       "bin": 9,
+       "n": 1093,
+       "mean_p": 0.9985974089332178,
+       "rate": 0.9600521821667081
+      }
+     ],
+     "diff_minus_cell": [
+      -0.0013354242006798054,
+      -0.01044847337122177,
+      0.008525177798287228
+     ],
+     "diff_minus_date": [
+      -0.0013354242006798054,
+      -0.013533115938399991,
+      0.00964427518760506
+     ]
+    },
+    "window-event": {
+     "brier": 0.3891823275591213,
+     "accuracy": 0.5853732903194625,
+     "rate": 0.943468919659111,
+     "mean_probability": 0.5681559635286618,
+     "within_cell_auc": 0.7941349837901562,
+     "reliability": [
+      {
+       "bin": 0,
+       "n": 430,
+       "mean_p": 0.0012792496484552614,
+       "rate": 0.9027426072298633
+      },
+      {
+       "bin": 1,
+       "n": 15,
+       "mean_p": 0.1656359891675651,
+       "rate": 0.9382716049382717
+      },
+      {
+       "bin": 2,
+       "n": 6,
+       "mean_p": 0.2987171584221343,
+       "rate": 1.0
+      },
+      {
+       "bin": 3,
+       "n": 15,
+       "mean_p": 0.3322471720260703,
+       "rate": 1.0
+      },
+      {
+       "bin": 4,
+       "n": 27,
+       "mean_p": 0.49919246524766153,
+       "rate": 0.9027791417067662
+      },
+      {
+       "bin": 5,
+       "n": 3,
+       "mean_p": 0.5001528035528408,
+       "rate": 1.0
+      },
+      {
+       "bin": 6,
+       "n": 27,
+       "mean_p": 0.6741973465046538,
+       "rate": 1.0
+      },
+      {
+       "bin": 8,
+       "n": 29,
+       "mean_p": 0.8550122176804906,
+       "rate": 1.0
+      },
+      {
+       "bin": 9,
+       "n": 590,
+       "mean_p": 0.9999141275177322,
+       "rate": 0.9679293266895829
+      }
+     ],
+     "diff_minus_cell": [
+      -0.34151934408040885,
+      -0.4718120439251591,
+      -0.2192030542386038
+     ],
+     "diff_minus_date": [
+      -0.34151934408040885,
+      -0.5210207188664913,
+      -0.19614742719937034
+     ]
+    }
+   }
+  },
+  "SpikeRec": {
+   "cells": 35,
+   "dates": 13,
+   "queries": 35,
+   "positive": 26,
+   "mixed_cells": 0,
+   "cell_ids": [
+    "C060109A1-SR-C1",
+    "C060109A2-SR-C1",
+    "C060109A3-SR-C1",
+    "C060110A2-SR-C1",
+    "C060112A1-SR-C1",
+    "C060112A3-SR-C1",
+    "C060112A4-SR-C1",
+    "C060112A7-SR-C1",
+    "C060114A2-SR-C1",
+    "C060114A4-SR-C1",
+    "C060114A5-SR-C1",
+    "C060114A6-SR-C1",
+    "C060114A7-SR-C1",
+    "C060116A7-SR-C1",
+    "C060202A1-SR-C1",
+    "C060202A2-SR-C1",
+    "C060202A4-SR-C1",
+    "C060202A5-SR-C1",
+    "C060209A3-SR-C1",
+    "C061121A1-SR-C1",
+    "C061128A1-SR-C1",
+    "C061128A3-SR-C1",
+    "C061128A4-SR-C1",
+    "C061128A5-SR-C1",
+    "C061128B1-SR-C1",
+    "C061128B2-SR-C1",
+    "C061129A1-SR-C1",
+    "C061129A3-SR-C1",
+    "C061208A2-SR-C1",
+    "C061208A3-SR-C1",
+    "C061208B1-SR-C1",
+    "C061208B2-SR-C1",
+    "C070109A4-C1",
+    "C080501A5-SR-C1",
+    "C080501B2-SR-C1"
+   ],
+   "per_cell": {
+    "constant-half": [
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.0,
+      "mean_probability": 0.5,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.0,
+      "mean_probability": 0.5,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.0,
+      "mean_probability": 0.5,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.0,
+      "mean_probability": 0.5,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.0,
+      "mean_probability": 0.5,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.0,
+      "mean_probability": 0.5,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.0,
+      "mean_probability": 0.5,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.0,
+      "mean_probability": 0.5,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 1.0,
+      "mean_probability": 0.5,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.25,
+      "accuracy": 0.0,
+      "mean_probability": 0.5,
+      "rate": 0.0,
+      "auc": null
+     }
+    ],
+    "diffusion": [
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     }
+    ],
+    "flow": [
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     }
+    ],
+    "long-event": [
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 0.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     }
+    ],
+    "mdn": [
+     {
+      "brier": 0.03515625,
+      "accuracy": 1.0,
+      "mean_probability": 0.8125,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.87890625,
+      "accuracy": 0.0,
+      "mean_probability": 0.9375,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0009765625,
+      "accuracy": 1.0,
+      "mean_probability": 0.96875,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.000244140625,
+      "accuracy": 1.0,
+      "mean_probability": 0.984375,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.006103515625,
+      "accuracy": 1.0,
+      "mean_probability": 0.921875,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.908447265625,
+      "accuracy": 0.0,
+      "mean_probability": 0.953125,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.000244140625,
+      "accuracy": 1.0,
+      "mean_probability": 0.984375,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.968994140625,
+      "accuracy": 0.0,
+      "mean_probability": 0.984375,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.000244140625,
+      "accuracy": 1.0,
+      "mean_probability": 0.984375,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     }
+    ],
+    "point": [
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     }
+    ],
+    "point-residual": [
+     {
+      "brier": 0.0009765625,
+      "accuracy": 1.0,
+      "mean_probability": 0.96875,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.908447265625,
+      "accuracy": 0.0,
+      "mean_probability": 0.953125,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.006103515625,
+      "accuracy": 1.0,
+      "mean_probability": 0.921875,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.738525390625,
+      "accuracy": 0.0,
+      "mean_probability": 0.859375,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     }
+    ],
+    "prior": [
+     {
+      "brier": 0.015625,
+      "accuracy": 1.0,
+      "mean_probability": 0.875,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.765625,
+      "accuracy": 0.0,
+      "mean_probability": 0.875,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0087890625,
+      "accuracy": 1.0,
+      "mean_probability": 0.90625,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.015625,
+      "accuracy": 1.0,
+      "mean_probability": 0.875,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.015625,
+      "accuracy": 1.0,
+      "mean_probability": 0.875,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.765625,
+      "accuracy": 0.0,
+      "mean_probability": 0.875,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.00390625,
+      "accuracy": 1.0,
+      "mean_probability": 0.9375,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.015625,
+      "accuracy": 1.0,
+      "mean_probability": 0.875,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.015625,
+      "accuracy": 1.0,
+      "mean_probability": 0.875,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.87890625,
+      "accuracy": 0.0,
+      "mean_probability": 0.9375,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.011962890625,
+      "accuracy": 1.0,
+      "mean_probability": 0.890625,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     }
+    ],
+    "shuffled-diffusion": [
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     }
+    ],
+    "swapped-cell": [
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 1.0,
+      "rate": 0.0,
+      "auc": null
+     }
+    ],
+    "window-event": [
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 0.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 0.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 0.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 0.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 1.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 0.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 0.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 0.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 0.0,
+      "rate": 0.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 1.0,
+      "accuracy": 0.0,
+      "mean_probability": 0.0,
+      "rate": 1.0,
+      "auc": null
+     },
+     {
+      "brier": 0.0,
+      "accuracy": 1.0,
+      "mean_probability": 0.0,
+      "rate": 0.0,
+      "auc": null
+     }
+    ]
+   },
+   "methods": {
+    "constant-half": {
+     "brier": 0.25,
+     "accuracy": 0.7428571428571429,
+     "rate": 0.7428571428571429,
+     "mean_probability": 0.5,
+     "within_cell_auc": null,
+     "reliability": [
+      {
+       "bin": 5,
+       "n": 35,
+       "mean_p": 0.5,
+       "rate": 0.7428571428571429
+      }
+     ],
+     "diff_minus_cell": [
+      0.007142857142857143,
+      -0.1357142857142857,
+      0.15
+     ],
+     "diff_minus_date": [
+      0.007142857142857143,
+      -0.11486486486486487,
+      0.13709677419354838
+     ]
+    },
+    "diffusion": {
+     "brier": 0.2571428571428571,
+     "accuracy": 0.7428571428571429,
+     "rate": 0.7428571428571429,
+     "mean_probability": 1.0,
+     "within_cell_auc": null,
+     "reliability": [
+      {
+       "bin": 9,
+       "n": 35,
+       "mean_p": 1.0,
+       "rate": 0.7428571428571429
+      }
+     ],
+     "diff_minus_cell": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "diff_minus_date": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "flow": {
+     "brier": 0.2571428571428571,
+     "accuracy": 0.7428571428571429,
+     "rate": 0.7428571428571429,
+     "mean_probability": 1.0,
+     "within_cell_auc": null,
+     "reliability": [
+      {
+       "bin": 9,
+       "n": 35,
+       "mean_p": 1.0,
+       "rate": 0.7428571428571429
+      }
+     ],
+     "diff_minus_cell": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "diff_minus_date": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "long-event": {
+     "brier": 0.5714285714285714,
+     "accuracy": 0.42857142857142855,
+     "rate": 0.7428571428571429,
+     "mean_probability": 0.6285714285714286,
+     "within_cell_auc": null,
+     "reliability": [
+      {
+       "bin": 0,
+       "n": 13,
+       "mean_p": 0.0,
+       "rate": 0.9230769230769231
+      },
+      {
+       "bin": 9,
+       "n": 22,
+       "mean_p": 1.0,
+       "rate": 0.6363636363636364
+      }
+     ],
+     "diff_minus_cell": [
+      -0.3142857142857143,
+      -0.4857142857142857,
+      -0.14285714285714285
+     ],
+     "diff_minus_date": [
+      -0.3142857142857143,
+      -0.5277777777777778,
+      -0.11428571428571428
+     ]
+    },
+    "mdn": {
+     "brier": 0.2514090401785714,
+     "accuracy": 0.7428571428571429,
+     "rate": 0.7428571428571429,
+     "mean_probability": 0.9866071428571429,
+     "within_cell_auc": null,
+     "reliability": [
+      {
+       "bin": 8,
+       "n": 1,
+       "mean_p": 0.8125,
+       "rate": 1.0
+      },
+      {
+       "bin": 9,
+       "n": 34,
+       "mean_p": 0.9917279411764706,
+       "rate": 0.7352941176470589
+      }
+     ],
+     "diff_minus_cell": [
+      0.005733816964285714,
+      -0.0014857700892857142,
+      0.015262276785714285
+     ],
+     "diff_minus_date": [
+      0.005733816964285714,
+      -5.0270436501648064e-05,
+      0.012200100327697567
+     ]
+    },
+    "point": {
+     "brier": 0.2571428571428571,
+     "accuracy": 0.7428571428571429,
+     "rate": 0.7428571428571429,
+     "mean_probability": 1.0,
+     "within_cell_auc": null,
+     "reliability": [
+      {
+       "bin": 9,
+       "n": 35,
+       "mean_p": 1.0,
+       "rate": 0.7428571428571429
+      }
+     ],
+     "diff_minus_cell": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "diff_minus_date": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "point-residual": {
+     "brier": 0.24725864955357144,
+     "accuracy": 0.7428571428571429,
+     "rate": 0.7428571428571429,
+     "mean_probability": 0.9915178571428571,
+     "within_cell_auc": null,
+     "reliability": [
+      {
+       "bin": 8,
+       "n": 1,
+       "mean_p": 0.859375,
+       "rate": 0.0
+      },
+      {
+       "bin": 9,
+       "n": 34,
+       "mean_p": 0.9954044117647058,
+       "rate": 0.7647058823529411
+      }
+     ],
+     "diff_minus_cell": [
+      0.009884207589285715,
+      -0.00034877232142857144,
+      0.027559988839285714
+     ],
+     "diff_minus_date": [
+      0.009884207589285715,
+      -0.0004209321120689655,
+      0.022729677946671193
+     ]
+    },
+    "prior": {
+     "brier": 0.24322684151785715,
+     "accuracy": 0.7428571428571429,
+     "rate": 0.7428571428571429,
+     "mean_probability": 0.965625,
+     "within_cell_auc": null,
+     "reliability": [
+      {
+       "bin": 8,
+       "n": 8,
+       "mean_p": 0.876953125,
+       "rate": 0.75
+      },
+      {
+       "bin": 9,
+       "n": 27,
+       "mean_p": 0.9918981481481481,
+       "rate": 0.7407407407407407
+      }
+     ],
+     "diff_minus_cell": [
+      0.013916015625,
+      -0.0030482700892857143,
+      0.034905133928571426
+     ],
+     "diff_minus_date": [
+      0.013916015625,
+      -0.002172086231387147,
+      0.029955501112827035
+     ]
+    },
+    "shuffled-diffusion": {
+     "brier": 0.2571428571428571,
+     "accuracy": 0.7428571428571429,
+     "rate": 0.7428571428571429,
+     "mean_probability": 1.0,
+     "within_cell_auc": null,
+     "reliability": [
+      {
+       "bin": 9,
+       "n": 35,
+       "mean_p": 1.0,
+       "rate": 0.7428571428571429
+      }
+     ],
+     "diff_minus_cell": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "diff_minus_date": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "swapped-cell": {
+     "brier": 0.2571428571428571,
+     "accuracy": 0.7428571428571429,
+     "rate": 0.7428571428571429,
+     "mean_probability": 1.0,
+     "within_cell_auc": null,
+     "reliability": [
+      {
+       "bin": 9,
+       "n": 35,
+       "mean_p": 1.0,
+       "rate": 0.7428571428571429
+      }
+     ],
+     "diff_minus_cell": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "diff_minus_date": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "window-event": {
+     "brier": 0.6857142857142857,
+     "accuracy": 0.3142857142857143,
+     "rate": 0.7428571428571429,
+     "mean_probability": 0.05714285714285714,
+     "within_cell_auc": null,
+     "reliability": [
+      {
+       "bin": 0,
+       "n": 33,
+       "mean_p": 0.0,
+       "rate": 0.7272727272727273
+      },
+      {
+       "bin": 9,
+       "n": 2,
+       "mean_p": 1.0,
+       "rate": 1.0
+      }
+     ],
+     "diff_minus_cell": [
+      -0.42857142857142855,
+      -0.7142857142857143,
+      -0.14285714285714285
+     ],
+     "diff_minus_date": [
+      -0.42857142857142855,
+      -0.696969696969697,
+      -0.13333333333333333
+     ]
+    }
+   }
+  }
+ }
+}

@@ -41,7 +41,7 @@ for picture in page.xpath(".//img"):
 for caption in page.xpath(".//figcaption"):
     caption.drop_tree()
 for h in page.xpath(".//h2"):
-    if h.text_content().startswith(("固定总时间", "面积精度", "原任务", "扩散教师贡献")):
+    if h.text_content().startswith(("固定总时间", "面积精度", "原任务", "扩散教师贡献", "真实细胞换成短脉冲")):
         h.set("class", "new-page")
 css = """
 @page {size:A4;margin:16mm 18mm;@bottom-right {content:counter(page);font:9pt 'Noto Sans CJK SC';color:#52616a}}
