@@ -41,7 +41,7 @@ for picture in page.xpath(".//img"):
 for caption in page.xpath(".//figcaption"):
     caption.drop_tree()
 for h in page.xpath(".//h2"):
-    if h.text_content().startswith(("固定总时间", "面积精度", "原任务")):
+    if h.text_content().startswith(("固定总时间", "面积精度", "原任务", "扩散教师贡献")):
         h.set("class", "new-page")
 css = """
 @page {size:A4;margin:16mm 18mm;@bottom-right {content:counter(page);font:9pt 'Noto Sans CJK SC';color:#52616a}}
@@ -57,7 +57,7 @@ tr{break-inside:avoid}pre{white-space:pre-wrap;background:#f3f5f6;padding:2mm}co
 .new-page{break-before:page;margin-top:0}
 """
 document = (
-    '<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><title>达到 90% 正确率，需要测几针？</title>'
+    '<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><title>三针电压能判断什么，还能预测什么？</title>'
     + "<style>"
     + css
     + "</style><body>"

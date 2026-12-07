@@ -20,6 +20,14 @@ NWB_URL = "https://raw.githubusercontent.com/BlueBrain/eFEL/1b6c129dd0de1e782ee7
 NWB_NAME = "JY180308_A_1.nwb"
 
 
+def command_mean(data, rate, lo, hi):
+    return (
+        np.mean(data[round(lo * rate) : round(hi * rate)], dtype=float)
+        * data.attrs["conversion"]
+        * 1e12
+    )
+
+
 def designs():
     commands = stimuli(ROOT)
     table = source(
@@ -37,7 +45,7 @@ def designs():
         if len(local) != 1:
             raise ValueError((file, amp))
         sweep = int(local[0])
-        recs[r["recording"]].append(dict(file=file, sweep=sweep, amp=amp))
+        recs[r["recording"]].append({"file": file, "sweep": sweep, "amp": amp})
     out = []
     for name, rows in sorted(recs.items()):
         anchors = []
@@ -52,13 +60,13 @@ def designs():
         )
         assert len({r["amp"] for r in targets}) == len(targets)
         out.append(
-            dict(
-                name=name,
-                group=name.rsplit("_", 1)[0],
-                source="iSteps",
-                anchors=anchors,
-                targets=targets,
-            )
+            {
+                "name": name,
+                "group": name.rsplit("_", 1)[0],
+                "source": "iSteps",
+                "anchors": anchors,
+                "targets": targets,
+            }
         )
     with h5py.File(nwb()) as h:
         rows = []
@@ -69,16 +77,9 @@ def designs():
             a = g["data"]
             rate = float(g["starting_time"].attrs["rate"])
 
-            def mean(lo, hi):
-                return (
-                    np.mean(a[round(lo * rate) : round(hi * rate)], dtype=float)
-                    * a.attrs["conversion"]
-                    * 1e12
-                )
-
-            amp = mean(0.28, 0.70) - mean(0.10, 0.24)
+            amp = command_mean(a, rate, 0.28, 0.70) - command_mean(a, rate, 0.10, 0.24)
             if abs(amp) > 1:
-                rows.append(dict(file=NWB_NAME, sweep=k, amp=float(amp)))
+                rows.append({"file": NWB_NAME, "sweep": k, "amp": float(amp)})
         pos = [r for r in rows if r["amp"] > 0]
         neg = [r for r in rows if r["amp"] < 0]
         combos = [
@@ -106,13 +107,13 @@ def designs():
             key=lambda r: r["amp"],
         )
         out.append(
-            dict(
-                name=NWB_NAME[:-4],
-                group="eFEL",
-                source="eFEL",
-                anchors=[p, n, high],
-                targets=targets,
-            )
+            {
+                "name": NWB_NAME[:-4],
+                "group": "eFEL",
+                "source": "eFEL",
+                "anchors": [p, n, high],
+                "targets": targets,
+            }
         )
     return out
 

@@ -32,13 +32,13 @@ def score():
                 [r["amp"] for r in cell["targets"]], 200, rtol=0, atol=0.01
             )
             rows.append(
-                dict(
-                    brier=float(loss.mean()),
-                    mae=float(err.mean()),
-                    rate=float((y > 0).mean()),
-                    mean_prediction=float(p.mean()),
-                    brier_200=float(loss[mask].mean()) if mask.any() else None,
-                )
+                {
+                    "brier": float(loss.mean()),
+                    "mae": float(err.mean()),
+                    "rate": float((y > 0).mean()),
+                    "mean_prediction": float(p.mean()),
+                    "brier_200": float(loss[mask].mean()) if mask.any() else None,
+                }
             )
         metrics[method] = rows
     sums = {}
@@ -46,8 +46,8 @@ def score():
         ix = [i for i, c in enumerate(cells) if c["source"] == cohort]
         days = np.array([cells[i]["group"] for i in ix])
 
-        def col(k, m):
-            return np.array([metrics[k][i][m] for i in ix])
+        def col(k, m, indices=tuple(ix)):
+            return np.array([metrics[k][i][m] for i in indices])
 
         methods = {}
         for k in metrics:
@@ -68,17 +68,19 @@ def score():
                     for day in np.unique(days)
                 }
             methods[k] = r
-        sums[cohort] = dict(
-            n_cells=len(ix), n_sweeps=sum(len(truth[i]) for i in ix), methods=methods
-        )
+        sums[cohort] = {
+            "n_cells": len(ix),
+            "n_sweeps": sum(len(truth[i]) for i in ix),
+            "methods": methods,
+        }
     (DOC / "real-scores.json").write_text(
         json.dumps(
-            dict(
-                forecast_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
-                summary=sums,
-                cell_metrics=metrics,
-                observed_counts=[y.tolist() for y in truth],
-            ),
+            {
+                "forecast_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                "summary": sums,
+                "cell_metrics": metrics,
+                "observed_counts": [y.tolist() for y in truth],
+            },
             indent=2,
         )
         + "\n"
