@@ -30,7 +30,7 @@ DT = 0.05
 
 
 @njit(cache=True)
-def spike(p, current, duration, tail_ms=15.0):
+def first_spike(p, current, duration, tail_ms=15.0):
     v = -70.0
     m, h, n, s = hh._rates(v, -60.0, 600.0)[:4]
     steps = round(duration / DT)
@@ -42,7 +42,7 @@ def spike(p, current, duration, tail_ms=15.0):
         steady = (53 * gna - 107 * gk - 70 * p[2] + (stimulus if j < steps else 0.0)) / total
         v = steady + (v - steady) * np.exp(-DT * total)
         if v >= -10.0:
-            return True
+            return (j + 1) * DT
         a, b, c, d, ra, rb, rc, rd = hh._rates(v, -60.0, 600.0)
         m, h, n, s = (
             a + (m - a) * np.exp(-DT * ra),
@@ -50,7 +50,12 @@ def spike(p, current, duration, tail_ms=15.0):
             c + (n - c) * np.exp(-DT * rc),
             d + (s - d) * np.exp(-DT * rd),
         )
-    return False
+    return np.inf
+
+
+@njit(cache=True)
+def spike(p, current, duration, tail_ms=15.0):
+    return np.isfinite(first_spike(p, current, duration, tail_ms))
 
 
 @njit(cache=True, parallel=True)
