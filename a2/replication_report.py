@@ -131,18 +131,18 @@ def illustration(root, output):
         key = (f"{label}   钠 {theta[0]:.1f}，钾 {theta[1]:.1f}" if use_chinese
                else f"{label}   Na {theta[0]:.1f}, K {theta[1]:.1f}")
         wave.plot(hh.TIME, v, color=color, lw=1.2, label=key)
-    wave.set(title=f"两组电导都能让神经元放电 {mode} 次" if use_chinese else f"Two records with {mode} spikes",
+    wave.set(title="不同电导下的膜电压轨迹" if use_chinese else "Voltage traces under distinct conductances",
              xlabel="时间（ms）" if use_chinese else "Time (ms)",
              ylabel="膜电压（mV）" if use_chinese else "Membrane voltage (mV)")
     wave.legend(frameon=False, fontsize=9, loc="upper left", bbox_to_anchor=(0, -0.18), ncol=2)
     joint.scatter(*accepted[::8].T, s=6, color="#a6afb0", alpha=.55, linewidths=0,
-                  label=f"仿真中产生 {mode} 次放电的电导" if use_chinese else f"Simulations with {mode} spikes")
+                  label=f"放电次数为 {mode} 的仿真样本" if use_chinese else f"Simulations with {mode} spikes")
     joint.scatter(*detailed.T, s=8, color=colors[0], alpha=.55, linewidths=0,
-                  label="用 A 的七项电压特征推断的电导" if use_chinese else "NPSE given all features of A")
+                  label="记录 A 的扩散后验样本" if use_chinese else "Diffusion posterior samples for trace A")
     for label, (_, theta, _), color in zip("AB", examples, colors):
         joint.plot(*theta, marker="x", color="#151515", ms=7)
         joint.annotate(label, theta, xytext=(5, 5), textcoords="offset points", fontsize=9)
-    joint.set(title="加入波形特征后，模型缩小了电导范围" if use_chinese else "Conductances inferred from the observations",
+    joint.set(title="电导参数的联合分布" if use_chinese else "Joint distribution of conductances",
               xlabel="钠电导（mS/cm²）" if use_chinese else "Sodium conductance (mS/cm²)",
               ylabel="钾电导（mS/cm²）" if use_chinese else "Potassium conductance (mS/cm²)",
               xlim=(hh.LOW[0], hh.HIGH[0]), ylim=(hh.LOW[1], hh.HIGH[1]))

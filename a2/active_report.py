@@ -155,9 +155,9 @@ def figures(results):
         yticklabels=labs,
         xlim=(0, 3.35),
         ylim=(3.6, -0.65),
-        xlabel="Mean pulses per cell",
+        xlabel="Mean stimulus count per cell",
     )
-    a.set_title("Stop when ready", loc="left", fontweight="bold")
+    a.set_title("Accuracy-constrained stopping", loc="left", fontweight="bold")
     x = np.arange(1, 10) * 0.55
     for k, label, style in (
         ("fixed/diffusion", "Diffusion, fixed", "-o"),
@@ -177,12 +177,12 @@ def figures(results):
         )
     b.axhline(90, color="#818580", ls="--", lw=0.9)
     b.set(
-        xlabel="Deadline from first baseline (s)",
-        ylabel="Correct on all cells (%)",
+        xlabel="Time from acquisition onset (s)",
+        ylabel="Classification accuracy (%)",
         ylim=(64, 99),
         xticks=[0.55, 1.65, 2.75, 3.85, 4.95],
     )
-    b.set_title("Answer at a common deadline", loc="left", fontweight="bold")
+    b.set_title("Accuracy at fixed time budgets", loc="left", fontweight="bold")
     b.legend(loc="lower right", frameon=False, fontsize=8)
     fig.savefig(DOC / "accuracy-time.png", dpi=190)
     plt.close(fig)

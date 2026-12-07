@@ -60,7 +60,7 @@ for picture in page.xpath(".//img"):
         wrapper.append(caption)
 headings = page.xpath(".//h2")
 if project:
-    new_pages = headings[1:]
+    new_pages = [h for h in headings if h.text_content().startswith("附录")]
 else:
     for caption in page.xpath(".//figcaption"):
         caption.drop_tree()
@@ -97,12 +97,17 @@ h1 {font-size:23pt;line-height:1.35;color:#152c30;margin-bottom:2mm}
 h1+p {font:10pt 'Noto Sans CJK SC';color:#3e6667;margin-bottom:7mm}
 h1+p em {font-style:normal}
 body {font-size:10.6pt;line-height:1.66}
-h2 {font-size:16pt;color:#18363b;margin-bottom:4mm}
+h2 {font-size:15pt;color:#18363b;margin-bottom:3mm}
+h3 {font:600 11pt/1.45 'Noto Sans CJK SC',sans-serif;color:#18363b;margin:3mm 0 1.5mm;break-after:avoid}
 p {margin:2.8mm 0}
 li {margin:1.8mm 0} ol,ul {padding-left:1.5em}
 figure {break-inside:avoid;margin:4mm 0}
 figcaption {font:8.4pt/1.45 'Noto Sans CJK SC';color:#495d62;margin-top:1.2mm}
-th {background:#edf3f2} table {margin:3.5mm 0}
+th {background:#edf3f2}
+table {margin:1.6mm 0 3.5mm;break-inside:avoid}
+p:has(+ table) {break-after:avoid;margin-bottom:0}
+h2.new-page ~ p, h2.new-page ~ ul, h2.new-page ~ ol {font-size:9.6pt;line-height:1.5}
+h2.new-page ~ ul li, h2.new-page ~ ol li {margin:1.35mm 0;break-inside:avoid}
 """
 title = page.find("h1").text_content()
 document = (

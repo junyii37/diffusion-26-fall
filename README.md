@@ -1,21 +1,21 @@
-# A2 · 用一步扩散从神经元电压预测新刺激响应
+# A2 · 基于一步扩散的神经元参数推断与跨刺激预测
 
 **[中文项目总报告（PDF）](paper/project-report-zh.pdf)** · [在线阅读全文](docs/project-report.md) · [英文研究稿](paper/cross-current.pdf)
 
-从同一个神经元的三次电压记录，一步扩散模型生成多组可能的细胞参数。用这些参数模拟新电流，可以估计细胞的放电概率。中文总报告比较了不同方法预测新刺激的精度、达到 90% 分类正确率所需的针数，以及 44 个真实细胞在短脉冲下的首次放电时间。
+本项目以膜电压记录为条件，用一步扩散模型估计神经元参数后验，再通过前向仿真预测响应。实验评估了参数采样的精度和耗时、达到 90% 分类准确率所需的刺激次数，以及 44 个皮层细胞在留出短脉冲刺激下的放电概率与潜伏期。
 
 ## 实验与复现记录
 
-| 问题 | 对应材料 |
+| 研究内容 | 对应材料 |
 |---|---|
-| 参数分布是否可信，少步采样保留了什么？ | [二维与双峰基准](docs/extended/README.md) · [七维未知输入](docs/joint-input/README.md) · [九维后验与强对照](docs/frontier/README.md) |
-| 同一份参数能否预测新刺激，扩散教师贡献了多少？ | [仿真脉冲迁移](docs/response-transfer/README.md) · [五种子消融与真实跨强度预测](docs/claim-check/README.md) |
-| 如何选下一针并决定何时停？ | [闭环电流选择](docs/closed-loop/README.md) · [波形与测量目标](docs/waveform-design/README.md) · [90% 正确率、针数与耗时](docs/active-inference/README.md) |
-| 真实细胞能否跨条件预测？ | [Allen 与跨电流验证](docs/cross-current/README.md) · [独立人脑皮层记录](docs/cross-current/human/README.md) · [44 个细胞的跨脉宽盲测](docs/cross-waveform/README.md) |
+| 后验推断与分布评估 | [二维与双峰基准](docs/extended/README.md) · [七维联合推断](docs/joint-input/README.md) · [九维后验比较](docs/frontier/README.md) |
+| 仿真跨刺激预测与蒸馏消融 | [未见脉冲预测](docs/response-transfer/README.md) · [教师消融与留出电流评估](docs/claim-check/README.md) |
+| 序贯刺激设计与测量效率 | [闭环刺激选择](docs/closed-loop/README.md) · [波形与测量目标](docs/waveform-design/README.md) · [分类准确率、刺激次数与总耗时](docs/active-inference/README.md) |
+| 公开电生理记录验证 | [Allen 留出电流评估](docs/cross-current/README.md) · [独立人脑皮层记录](docs/cross-current/human/README.md) · [44 个细胞的跨时长评估](docs/cross-waveform/README.md) |
 
 早期实验评估了原始 90% 参数区间的独立校准，并在单细胞上检查拟合与预测。[校准与仿真预算](docs/replication.md) · [师生保真度与单例预测](docs/posterior-checks.md)
 
-![两组电导都产生五次放电；波形特征帮助缩小电导范围](docs/five-spikes.png)
+![不同电导下的膜电压轨迹与记录 A 的扩散后验](docs/five-spikes.png)
 
 ## 单种子初步实验
 
