@@ -26,7 +26,9 @@ def run(mode, root, art, doc):
     net = load_student(art)
     with np.load(root / "train.npz") as z:
         train = dict(z)
-    splits = [("design", 5221)] if mode == "freeze" else [("joint-test", 37117), ("joint-repeat", 37123)]
+    splits = (
+        [("design", 5221)] if mode == "freeze" else [("joint-test", 37117), ("joint-repeat", 37123)]
+    )
     for split, seed in splits:
         with np.load(root / f"{split}.npz") as z:
             data = dict(z)
@@ -42,8 +44,12 @@ def run(mode, root, art, doc):
         scores = combine(tables, scale)
         with np.load(art / "joint-policy.npz") as policy:
             choice, summary = evaluate(first, scores, policy, np.random.default_rng(seed + 1))
-        summary.update(actions_menu=NAMES, scale=scale, n=len(first),
-                       metrics=["relative joint loss", "energy", "log_loss", "accuracy"])
+        summary.update(
+            actions_menu=NAMES,
+            scale=scale,
+            n=len(first),
+            metrics=["relative joint loss", "energy", "log_loss", "accuracy"],
+        )
         doc.mkdir(exist_ok=True, parents=True)
         np.savez_compressed(doc / f"{split}-scores.npz", scores=scores, first=first, **choice)
         (doc / f"{split}.json").write_text(json.dumps(summary, indent=2) + "\n")

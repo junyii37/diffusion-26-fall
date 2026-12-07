@@ -55,15 +55,15 @@ def fit(root, art):
     path = art / "posterior.pt"
     temp = path.with_suffix(".tmp")
     torch.save(
-        dict(
-            student=student.state_dict(),
-            teacher=teacher.state_dict(),
-            x=tx[:32],
-            z=tz[:32],
-            teacher_epoch=epoch,
-            student_epoch=tuned_epoch,
-            distillation_mse=mse,
-        ),
+        {
+            "student": student.state_dict(),
+            "teacher": teacher.state_dict(),
+            "x": tx[:32],
+            "z": tz[:32],
+            "teacher_epoch": epoch,
+            "student_epoch": tuned_epoch,
+            "distillation_mse": mse,
+        },
         temp,
     )
     temp.replace(path)

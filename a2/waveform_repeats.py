@@ -38,7 +38,9 @@ def across_trials(original, selection_repeat, scoring_repeat, static, adaptive):
     selected = scoring_repeat[indices, choice]
     online = scoring_repeat[indices, adaptive]
     return choice, {
-        "fixed": fixed_score.mean(), "prior_trials": selected.mean(), "adaptive": online.mean(),
+        "fixed": fixed_score.mean(),
+        "prior_trials": selected.mean(),
+        "adaptive": online.mean(),
         "prior_trials_minus_fixed": paired(selected - fixed_score),
         "adaptive_minus_fixed": paired(online - fixed_score),
         "choice_frequencies": np.bincount(choice, minlength=len(ACTIONS)).tolist(),

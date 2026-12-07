@@ -98,16 +98,16 @@ def fit_policy(first, losses, path):
         features.extend(t.feature)
         thresholds.extend(t.threshold)
         values.extend(t.value[:, :, 0])
-    data = dict(
-        roots=offsets,
-        left=left,
-        right=right,
-        feature=features,
-        threshold=thresholds,
-        values=values,
-        fixed=losses.mean(0),
-        actions=ACTIONS,
-    )
+    data = {
+        "roots": offsets,
+        "left": left,
+        "right": right,
+        "feature": features,
+        "threshold": thresholds,
+        "values": values,
+        "fixed": losses.mean(0),
+        "actions": ACTIONS,
+    }
     np.savez_compressed(path, **data)
     with np.load(path) as saved:
         np.testing.assert_allclose(expected_losses(saved, first), trees.predict(first), atol=1e-8)
@@ -139,14 +139,14 @@ def decisions(policy, first, rng):
     idx = rng.permutation(n)
     shuffled = np.empty(n, int)
     shuffled[idx] = adaptive[np.roll(idx, 1)]
-    choices = dict(
-        fixed=np.full(n, np.argmin(fixed)),
-        adaptive=adaptive,
-        shuffled=shuffled,
-        random=rng.integers(len(ACTIONS), size=n),
-        fixed_step=np.full(n, STEPS[fixed[STEPS].argmin()]),
-        adaptive_step=STEPS[relative[:, STEPS].argmin(1)],
-    )
+    choices = {
+        "fixed": np.full(n, np.argmin(fixed)),
+        "adaptive": adaptive,
+        "shuffled": shuffled,
+        "random": rng.integers(len(ACTIONS), size=n),
+        "fixed_step": np.full(n, STEPS[fixed[STEPS].argmin()]),
+        "adaptive_step": STEPS[relative[:, STEPS].argmin(1)],
+    }
     return choices
 
 
@@ -199,9 +199,12 @@ def run(mode, root, art, doc):
             "posterior_metrics": SCORE_NAMES,
             "mechanism_metrics": CLASS_NAMES,
         }
-        archive = dict(
-            first=first, true_unit=target["unit"], mechanism=target["label"], seeds=target["seeds"]
-        )
+        archive = {
+            "first": first,
+            "true_unit": target["unit"],
+            "mechanism": target["label"],
+            "seeds": target["seeds"],
+        }
         for method in METHODS:
             with np.load(art / f"{method}-policy.npz") as policy:
                 choice, summary[method] = evaluate(

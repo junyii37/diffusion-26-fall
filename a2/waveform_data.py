@@ -31,21 +31,23 @@ NAMES = [f"{left:+d}/{right:+d}" for left, right in ACTIONS]
 CURRENTS = [np.r_[np.zeros(N0), np.repeat(levels, NW)] for levels in [(3, 3), *ACTIONS]]
 
 
+def measure_voltage(theta, label, current, rng):
+    decay = np.exp(-DT / 5)
+    exc = events(theta[[3, 5]], rng)
+    inh = events(theta[[4, 6]], rng)
+    common = events([200, 200], rng) * label
+    ge = np.r_[np.zeros(N0), lfilter([1.5 / 65], [1, -decay], exc + common)]
+    gi = np.r_[np.zeros(N0), lfilter([1.5 / 15], [1, -decay], inh + common)]
+    voltage = voltage_with_current(theta[:3], ge, gi, current, rng.standard_normal(len(ge)))
+    sensor = rng.normal(0, 0.25, PRE + 2 * WIDTH + 1)
+    return voltage[::5] + sensor
+
+
 def record_cell(job):
     unit, label, seed = job
     theta = physical(unit)
     rng = np.random.default_rng(seed)
-    decay = np.exp(-DT / 5)
-    rows = []
-    for current in CURRENTS:
-        exc = events(theta[[3, 5]], rng)
-        inh = events(theta[[4, 6]], rng)
-        common = events([200, 200], rng) * label
-        ge = np.r_[np.zeros(N0), lfilter([1.5 / 65], [1, -decay], exc + common)]
-        gi = np.r_[np.zeros(N0), lfilter([1.5 / 15], [1, -decay], inh + common)]
-        voltage = voltage_with_current(theta[:3], ge, gi, current, rng.standard_normal(len(ge)))
-        sensor = rng.normal(0, 0.25, PRE + 2 * WIDTH + 1)
-        rows.append(trace_features(voltage[::5] + sensor))
+    rows = [trace_features(measure_voltage(theta, label, current, rng)) for current in CURRENTS]
     return np.asarray(rows, dtype=np.float32)
 
 
